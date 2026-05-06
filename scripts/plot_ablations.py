@@ -319,10 +319,9 @@ def plot_lead_time_trajectories() -> None:
         ax.set_xticks(leads_d)
         ax.set_xticklabels([f"{ld:g} d" for ld in leads_d])
         ax.minorticks_off()
-        # Headroom so the climatology / persistence flat lines don't kiss
-        # the top spine
-        y0, y1 = ax.get_ylim()
-        ax.set_ylim(y0, y1 * 1.05)
+        # No explicit ylim: each panel keeps its natural data range so the
+        # tail-RMSE panel is visibly larger-scale than the aggregate-RMSE
+        # panel. Only the labels (titles, axis labels, ticks) are uniform.
 
     # Single shared legend below both panels: identical order, larger font,
     # ncol = number of models so it occupies one row only.
