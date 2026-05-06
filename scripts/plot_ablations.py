@@ -319,9 +319,17 @@ def plot_lead_time_trajectories() -> None:
         ax.set_xticks(leads_d)
         ax.set_xticklabels([f"{ld:g} d" for ld in leads_d])
         ax.minorticks_off()
-        # No explicit ylim: each panel keeps its natural data range so the
-        # tail-RMSE panel is visibly larger-scale than the aggregate-RMSE
-        # panel. Only the labels (titles, axis labels, ticks) are uniform.
+
+    # Shared y-axis range: use the maximum across both panels so the
+    # two trajectories are directly comparable on the same scale (the
+    # aggregate-RMSE panel deliberately has empty headroom because tail
+    # RMSE is naturally larger-scale).
+    y_max = max(
+        max(v for vs in by_model_rmse.values() for v in vs),
+        max(v for vs in by_model_tail.values() for v in vs),
+    ) * 1.05
+    for ax in axes:
+        ax.set_ylim(0, y_max)
 
     # Single shared legend below both panels: identical order, larger font,
     # ncol = number of models so it occupies one row only.
