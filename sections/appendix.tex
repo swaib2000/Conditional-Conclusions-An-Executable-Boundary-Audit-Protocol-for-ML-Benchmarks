@@ -93,13 +93,8 @@ Table~\ref{tab:expanded-panel} reports per-model values for the six-model panel 
 \resizebox{\linewidth}{!}{\input{runs/audits/tex/expanded_model_panel}}
 \end{table}
 
-\begin{table}[h]
-\centering
-\small
-\caption{Per-window winners and Spearman rank correlation on the expanded panel. The two metric families agree completely at 6-hour lead in both windows. This bounds the metric-sensitivity claim: on synoptic lead times with foundation models in the panel, deterministic and tail rankings agree; the divergence visible in ChaosBench (Table~\ref{tab:chaosbench-rank-matrix}) and in the local ERA5 slices (Table~\ref{tab:era5-real-slices}) emerges at longer leads or smaller spatial crops.}
-\label{tab:expanded-panel-rank}
-\resizebox{\linewidth}{!}{\input{runs/audits/tex/expanded_panel_rank}}
-\end{table}
+\paragraph{Per-window agreement on the expanded panel.}\label{tab:expanded-panel-rank}%
+On both WB2 windows (\texttt{wb2\_2020\_01} and \texttt{wb2\_2020\_07}) the two metric families agree completely at $6$-hour lead: \textsc{GraphCast} wins both aggregate RMSE and tail RMSE, with Spearman$(\rho)=1.000$ in each window (zero top-1 flips). This bounds the metric-sensitivity claim: on synoptic lead times with foundation models in the panel, deterministic and tail rankings agree; the divergence visible in ChaosBench (Table~\ref{tab:chaosbench-rank-matrix}) and in the local ERA5 slices (Table~\ref{tab:era5-real-slices}) emerges at longer leads or smaller spatial crops. The full per-(window, metric) numbers are in Table~\ref{tab:expanded-panel} above.
 
 \subsection{Foundation Models on Real ERA5 Local Slices}
 
