@@ -1,0 +1,326 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "availability": {
+          "$ref": "#/$defs/Availability"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "size_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Bytes"
+        },
+        "upstream_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upstream Url"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "availability"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Availability": {
+      "description": "Closed enum for an asset's public-availability class.\n\nThe audit driver downgrades a claim to ``unsupported (asset_integrity)``\nwhen an asset declared ``public`` is not present on disk; ``private`` and\n``missing`` are surfaced as the headline asset-boundary callout; and\n``derived`` is allowed but is excluded from the asset-complete check\nbecause the artifact was constructed locally.",
+      "enum": [
+        "public",
+        "private",
+        "derived",
+        "missing"
+      ],
+      "title": "Availability",
+      "type": "string"
+    },
+    "Benchmark": {
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "homepage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Homepage"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Benchmark",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": true,
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "level": {
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Level",
+          "type": "integer"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "required_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Evidence",
+          "type": "array"
+        },
+        "metric_family": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MetricFamily"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "slice_provenance": {
+          "items": {
+            "$ref": "#/$defs/SliceProvenance"
+          },
+          "title": "Slice Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "level",
+        "statement"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "MetricFamily": {
+      "description": "Closed enum for the metric family a claim is evaluated under.\n\nAdding a new family here is a breaking schema change and requires bumping\n``schema_version`` in the audit driver.",
+      "enum": [
+        "deterministic",
+        "tail",
+        "spectral",
+        "calibration",
+        "robustness"
+      ],
+      "title": "MetricFamily",
+      "type": "string"
+    },
+    "MetricRankEvidence": {
+      "additionalProperties": true,
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "MetricRankEvidence",
+      "type": "object"
+    },
+    "SliceEvidenceRow": {
+      "additionalProperties": true,
+      "description": "A row of slice evidence; extra fields (e.g. metric deltas) are allowed.",
+      "properties": {
+        "slice_id": {
+          "title": "Slice Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/SliceProvenance"
+        }
+      },
+      "required": [
+        "slice_id",
+        "provenance"
+      ],
+      "title": "SliceEvidenceRow",
+      "type": "object"
+    },
+    "SliceProvenance": {
+      "description": "Closed enum for where a slice came from.\n\n``official_split`` rows count toward the official-path asset-complete\nheadline; ``constructed_proxy`` and ``real_external`` are evidence-only\nand never count toward asset-completeness.",
+      "enum": [
+        "official_split",
+        "constructed_proxy",
+        "real_external"
+      ],
+      "title": "SliceProvenance",
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "description": "Schema for benchmark boundary-audit YAML/JSON specs consumed by boundary_audit.audit.run",
+  "properties": {
+    "schema_version": {
+      "default": "boundary_audit/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "benchmark": {
+      "$ref": "#/$defs/Benchmark"
+    },
+    "repo_root": {
+      "default": ".",
+      "title": "Repo Root",
+      "type": "string"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "slice_evidence": {
+      "items": {
+        "$ref": "#/$defs/SliceEvidenceRow"
+      },
+      "title": "Slice Evidence",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "metric_rank_evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MetricRankEvidence"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "benchmark"
+  ],
+  "title": "boundary_audit/v1 spec",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
