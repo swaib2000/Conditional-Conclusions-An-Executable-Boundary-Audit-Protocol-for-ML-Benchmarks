@@ -104,6 +104,9 @@ def summarize_fraction(
             "paired_delta_ci": bootstrap.paired_delta_ci(
                 all_full, all_coarse, n_boot=n_boot, seed=seed
             ),
+            "paired_delta_ci_bca": bootstrap.paired_delta_ci_bca(
+                all_full, all_coarse, n_boot=n_boot, seed=seed
+            ),
             "perm_test": bootstrap.permutation_p_value(
                 all_full, all_coarse, n_perm=n_perm, seed=seed
             ),

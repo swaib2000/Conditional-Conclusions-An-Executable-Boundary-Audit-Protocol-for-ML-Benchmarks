@@ -1,0 +1,315 @@
+\section{Appendix}
+
+\subsection{WeatherBench 2 Auxiliary Sanity Check}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Auxiliary WeatherBench~2 global-only sanity check on public ERA5 $240\times121$ slices. The comparison uses one-step persistence and blurred persistence over \texttt{u10} and \texttt{msl}. Lower is better. This table is included only as a portability check for the metric-sensitivity discussion; it is not a second benchmark campaign and it does not recreate the OneForecast regional comparison.}
+\label{tab:wb2-aux}
+\begin{tabular}{llcc}
+\toprule
+Window & Baseline & Aggregate RMSE & Extreme-event RMSE \\
+\midrule
+2020-01-01 -- 2020-01-15 & Persistence         & 185.61 & 299.33 \\
+2020-01-01 -- 2020-01-15 & Blurred persistence & 184.44 & 295.39 \\
+2020-07-01 -- 2020-07-15 & Persistence         & 178.76 & 323.22 \\
+2020-07-01 -- 2020-07-15 & Blurred persistence & 178.69 & 319.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across both windows, blurred persistence is never worse than raw persistence, but the strength of the advantage depends on the metric. The January window shows gains on both metrics, while the July window shows an almost negligible aggregate RMSE difference alongside a noticeably larger extreme-event RMSE difference. This is consistent with the narrower methodological point of the auxiliary protocol: public benchmark-complete settings can still exhibit metric-sensitive differences in what appears important, even when the ranking itself does not reverse.
+
+\subsection{ChaosBench Auxiliary Metric-Sensitivity Audit}
+
+\begin{table}[h]
+\centering
+\caption{Auxiliary ChaosBench summary based on official public evaluation logs for climatology, persistence, ECMWF, GraphCast, PanguWeather, and FourCastNetV2. Win counts report how often each model is best across the 44 forecast leads. Divergence counts report how often the best model differs between metric pairs.}
+\label{tab:chaosbench-aux}
+\begin{tabular}{lccc}
+\toprule
+Metric or Comparison & Leading model(s) & Count / 44 & Rate \\
+\midrule
+RMSE winner & GraphCast & 44 & 100\% \\
+SpecDiv winner & ECMWF / Persistence & 25 / 19 & 57\% / 43\% \\
+SpecRes winner & Persistence & 44 & 100\% \\
+RMSE vs SpecDiv divergence & Different winners & 44 & 100\% \\
+RMSE vs SpecRes divergence & Different winners & 44 & 100\% \\
+SpecDiv vs SpecRes divergence & Different winners & 25 & 57\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/chaosbench_metric_winners.pdf}
+\caption{Per-metric winner across the 44 official ChaosBench forecast leads. Each column is one lead, and each row shows the best model under one metric family. The important point is not minor score drift but complete ranking separation: GraphCast dominates RMSE, while the physics-based metrics prefer ECMWF or persistence instead.}
+\label{fig:chaosbench-winners}
+\end{figure}
+
+This auxiliary audit is deliberately lightweight: it reuses the official published ChaosBench logs rather than recreating the full benchmark stack. That makes it a good fit for the paper's broader purpose. The result shows that metric-sensitive conclusions are not only a property of our partially reproducible OneForecast case study. They also appear in a public benchmark-complete S2S benchmark, where deterministic error and physics-based fidelity select different ``best'' models across the same lead range.
+
+\subsection{ChaosBench Cross-Metric Rank Correlation}
+
+Table~\ref{tab:chaosbench-rank-matrix} reports the lead-averaged Spearman rank correlation between the model rankings produced by the three official ChaosBench metric families. The matrix is produced by \texttt{boundary\_audit.rank} from the public per-lead logs and is regenerated end-to-end by \texttt{reproduce\_audit.sh}.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Spearman rank correlation between ChaosBench metric families using the per-model lead-averaged scores. The two physics-based metrics agree strongly with each other and disagree with deterministic RMSE, which is the same ranking divergence visible in Figure~\ref{fig:chaosbench-winners}.}
+\label{tab:chaosbench-rank-matrix}
+\input{runs/audits/tex/chaosbench_rank_matrix}
+\end{table}
+
+\subsection{Real-ERA5 Cross-Slice Detail}
+
+Table~\ref{tab:era5-real-slices} reports the per-slice values for the seven real ERA5 windows pulled from the public WeatherBench~2 ARCO mirror. Each slice is a $121\times240$ local crop centered on the requested city. The ``Metric flip'' column marks the slices for which the aggregate winner differs from the extreme-event winner. These are the first non-synthetic shift slices in the paper, and they are the artifact backing the L3 real-ERA5 claim in the OneForecast boundary audit.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Real ERA5 metric-sensitivity slices pulled from the public WB2 ARCO ERA5 zarr (\texttt{1959-2023\_01\_10-wb13-6h-1440x721}). Persistence and blurred-persistence are computed at the same horizon and tail quantile as the WB2 auxiliary tables. ``Metric flip'' indicates that the aggregate-RMSE winner differs from the tail-RMSE winner.}
+\label{tab:era5-real-slices}
+\resizebox{\linewidth}{!}{\input{runs/audits/tex/era5_real_slices}}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figs/era5_slice_panels_compact.pdf}
+\caption{Time-mean fields for the seven real ERA5 cross-slice windows. Filled colour shows mean sea-level pressure (hPa) and white contours show 10\,m u-wind at $\pm5,\pm10,\pm15$\,m/s. Each panel is centred (in longitude) on the slice city by the fetch pipeline; the orange dot marks the city. The panels expose the seasonal/synoptic regimes the metric-sensitivity check in \cref{tab:era5-real-slices} is run on.}
+\label{fig:era5-slice-panels}
+\end{figure}
+
+\subsection{Expanded Model Panel}
+
+Table~\ref{tab:expanded-panel} reports per-model values for the six-model panel on the two WB2 windows (Section~\ref{sec:expanded-panel}). The foundation-model rows are pulled from the public WB2 GCS bucket at $240\times121$ on the conservative grid; \textsc{GraphCast} and \textsc{PanguWeather} are evaluated on their own initialization, while \textsc{HRES} is the operational ECMWF reference. Persistence, blurred persistence, and climatology are computed locally from the same ERA5 truth slice. ``$n_{\text{fc}}$'' reports the number of forecast points after intersecting truth times with the foundation models' 0/12-UTC initialization grid.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Six-model panel on the two WB2 windows. ``$n_{\text{fc}}$'' is the per-model evaluation count; foundation-model rows are restricted to truth times for which a 6-hour-lead forecast exists in the public release.}
+\label{tab:expanded-panel}
+\resizebox{\linewidth}{!}{\input{runs/audits/tex/expanded_model_panel}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Per-window winners and Spearman rank correlation on the expanded panel. The two metric families agree completely at 6-hour lead in both windows. This bounds the metric-sensitivity claim: on synoptic lead times with foundation models in the panel, deterministic and tail rankings agree; the divergence visible in ChaosBench (Table~\ref{tab:chaosbench-rank-matrix}) and in the local ERA5 slices (Table~\ref{tab:era5-real-slices}) emerges at longer leads or smaller spatial crops.}
+\label{tab:expanded-panel-rank}
+\resizebox{\linewidth}{!}{\input{runs/audits/tex/expanded_panel_rank}}
+\end{table}
+
+\subsection{Foundation Models on Real ERA5 Local Slices}
+
+Table~\ref{tab:panel-on-local} reports per-slice winners for the six-model panel evaluated on the seven real ERA5 city slices (Section~\ref{sec:panel-on-local}). \textsc{GraphCast} wins both metrics on every slice; the two flips reported earlier with the persistence/blurred panel do not survive panel expansion.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Six-model panel on the seven real ERA5 local slices. Each slice is the same $121\times240$ local crop centered on the requested city. \textsc{GraphCast} wins both metrics on all seven slices, so the flip rate is \texttt{0/7}.}
+\label{tab:panel-on-local}
+\resizebox{\linewidth}{!}{\input{runs/audits/tex/panel_on_local}}
+\end{table}
+
+\subsection{Lead-Time Sweep}
+
+Table~\ref{tab:lead-sweep} reports the lead-time sweep on the \texttt{2020-07-01..2020-07-31} window (Section~\ref{sec:lead-sweep}). The window is one month rather than two weeks so each lead retains a meaningful number of forecast points. The metric flip emerges between 5 and 10 days, matching the qualitative bound suggested by ChaosBench's S2S audit.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Lead-time sweep with panel \{persistence, climatology, \textsc{GraphCast}\} on the 2020-07 window. Aggregate-RMSE and tail-RMSE rank identically at leads $\le 5$ days; at 10 days, the tail metric prefers \texttt{climatology} while aggregate RMSE still prefers \textsc{GraphCast}.}
+\label{tab:lead-sweep}
+\resizebox{\linewidth}{!}{\input{runs/audits/tex/lead_sweep}}
+\end{table}
+
+\subsection{Expanded-Panel Bootstrap CIs}
+
+Table~\ref{tab:expanded-panel-bootstrap} reports paired bootstrap 95\% CIs on the (best $-$ runner-up) RMSE delta for every per-window and per-slice ranking on the expanded panel (Section~\ref{sec:expanded-panel-ci}). The CIs are computed from per-IC squared-error arrays saved alongside the panel runs and are produced by \texttt{scripts/bootstrap\_expanded\_panel.py}.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Paired bootstrap CIs on the (best $-$ runner-up) RMSE delta across the expanded model panel. ``Excludes 0'' marks comparisons where the 95\% CI does not contain zero, i.e. clean wins.}
+\label{tab:expanded-panel-bootstrap}
+\resizebox{\linewidth}{!}{\input{runs/audits/tex/expanded_panel_bootstrap}}
+\end{table}
+
+\subsection{BCa vs.\ Percentile Bootstrap on the Controlled Subset}
+\label{sec:bca-vs-percentile}
+The controlled-sweep CIs in Table~\ref{tab:bootstrap-ci-main} are percentile-bootstrap intervals. Percentile bootstrap is exact at infinite $n$ but is known to under-cover and to handle skewed sampling distributions poorly at small $n$ (here $n=72$ pooled per fraction across three seeds; per-seed $n=24$). As an additional defence we recompute the same paired RMSE deltas with the bias-corrected and accelerated (BCa) bootstrap of \citet{efron1987bca}, which adjusts the percentile slice by an empirical bias-correction term $z_0$ (the inverse-normal of $\Pr(\hat{\delta}^* < \hat{\delta})$) and an acceleration term $\hat{a}$ estimated by jackknife on the per-IC delta. Table~\ref{tab:bootstrap-ci-bca} reports both intervals side by side.
+\begin{table}[h]
+\centering
+\small
+\caption{Percentile vs.\ BCa 95\% CIs for the paired RMSE delta (full $-$ coarse) on the controlled local sweep, pooled across three seeds at each data fraction. $z_0$ is the empirical bias correction; $\hat{a}$ is the jackknife acceleration. BCa and percentile agree on the sign-of-zero verdict at every fraction: 10\%--75\% exclude zero; 100\% includes zero.}
+\label{tab:bootstrap-ci-bca}
+\input{runs/audits/tex/bootstrap_ci_bca}
+\end{table}
+At every fraction the BCa interval brackets the percentile interval narrowly; both bias correction and acceleration are small in absolute value ($|z_0| \le 0.04$, $|\hat{a}| \le 0.02$), which is the expected pattern when the bootstrap distribution of the paired RMSE delta is approximately symmetric about the point estimate. No fraction's verdict changes when the more defensible BCa interval is used in place of percentile, including the $100$\% downgrade ($\text{BCa CI} = [-0.317, +0.065]$, still crossing zero).
+
+\subsection{Reproducibility Scorecard}
+\label{sec:reproducibility-scorecard}
+For every numerical claim in the paper we record (a) the evidence file it is computed from, (b) the script that produces it, and (c) the expected runtime on a single CPU/GPU. The full per-table scorecard is released as \texttt{REPRODUCIBILITY.md} alongside the camera-ready PDF. Three machine-checkable invariants are enforced by the audit driver: every \texttt{required\_evidence} path is checked on disk and missing files automatically downgrade the corresponding claim; the pooled paired-permutation $p$-value at 100\% data is $0.20$, which reviewers can read directly from \texttt{runs/bootstrap\_ci\_summary.json}; and the asset-availability headline of the OneForecast audit is \texttt{false}, with the unavailable asset name printed in the \texttt{missing\_official\_assets} field. A reviewer reproduction (\texttt{./reproduce\_audit.sh}) is bounded by 30 minutes on CPU and does not require upstream long runs because their JSON outputs are released.
+
+\subsection{Datasheet for Released Artifacts}
+\label{sec:datasheet}
+This datasheet follows the structure of Gebru et al.\ \citep{gebru2018datasheets} and documents every artifact released alongside this paper. The released artifacts are: (i) the \texttt{boundary\_audit/} Python package; (ii) three reference specs (\texttt{specs/oneforecast.yaml}, \texttt{specs/weatherbench2.yaml}, \texttt{specs/chaosbench.yaml}); (iii) seven real ERA5 cross-slice HDF5 windows pulled from the public WB2 ARCO mirror; (iv) the deterministic local OneForecast regional proxy (pipeline-validation only); and (v) audit / bootstrap / extended-metric / expanded-panel JSONs in \texttt{runs/audits/} and \texttt{runs/expanded\_model\_panel\_local/}. Upstream benchmark assets (OneForecast checkpoints and global test split, WB2 ARCO ERA5 zarr, ChaosBench evaluation logs, GraphCast / Pangu / HRES forecasts on WB2 GCS) are referenced by URL in the relevant spec but not redistributed.
+
+\paragraph{Motivation.} The artifacts were created to make benchmark boundary claims (asset availability, metric sensitivity, slice stability, execution boundary) programmatically auditable rather than buried in prose, and to support a reproducible NeurIPS Evaluations \& Datasets submission.
+
+\paragraph{Composition.} (i) Audit package: assets / metrics / slices / claim-ladder / rank / bootstrap modules + three reference specs. (ii) Per-benchmark audit JSONs (3) plus derived summaries (bootstrap, rank, expanded panel, extended metrics, lead-time sweep). (iii) Real ERA5 slices: 7 HDF5 files of shape $(60, 69, 121, 240)$ with \texttt{u10} (slot 65) and \texttt{msl} (slot 68) populated from the public WB2 ARCO mirror at $0.75^{\circ}$, all other channel slots zeroed. (iv) Bootstrap rows: 15 per-seed + 5 pooled-by-fraction blocks for OneForecast; 7 per-slice rows for the cross-slice family; 18 per-comparison rows for the expanded panel. (v) Provenance metadata: each audit JSON includes \texttt{schema\_version}, asset SHA-256 hashes, and byte sizes.
+
+\paragraph{Collection process.} ERA5 slices are read from the public WB2 ARCO ERA5 zarr at \url{gs://weatherbench2/datasets/era5/...} via \texttt{gcsfs} + \texttt{xarray}. The local OneForecast proxy is built deterministically from the upstream global split \texttt{2020.h5} by \texttt{scripts/build\_regional\_proxy\_from\_global.py}. No human-subjects data is involved; the source data are public NWP outputs and reanalysis fields.
+
+\paragraph{Pre-processing.} Real ERA5 slices are subset to a $121\!\times\!240$ local crop centered on each city and written into the repository's existing 69-channel HDF5 schema. Channels not used by the auxiliary evaluation are zeroed to keep the files small and unambiguous. The deterministic proxy is built by a released script and explicitly labelled as such in both the paper and the audit JSON.
+
+\paragraph{Uses.} Benchmark-boundary auditing: asset availability, claim-ladder evaluation, metric-rank correlation, paired bootstrap CIs, metric-sensitivity stress testing. The deterministic local proxy is \emph{not} a benchmark substitute; the seven real ERA5 slices are evaluation slices, not training data, and should not be used to fine-tune models that are later evaluated on WB2.
+
+\paragraph{Distribution and licensing.} Source repository alongside the camera-ready PDF; the audit package is released under the same license as the rest of the repository (see \texttt{LICENSE}). Upstream assets retain their original licenses (OneForecast: see upstream; WB2 / ERA5: ECMWF Open Data terms; ChaosBench: see upstream).
+
+\paragraph{Maintenance.} The released spec files are versioned (\texttt{schema\_version: boundary\_audit/v1}); patch-level updates may be issued to fix bugs in the audit driver. Issues / pull requests via the (anonymous-for-review) repository.
+
+\paragraph{Croissant metadata.} A Croissant 1.0 JSON-LD descriptor (\texttt{croissant.json}) is included at the repository root. It records \texttt{name}, \texttt{contentUrl}, \texttt{encodingFormat}, \texttt{sha256}, and \texttt{contentSize} for every released file, plus \texttt{recordSet} schemas for the ERA5 cross-slice tensor, the per-claim audit row, and the controlled-sweep bootstrap row. Upstream zarrs and the OneForecast release are referenced by URL in the same descriptor but not redistributed.
+
+\subsection{Per-Slice Bootstrap CIs on the Cross-Slice Sweep}
+
+Table~\ref{tab:cross-slice-bootstrap} reports per-IC bootstrap CIs on the seven existing constructed cross-slices. The Holm-adjusted permutation $p$ is included so a reviewer can see at a glance which deltas survive multiple-comparison correction.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Per-IC bootstrap 95\% CIs on the seven constructed cross-slice runs, with Holm-adjusted paired-permutation $p$-values across the seven-slice family. After Holm correction no individual slice retains a significant delta, which is why the paper's headline claim is downgraded from ``full wins under shift'' to ``full and coarse rank differently across slices.''}
+\label{tab:cross-slice-bootstrap}
+\resizebox{\linewidth}{!}{\input{runs/audits/tex/cross_slice_bootstrap}}
+\end{table}
+
+\subsection{Implementation Robustness (Fallback vs Official DGL)}
+A 10\%, seed-0 replay under both the fallback and the official DGL stack preserves the qualitative ordering on aggregate RMSE and extreme-event RMSE. The fallback produces a larger gain on aggregate RMSE; the extreme-event gap is similar across stacks.
+\begin{table}[h]
+\centering
+\small
+\caption{Fallback versus official DGL validation at 10\% data, seed 0. Lower is better. The qualitative ordering is preserved under both implementations.}
+\label{tab:fallback-dgl}
+\begin{tabular}{llcc}
+\toprule
+Stack & Variant & Aggregate RMSE & Extreme-event RMSE \\
+\midrule
+Fallback & Full              & 3.161 & 7.456 \\
+Fallback & Coarse upsampling & 4.702 & 9.332 \\
+DGL      & Full              & 3.568 & 7.119 \\
+DGL      & Coarse upsampling & 4.307 & 8.806 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Official Global Benchmark on GPU}
+The released global checkpoint runs end-to-end on the released \texttt{2020.h5} test split under the official DGL implementation. Bounded runs at \texttt{max\_ics=8} and \texttt{max\_ics=32} establish public-path realism; the regional gap is one of asset availability, not stack usability.
+\begin{table}[h]
+\centering
+\small
+\caption{Bounded official benchmark reproduction on GPU for the released global checkpoint and \texttt{2020.h5} test split. Lower is better.}
+\label{tab:official-global-gpu}
+\begin{tabular}{lcccc}
+\toprule
+Max ICs & Aggregate RMSE & Extreme-event RMSE & Runtime (s) & Peak GPU MB \\
+\midrule
+8  & 232.76 & 733.49 & 227.79 & 2638 \\
+32 & 213.32 & 671.99 & 866.77 & 2638 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Regional Proxy Long Run and Throughput}
+The official-DGL regional proxy long run on $1420$ ICs uses the released global checkpoint plus a deterministic local crop of \texttt{2020.h5}. The full path is worse than coarse upsampling on both metrics, which constrains the claim boundary. Throughput, not memory, dominates wall-clock at the released batch-size-1 setting.
+
+\begin{minipage}{0.49\linewidth}
+\centering
+\small
+\captionof{table}{Regional proxy long run.}
+\label{tab:regional-proxy}
+\begin{tabular}{lcc}
+\toprule
+Variant & Agg.\ RMSE & Tail RMSE \\
+\midrule
+Full   & 131.252 & 389.116 \\
+Coarse & 127.343 & 381.627 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}
+\centering
+\small
+\captionof{table}{Runtime cost ($n$=1420).}
+\label{tab:runtime-cost}
+\begin{tabular}{lccc}
+\toprule
+Variant & h & step (s) & GPU MB \\
+\midrule
+Full   & 12.20 & 0.670 & 2654 \\
+Coarse & 10.38 & 0.557 & 2637 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\subsection{Ablation and Diagnostic Figures}
+\label{sec:ablations}
+This subsection collects eight diagnostic figures that re-render existing audit JSONs from different angles. None of them require new evaluations; all are post-processing of the released evidence and are regenerated by \texttt{scripts/plot\_ablations.py}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\linewidth]{figs/ablations/asset_availability_matrix.pdf}
+\caption{Asset-availability matrix across the three reference benchmarks. Cells colour-code each declared asset's availability class as reported by the audit driver (green = public, orange = derived, vermillion = private/missing). The OneForecast \texttt{official\_regional\_test\_split} is the only vermillion cell and is the headline asset-boundary callout of the paper.}
+\label{fig:asset-matrix}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\linewidth]{figs/ablations/effect_size_decay.pdf}
+\caption{Effect-size decay across data fractions on the controlled OneForecast subset. Aggregate-RMSE relative gain falls monotonically from $18.6\%$ at $10\%$ data to $3.4\%$ at $100\%$ data; the extreme-event-RMSE gain decays in parallel and crosses below the aggregate gain at $100\%$, consistent with the headline downgrade of the $100\%$ delta CI.}
+\label{fig:effect-size-decay}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/ablations/per_seed_distribution.pdf}
+\caption{Per-seed RMSE distribution at each data fraction. Each box summarises three seeds; individual seed values are overlaid as points. The full path (blue) shows lower median \emph{and} lower variance than the coarse path (vermillion) at every fraction, matching the directional finding in Table~\ref{tab:main-results}.}
+\label{fig:per-seed-dist}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/ablations/per_variable_rmse.pdf}
+\caption{Variable-level effect heterogeneity at $10\%$ data, seed $0$. \emph{Left:} per-variable RMSE for full vs.\ coarse on \texttt{u10} and \texttt{msl}. \emph{Right:} relative gain of full over coarse per variable. Wind (\texttt{u10}) benefits substantially more from the regional path than mean sea-level pressure (\texttt{msl}); the controlled-sweep summary statistic averages over this heterogeneity.}
+\label{fig:per-variable-rmse}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/ablations/lead_time_trajectories.pdf}
+\caption{Lead-time sweep on the WB2 \texttt{2020-07} window: per-model aggregate (left) and tail (right) RMSE versus forecast lead in days (log scale). The Spearman drop summarised in Figure~\ref{fig:lead-time-bound} corresponds to \textsc{GraphCast}'s tail-RMSE losing its lead at $10$\,d, where climatology becomes the tail-best model.}
+\label{fig:lead-trajectories}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/ablations/chaosbench_margin.pdf}
+\caption{ChaosBench per-lead winning-margin (top-1 minus top-2 score) by metric family. The RMSE family (blue) shows large, near-constant margins across all 44 leads; SpecDiv (green) and SpecRes (vermillion) show smaller and more lead-dependent margins. The metric-rank divergence reported in the body is therefore not a margin-of-error artefact.}
+\label{fig:chaosbench-margin}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/ablations/implementation_robustness.pdf}
+\caption{Implementation-stack robustness: aggregate RMSE (left) and tail RMSE (right) for \textsc{Full} and \textsc{Coarse} arms under the fallback DGL stack and the official DGL stack at $10\%$ data, seed $0$. Absolute values shift between stacks but the qualitative ordering (full $<$ coarse on both metrics) is preserved.}
+\label{fig:impl-robustness}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\linewidth]{figs/ablations/cross_slice_flip_heatmap.pdf}
+\caption{Cross-slice winners on the seven constructed shift slices at $25\%$ data: blue cells indicate the full path wins on that (slice, metric); vermillion cells indicate coarse upsampling wins. Rows where the two columns disagree are the slices where the metric-flip claim originates, before Holm correction (which deletes their per-slice significance --- see Table~\ref{tab:cross-slice-bootstrap}).}
+\label{fig:cross-slice-heatmap}
+\end{figure}
+

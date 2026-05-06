@@ -37,6 +37,34 @@ def pretty_slice_id(slice_id: str) -> str:
     return slice_id.replace("_", r"\_")
 
 
+def write_bootstrap_ci_bca() -> None:
+    """Side-by-side percentile vs BCa CIs for the controlled-sweep paired delta."""
+    summary = load(ROOT / "runs" / "bootstrap_ci_summary.json")
+    rows = summary["pooled_by_fraction"]
+    out = []
+    out.append("\\begin{tabular}{lccc}")
+    out.append("\\toprule")
+    out.append(
+        "Data Fraction & Percentile 95\\% CI & BCa 95\\% CI & ($z_0$, $\\hat{a}$) \\\\"
+    )
+    out.append("\\midrule")
+    for frac in sorted(rows.keys(), key=int):
+        agg = rows[frac]
+        pct = agg["paired_delta_ci"]
+        bca = agg.get("paired_delta_ci_bca")
+        if not bca:
+            continue
+        out.append(
+            f"{frac}\\% & "
+            f"[{fmt(pct['lo'])}, {fmt(pct['hi'])}] & "
+            f"[{fmt(bca['lo'])}, {fmt(bca['hi'])}] & "
+            f"({fmt(bca['z0'], 3)}, {fmt(bca['acceleration'], 3)}) \\\\"
+        )
+    out.append("\\bottomrule")
+    out.append("\\end{tabular}")
+    (TEX_DIR / "bootstrap_ci_bca.tex").write_text("\n".join(out) + "\n")
+
+
 def write_bootstrap_ci_main() -> None:
     summary = load(ROOT / "runs" / "bootstrap_ci_summary.json")
     rows = summary["pooled_by_fraction"]
@@ -361,6 +389,7 @@ def write_expanded_panel_bootstrap() -> None:
 def main() -> None:
     TEX_DIR.mkdir(parents=True, exist_ok=True)
     write_bootstrap_ci_main()
+    write_bootstrap_ci_bca()
     write_era5_real_slices()
     write_chaosbench_rank_matrix()
     write_cross_slice_bootstrap()
