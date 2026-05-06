@@ -137,6 +137,19 @@ Table~\ref{tab:expanded-panel-bootstrap} reports paired bootstrap 95\% CIs on th
 \resizebox{\linewidth}{!}{\input{runs/audits/tex/expanded_panel_bootstrap}}
 \end{table}
 
+\subsection{Failure Modes of the Audit Driver}
+\label{sec:failure-modes}
+The audit driver is designed to fail loudly on adversarial or careless spec authors rather than silently producing a stale ``supported'' verdict. Four classes of failure are caught at audit time and downgrade the affected claim or asset row:
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Asset integrity.} If a spec declares a \texttt{sha256} for an asset and the on-disk file's hash does not match, the asset row's \texttt{notes} field is appended with \texttt{"INTEGRITY MISMATCH"}; the asset is otherwise treated as present (the audit prefers transparency over a hard fail so a reviewer sees both hashes).
+\item \textbf{Missing required evidence.} If any path under a claim's \texttt{required\_evidence} is absent from the local tree, the claim's \texttt{status} is downgraded: \texttt{partial} when at least one other listed file exists, \texttt{unsupported} when none do, with \texttt{failure\_reason: missing\_evidence}.
+\item \textbf{Invalid evidence.} If a required-evidence file is on disk but is empty, is a \texttt{.json} that fails to parse, or is a \texttt{.csv} with only a header row, the claim is downgraded with \texttt{failure\_reason: evidence\_invalid}. (HDF5 internals are not type-checked because that is the consumer script's responsibility.)
+\item \textbf{Mixed.} A claim with a mix of present-and-valid, missing, and invalid files is reported as \texttt{partial} with the most upstream failure (\texttt{missing\_evidence}) surfaced as the reason; the per-file lists \texttt{found\_evidence}, \texttt{missing\_evidence}, and \texttt{invalid\_evidence} are all written to the audit JSON so the reviewer can see exactly which files triggered the downgrade.
+\end{itemize}
+
+These rules are exercised by \texttt{tests/test\_spec\_robustness.py} (eight tests, all passing under \texttt{python -m pytest}). The three released reference specs (OneForecast, WeatherBench~2, ChaosBench) continue to resolve every claim to \texttt{supported} under the stricter checks, confirming that the new failure modes do not introduce false negatives on the published evidence.
+
 \subsection{BCa vs.\ Percentile Bootstrap on the Controlled Subset}
 \label{sec:bca-vs-percentile}
 The controlled-sweep CIs in Table~\ref{tab:bootstrap-ci-main} are percentile-bootstrap intervals. Percentile bootstrap is exact at infinite $n$ but is known to under-cover and to handle skewed sampling distributions poorly at small $n$ (here $n=72$ pooled per fraction across three seeds; per-seed $n=24$). As an additional defence we recompute the same paired RMSE deltas with the bias-corrected and accelerated (BCa) bootstrap of \citet{efron1987bca}, which adjusts the percentile slice by an empirical bias-correction term $z_0$ (the inverse-normal of $\Pr(\hat{\delta}^* < \hat{\delta})$) and an acceleration term $\hat{a}$ estimated by jackknife on the per-IC delta. Table~\ref{tab:bootstrap-ci-bca} reports both intervals side by side.
