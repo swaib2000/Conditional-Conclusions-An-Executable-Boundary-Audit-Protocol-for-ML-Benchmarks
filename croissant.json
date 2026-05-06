@@ -1,0 +1,399 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "benchmark-boundary-audit-artifacts",
+  "description": "Released artifacts for the NeurIPS 2026 Datasets & Benchmarks paper 'Benchmark Boundary Audits: A Reproducible Protocol for Asset- and Metric-Sensitive Forecasting Claims'. Includes (i) seven real ERA5 cross-slice HDF5 windows derived from the public WeatherBench 2 ARCO mirror, (ii) per-benchmark boundary-audit JSON reports (OneForecast, WeatherBench 2, ChaosBench), and (iii) paired bootstrap and expanded-model-panel evidence rows. Upstream benchmark assets (OneForecast checkpoints/global split, WB2 ARCO ERA5 zarr, ChaosBench evaluation logs, GraphCast/Pangu/HRES forecasts on WB2 GCS) are referenced by URL but not redistributed.",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://anonymous-for-review.example/benchmark-boundary-audit",
+  "version": "1.0.0",
+  "dateCreated": "2026-05-04",
+  "datePublished": "2026-05-05",
+  "creator": {
+    "@type": "Organization",
+    "name": "Anonymous for double-blind review"
+  },
+  "citeAs": "@inproceedings{anon2026boundaryaudit, title={Benchmark Boundary Audits: A Reproducible Protocol for Asset- and Metric-Sensitive Forecasting Claims}, author={Anonymous}, booktitle={NeurIPS 2026 Datasets and Benchmarks Track}, year={2026}}",
+  "keywords": [
+    "weather forecasting",
+    "benchmark audit",
+    "ERA5",
+    "WeatherBench 2",
+    "ChaosBench",
+    "OneForecast",
+    "metric sensitivity",
+    "reproducibility"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "era5-nyc-winter",
+      "name": "era5_real_slices/nyc_winter_real.h5",
+      "description": "Real ERA5 6-hour window centered on New York City, winter 2020. (60, 69, 121, 240) HDF5: u10 at channel 65, msl at channel 68, all other channels zeroed.",
+      "contentUrl": "data/era5_real_slices/nyc_winter_real.h5",
+      "encodingFormat": "application/x-hdf5",
+      "sha256": "e9c5c09897562440dcacf33fee375a98364437fedd79e6d231b05fd0b920c04d",
+      "contentSize": "12524797 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "era5-nyc-spring",
+      "name": "era5_real_slices/nyc_spring_real.h5",
+      "description": "Real ERA5 6-hour window centered on New York City, spring 2020.",
+      "contentUrl": "data/era5_real_slices/nyc_spring_real.h5",
+      "encodingFormat": "application/x-hdf5",
+      "sha256": "1279888a0f85780b1dc7394f945959f00a1b3b091567b19ef9e3fa756115d343",
+      "contentSize": "12522146 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "era5-nyc-summer",
+      "name": "era5_real_slices/nyc_summer_real.h5",
+      "description": "Real ERA5 6-hour window centered on New York City, summer 2020.",
+      "contentUrl": "data/era5_real_slices/nyc_summer_real.h5",
+      "encodingFormat": "application/x-hdf5",
+      "sha256": "916282a9c526feb13773955c0e336d50fd9eae10e08162e9e1d1a1d14da3a7cb",
+      "contentSize": "12295997 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "era5-nyc-autumn",
+      "name": "era5_real_slices/nyc_autumn_real.h5",
+      "description": "Real ERA5 6-hour window centered on New York City, autumn 2020.",
+      "contentUrl": "data/era5_real_slices/nyc_autumn_real.h5",
+      "encodingFormat": "application/x-hdf5",
+      "sha256": "2c53de017d9d907ae500eaa7e6c4041dd9a0a3aa6406979377f0b6f16b554c25",
+      "contentSize": "12399018 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "era5-miami-summer",
+      "name": "era5_real_slices/miami_summer_real.h5",
+      "description": "Real ERA5 6-hour window centered on Miami, summer 2020.",
+      "contentUrl": "data/era5_real_slices/miami_summer_real.h5",
+      "encodingFormat": "application/x-hdf5",
+      "sha256": "7d836a67a77f0d393102d05561d7b5902300ecedf59f5c4d3ac446581b61aa9b",
+      "contentSize": "12084204 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "era5-denver-winter",
+      "name": "era5_real_slices/denver_winter_real.h5",
+      "description": "Real ERA5 6-hour window centered on Denver, winter 2020.",
+      "contentUrl": "data/era5_real_slices/denver_winter_real.h5",
+      "encodingFormat": "application/x-hdf5",
+      "sha256": "fe2d68fd0df8467db39dbb16002ce229dbee61106f632c4d3e7a8e9bf42b1126",
+      "contentSize": "12571358 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "era5-seattle-autumn",
+      "name": "era5_real_slices/seattle_autumn_real.h5",
+      "description": "Real ERA5 6-hour window centered on Seattle, autumn 2020.",
+      "contentUrl": "data/era5_real_slices/seattle_autumn_real.h5",
+      "encodingFormat": "application/x-hdf5",
+      "sha256": "9e9a9c0ee1982a51539ada5219eb724e43580811ac789798a852efa7b65f72cd",
+      "contentSize": "12517175 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "audit-oneforecast",
+      "name": "audits/oneforecast_audit.json",
+      "description": "OneForecast benchmark boundary audit: per-asset availability, claim-ladder status, headline finding asset_complete_for_official_path=false with missing_official_assets enumerated.",
+      "contentUrl": "runs/audits/oneforecast_audit.json",
+      "encodingFormat": "application/json",
+      "sha256": "b1462000567a5c2ea4c48e61ee56a7ec2487de2a3bd2cd88014375bec88a6aec",
+      "contentSize": "12133 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "audit-weatherbench2",
+      "name": "audits/weatherbench2_audit.json",
+      "description": "WeatherBench 2 boundary audit: asset-complete, all declared claims supported.",
+      "contentUrl": "runs/audits/weatherbench2_audit.json",
+      "encodingFormat": "application/json",
+      "sha256": "2f272e5c62363953b98ab8ffa15b9e8218733ebfe03d4eaf2bb3aa0db1b74a47",
+      "contentSize": "4692 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "audit-chaosbench",
+      "name": "audits/chaosbench_audit.json",
+      "description": "ChaosBench boundary audit: asset-complete from public per-lead evaluation logs; metric-rank divergence claim supported.",
+      "contentUrl": "runs/audits/chaosbench_audit.json",
+      "encodingFormat": "application/json",
+      "sha256": "5fd797b9ef405db215140c6eb5603dbfc3f834f387bd241408a0700940520b42",
+      "contentSize": "3974 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "bootstrap-ci-summary",
+      "name": "bootstrap_ci_summary.json",
+      "description": "Paired bootstrap 95% CIs and paired-permutation p-values across the controlled fraction sweep (per-seed and pooled-by-fraction).",
+      "contentUrl": "runs/bootstrap_ci_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "68913558c0d39daf4bd7a9f085d66e2dcdd10476d7652383b85676b0d494f323",
+      "contentSize": "16940 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "spec-schema",
+      "name": "boundary_audit/spec.schema.json",
+      "description": "JSON Schema (Draft 2020-12) for the boundary-audit spec format, generated from the pydantic models in boundary_audit/spec.py. External spec authors can lint against this schema without importing the package.",
+      "contentUrl": "boundary_audit/spec.schema.json",
+      "encodingFormat": "application/schema+json",
+      "sha256": "f5adc830a350717f007c7f07ee7384a263856f1a45f25e90b49c487338f6839e",
+      "contentSize": "7602 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "cross-slice-bootstrap",
+      "name": "audits/cross_slice_bootstrap.json",
+      "description": "Per-IC paired bootstrap CIs and Holm-adjusted permutation p-values on the seven constructed cross-slice runs.",
+      "contentUrl": "runs/audits/cross_slice_bootstrap.json",
+      "encodingFormat": "application/json",
+      "sha256": "9c9d507991bd136241515bf2fb1e4cb361fe88f9a1809b27f12054f3613bafc8",
+      "contentSize": "3534 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "expanded-panel-bootstrap",
+      "name": "audits/expanded_panel_bootstrap.json",
+      "description": "Paired bootstrap CIs on (best - runner-up) RMSE deltas across the six-model expanded panel for every (window/slice) x (metric) pairing.",
+      "contentUrl": "runs/audits/expanded_panel_bootstrap.json",
+      "encodingFormat": "application/json",
+      "sha256": "2e0505f93fe502518e3db9ddcd9b4ea678abcf3b306b5f66ecf4cf36aa7f9ad7",
+      "contentSize": "26696 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "expanded-panel-local-summary",
+      "name": "expanded_model_panel_local/expanded_panel_local_summary.json",
+      "description": "Six-model panel (persistence, blurred persistence, climatology, GraphCast, Pangu, HRES) evaluated on the seven real ERA5 local slices.",
+      "contentUrl": "runs/expanded_model_panel_local/expanded_panel_local_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "964c43802555866535b567cfe27e947b7e1f492d65d8c7ad865d46208503dd22",
+      "contentSize": "251039 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "wb2-arco-era5-upstream",
+      "name": "wb2_arco_era5_zarr_upstream",
+      "description": "Upstream public WeatherBench 2 ARCO ERA5 zarr at 1440x721 6-hourly. Referenced by URL; not redistributed in this artifact.",
+      "contentUrl": "gs://weatherbench2/datasets/era5/1959-2023_01_10-wb13-6h-1440x721.zarr",
+      "encodingFormat": "application/vnd+zarr"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "oneforecast-upstream",
+      "name": "oneforecast_upstream_release",
+      "description": "Upstream public OneForecast release (code, global checkpoint, 2020.h5 global test split). Referenced by URL; not redistributed in this artifact.",
+      "contentUrl": "https://github.com/YuanGao-YG/OneForecast",
+      "encodingFormat": "text/html"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "era5-slice-fields",
+      "name": "era5_slice_fields",
+      "description": "Schema of each real ERA5 cross-slice HDF5 file. Tensor shape is (n_time=60, n_channel=69, n_lat=121, n_lon=240) on the WB2 0.75 degree conservative grid; only u10 (channel 65) and msl (channel 68) are populated.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "era5-slice-fields/time_index",
+          "name": "time_index",
+          "description": "Time step index along axis 0; 60 steps at 6-hour cadence covering ~15 days.",
+          "dataType": "sc:Integer"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "era5-slice-fields/channel_index",
+          "name": "channel_index",
+          "description": "Channel index along axis 1. 0..64 and 66, 67 are zero-padded; 65 is u10, 68 is msl.",
+          "dataType": "sc:Integer"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "era5-slice-fields/u10",
+          "name": "u10",
+          "description": "10-metre u-component of wind (m/s). Channel slot 65 of the 69-channel tensor.",
+          "dataType": "sc:Float"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "era5-slice-fields/msl",
+          "name": "msl",
+          "description": "Mean sea level pressure (Pa). Channel slot 68 of the 69-channel tensor.",
+          "dataType": "sc:Float"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "era5-slice-fields/lat",
+          "name": "lat",
+          "description": "Latitude index along axis 2. 121 contiguous lat indices on the WB2 240x121 conservative grid centered on the slice city.",
+          "dataType": "sc:Integer"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "era5-slice-fields/lon",
+          "name": "lon",
+          "description": "Longitude index along axis 3. 240 contiguous lon indices on the WB2 240x121 conservative grid (wrapping at the dateline).",
+          "dataType": "sc:Integer"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "audit-claim-rows",
+      "name": "audit_claim_rows",
+      "description": "Schema of the claims.rows[*] entries inside each runs/audits/*_audit.json file.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "audit-claim-rows/claim_id",
+          "name": "claim_id",
+          "description": "Stable identifier for the audited claim (e.g. L0-of-runnable, L3-of-metric-sensitive).",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audit-claim-rows/level",
+          "name": "level",
+          "description": "Claim-ladder level: 0=runnability, 1=primary slice, 2=cross-slice stability, 3=metric/asset-conditional, 4=transferred lesson.",
+          "dataType": "sc:Integer"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audit-claim-rows/statement",
+          "name": "statement",
+          "description": "Human-readable claim statement.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audit-claim-rows/status",
+          "name": "status",
+          "description": "Audit-driver verdict: supported | partial | unsupported. Computed by checking required_evidence paths on disk.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audit-claim-rows/required_evidence",
+          "name": "required_evidence",
+          "description": "Paths (relative to repo root) whose existence the audit driver requires for status=supported.",
+          "dataType": "sc:Text",
+          "repeated": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audit-claim-rows/metric_family",
+          "name": "metric_family",
+          "description": "Metric family used to evaluate this claim: deterministic | tail | spectral.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "audit-claim-rows/slice_provenance",
+          "name": "slice_provenance",
+          "description": "Provenance class of the slices the claim is evaluated on: official_split | constructed_proxy | real_local.",
+          "dataType": "sc:Text",
+          "repeated": true
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "bootstrap-fraction-rows",
+      "name": "bootstrap_fraction_rows",
+      "description": "Schema of pooled-by-fraction rows in runs/bootstrap_ci_summary.json (controlled OneForecast fraction sweep).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "bootstrap-fraction-rows/data_fraction",
+          "name": "data_fraction",
+          "description": "Fraction of the controlled training subset used (10, 25, 50, 75, 100 percent).",
+          "dataType": "sc:Float"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bootstrap-fraction-rows/n_seeds",
+          "name": "n_seeds",
+          "description": "Number of seeds pooled at this fraction.",
+          "dataType": "sc:Integer"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bootstrap-fraction-rows/delta_rmse_full_minus_coarse",
+          "name": "delta_rmse_full_minus_coarse",
+          "description": "Mean RMSE difference (full regional path minus coarse-upsample baseline). Negative values indicate full wins.",
+          "dataType": "sc:Float"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bootstrap-fraction-rows/ci_low",
+          "name": "ci_low",
+          "description": "Lower bound of paired-bootstrap 95% CI on delta_rmse.",
+          "dataType": "sc:Float"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bootstrap-fraction-rows/ci_high",
+          "name": "ci_high",
+          "description": "Upper bound of paired-bootstrap 95% CI on delta_rmse.",
+          "dataType": "sc:Float"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bootstrap-fraction-rows/perm_p_value",
+          "name": "perm_p_value",
+          "description": "Two-sided paired-permutation p-value pooled over per-IC squared errors at this fraction.",
+          "dataType": "sc:Float"
+        }
+      ]
+    }
+  ]
+}
