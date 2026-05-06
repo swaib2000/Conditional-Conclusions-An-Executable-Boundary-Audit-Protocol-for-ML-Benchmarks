@@ -1,0 +1,98 @@
+{
+  "schema": "helm_lite_metric_sensitivity/v1",
+  "n_scenarios_compared": 10,
+  "n_top1_flips": 10,
+  "flip_rate": 1.0,
+  "rows": [
+    {
+      "scenario_accuracy_label": "NarrativeQA - F1",
+      "scenario_efficiency_label": "NarrativeQA - Observed inference time (s)",
+      "n_models_common": 30,
+      "spearman_acc_vs_efficiency_lower_is_better": -0.005116796440489434,
+      "winner_accuracy": "Yi (34B)",
+      "winner_efficiency": "GPT-3.5 Turbo (0613)",
+      "top1_flip": true
+    },
+    {
+      "scenario_accuracy_label": "NaturalQuestions (open-book) - F1",
+      "scenario_efficiency_label": "NaturalQuestions (open-book) - Observed inference time (s)",
+      "n_models_common": 30,
+      "spearman_acc_vs_efficiency_lower_is_better": 0.24004449388209126,
+      "winner_accuracy": "PaLM-2 (Bison)",
+      "winner_efficiency": "GPT-3.5 Turbo (0613)",
+      "top1_flip": true
+    },
+    {
+      "scenario_accuracy_label": "NaturalQuestions (closed-book) - F1",
+      "scenario_efficiency_label": "NaturalQuestions (closed-book) - Observed inference time (s)",
+      "n_models_common": 30,
+      "spearman_acc_vs_efficiency_lower_is_better": -0.3072302558398221,
+      "winner_accuracy": "Llama 2 (70B)",
+      "winner_efficiency": "GPT-3.5 Turbo (0613)",
+      "top1_flip": true
+    },
+    {
+      "scenario_accuracy_label": "OpenbookQA - EM",
+      "scenario_efficiency_label": "OpenbookQA - Observed inference time (s)",
+      "n_models_common": 30,
+      "spearman_acc_vs_efficiency_lower_is_better": -0.07054634865073986,
+      "winner_accuracy": "GPT-4 (0613)",
+      "winner_efficiency": "GPT-3.5 Turbo (0613)",
+      "top1_flip": true
+    },
+    {
+      "scenario_accuracy_label": "MMLU - EM",
+      "scenario_efficiency_label": "MMLU - Observed inference time (s)",
+      "n_models_common": 30,
+      "spearman_acc_vs_efficiency_lower_is_better": -0.07453554390320735,
+      "winner_accuracy": "GPT-4 (0613)",
+      "winner_efficiency": "GPT-3.5 Turbo (0613)",
+      "top1_flip": true
+    },
+    {
+      "scenario_accuracy_label": "MATH - Equivalent (CoT)",
+      "scenario_efficiency_label": "MATH - Observed inference time (s)",
+      "n_models_common": 30,
+      "spearman_acc_vs_efficiency_lower_is_better": 0.18932146829810906,
+      "winner_accuracy": "GPT-4 Turbo (1106 preview)",
+      "winner_efficiency": "GPT-3.5 Turbo (0613)",
+      "top1_flip": true
+    },
+    {
+      "scenario_accuracy_label": "GSM8K - EM",
+      "scenario_efficiency_label": "GSM8K - Observed inference time (s)",
+      "n_models_common": 30,
+      "spearman_acc_vs_efficiency_lower_is_better": 0.19601735575739007,
+      "winner_accuracy": "GPT-4 (0613)",
+      "winner_efficiency": "GPT-3.5 Turbo (0613)",
+      "top1_flip": true
+    },
+    {
+      "scenario_accuracy_label": "LegalBench - EM",
+      "scenario_efficiency_label": "LegalBench - Observed inference time (s)",
+      "n_models_common": 30,
+      "spearman_acc_vs_efficiency_lower_is_better": -0.051835372636262526,
+      "winner_accuracy": "GPT-4 (0613)",
+      "winner_efficiency": "GPT-3.5 Turbo (0613)",
+      "top1_flip": true
+    },
+    {
+      "scenario_accuracy_label": "MedQA - EM",
+      "scenario_efficiency_label": "MedQA - Observed inference time (s)",
+      "n_models_common": 30,
+      "spearman_acc_vs_efficiency_lower_is_better": 0.048085496030974846,
+      "winner_accuracy": "GPT-4 Turbo (1106 preview)",
+      "winner_efficiency": "GPT-3.5 Turbo (0613)",
+      "top1_flip": true
+    },
+    {
+      "scenario_accuracy_label": "WMT 2014 - BLEU-4",
+      "scenario_efficiency_label": "WMT 2014 - Observed inference time (s)",
+      "n_models_common": 30,
+      "spearman_acc_vs_efficiency_lower_is_better": 0.043381535038932155,
+      "winner_accuracy": "Palmyra X V3 (72B)",
+      "winner_efficiency": "GPT-3.5 Turbo (0613)",
+      "top1_flip": true
+    }
+  ]
+}

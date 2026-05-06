@@ -1,0 +1,160 @@
+{
+  "schema_version": "boundary_audit/v1",
+  "generated_at_utc": "2026-05-06T21:37:20.414985+00:00",
+  "spec_file": "/home2/neurips26/paper1_benchmark/boundary_audit/specs/helm_lite.yaml",
+  "benchmark": {
+    "name": "HELM-Lite",
+    "version": "v1.0.0",
+    "license": "Apache-2.0 (HELM code); per-scenario datasets retain their original licenses",
+    "homepage": "https://crfm.stanford.edu/helm/lite/v1.0.0/"
+  },
+  "assets": {
+    "rows": [
+      {
+        "name": "helm_lite_release_metadata",
+        "role": "evaluation_log",
+        "availability": "derived",
+        "location": "runs/helm_lite/helm_lite_release.json",
+        "sha256": "66f1c40d37c968c691c9af10858610b5c68998c4e96b92e65b9670402a51fe11",
+        "size_bytes": 1387,
+        "notes": "Release pin and SHA-256 of each downloaded HELM-Lite v1.0.0 group table."
+      },
+      {
+        "name": "helm_lite_core_scenarios_accuracy",
+        "role": "evaluation_log",
+        "availability": "public",
+        "location": "runs/helm_lite/core_scenarios_accuracy.json",
+        "sha256": "df89c6dda662d978478165aee37cddfa65d19c616d8f6ada24d18a534bb9022f",
+        "size_bytes": 153051,
+        "notes": "Public release-level accuracy table: 30 models x 10 scenarios."
+      },
+      {
+        "name": "helm_lite_core_scenarios_efficiency",
+        "role": "evaluation_log",
+        "availability": "public",
+        "location": "runs/helm_lite/core_scenarios_efficiency.json",
+        "sha256": "5c322f905c613fd844bc860efdc4d0423ebc1b8c4d362e1646778eb10067d61c",
+        "size_bytes": 154696,
+        "notes": "Public release-level efficiency table: 30 models x 10 scenarios, observed inference time (s)."
+      },
+      {
+        "name": "helm_lite_per_instance_outputs",
+        "role": "evaluation_log",
+        "availability": "private",
+        "location": null,
+        "sha256": null,
+        "size_bytes": null,
+        "notes": "Per-instance per-model raw model outputs are NOT in the release-level public tables. They live under runs/<run_suite>/scenario_state.json in the upstream HELM benchmark output, which for closed proprietary models (e.g. GPT-4, GPT-3.5, PaLM-2, Anthropic) is not redistributed under HELM's release. This is the LLM-eval analogue of the OneForecast regional asset gap."
+      }
+    ],
+    "summary": {
+      "n_assets": 4,
+      "by_availability": {
+        "derived": 1,
+        "public": 2,
+        "private": 1
+      },
+      "by_role": {
+        "evaluation_log": 4
+      },
+      "is_asset_complete_for_official_path": true,
+      "missing_official_assets": []
+    }
+  },
+  "slice_evidence": {
+    "rows": [],
+    "summary": {
+      "n_slices": 0,
+      "full_wins_rmse": 0,
+      "full_wins_extreme": 0,
+      "metric_flips": 0,
+      "rmse_full_win_rate": NaN,
+      "extreme_full_win_rate": NaN
+    },
+    "by_provenance_counts": {}
+  },
+  "metric_rank": {
+    "source": "runs/helm_lite/helm_lite_metric_sensitivity.json",
+    "note": "Per-scenario Spearman(accuracy_rank, efficiency_rank) and top-1 flip count."
+  },
+  "claims": {
+    "rows": [
+      {
+        "claim_id": "L0-helm-lite-tables-loadable",
+        "level": 0,
+        "statement": "The HELM-Lite v1.0.0 release-level accuracy and efficiency tables are publicly downloadable and parse end-to-end.",
+        "required_evidence": [
+          "runs/helm_lite/helm_lite_release.json",
+          "runs/helm_lite/core_scenarios_accuracy.json",
+          "runs/helm_lite/core_scenarios_efficiency.json"
+        ],
+        "metric_family": "deterministic",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/helm_lite/helm_lite_release.json",
+          "runs/helm_lite/core_scenarios_accuracy.json",
+          "runs/helm_lite/core_scenarios_efficiency.json"
+        ],
+        "missing_evidence": [],
+        "invalid_evidence": [],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "L3-helm-lite-metric-sensitivity",
+        "level": 3,
+        "statement": "On HELM-Lite v1.0.0 core scenarios, the model preferred by accuracy differs from the model preferred by efficiency (observed inference time) on a non-trivial fraction of scenarios; this is the LLM-eval analogue of the ChaosBench RMSE vs physics-metric divergence.",
+        "required_evidence": [
+          "runs/helm_lite/helm_lite_metric_sensitivity.json"
+        ],
+        "metric_family": "tail",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/helm_lite/helm_lite_metric_sensitivity.json"
+        ],
+        "missing_evidence": [],
+        "invalid_evidence": [],
+        "failure_reason": null
+      }
+    ],
+    "summary": {
+      "n_claims": 2,
+      "by_level": {
+        "0": {
+          "supported": 1,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        },
+        "3": {
+          "supported": 1,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        }
+      },
+      "supported_claim_ids": [
+        "L0-helm-lite-tables-loadable",
+        "L3-helm-lite-metric-sensitivity"
+      ],
+      "partial_claim_ids": [],
+      "unsupported_claim_ids": []
+    }
+  },
+  "headline_findings": {
+    "asset_complete_for_official_path": true,
+    "missing_official_assets": [],
+    "n_slices": 0,
+    "metric_flip_count": 0,
+    "claim_status_counts": {
+      "supported": 2,
+      "partial": 0,
+      "unsupported": 0
+    }
+  }
+}

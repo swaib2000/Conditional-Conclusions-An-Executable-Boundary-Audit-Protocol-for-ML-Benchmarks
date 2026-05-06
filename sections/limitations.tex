@@ -1,0 +1,12 @@
+\section{Limitations}
+Five limitations bound the conclusions.
+
+\begin{itemize}
+\item \textbf{Limited cross-domain validation.} The empirical centre of the paper is weather and climate forecasting (OneForecast, WeatherBench~2, ChaosBench, and the WB2-derived ERA5 cross-slice windows). One non-forecasting benchmark, HELM-Lite v1.0.0, is audited end-to-end as a cross-domain demonstration (Appendix~\ref{sec:helm-lite}); both declared claims resolve to \texttt{supported} and the audit yields a $10/10$ scenario top-1 metric flip. Broader cross-domain validation (vision robustness, RL benchmarks, multiple LLM-eval releases) is left to future work.
+\item \textbf{Controlled subset scope.} The primary OneForecast evidence comes from a small structured subset rather than the full released corpus; data fractions are defined over its $24$ available initial conditions, not over a large independent benchmark split.
+\item \textbf{Constructed shift evidence.} The shift evidence spans several deterministic seasonal and source-location slices, but these remain constructed slices rather than official benchmark splits. They stress-test the claim boundary; they do not characterise all real distribution shifts.
+\item \textbf{Official regional asset gap.} The unresolved limitation is asset coverage, not implementation validity. The official regional dataset is not released upstream, so the full regional official benchmark cannot be executed from public assets. The official global benchmark path and official DGL execution path are available and were validated directly.
+\item \textbf{Proxy and runtime limits.} The regional proxy is a feasibility and claim-boundary stress test, not an official benchmark substitute. Its completed official-DGL checkpoint run shows the full path is worse than coarse upsampling, which prevents broad claims of regional superiority but does not constitute an official benchmark verdict. The released implementation also enforces batch size $1$, foreclosing GPU batching and making repeated full regional runs expensive.
+\end{itemize}
+
+These limits frame the paper as an evaluation study of a partially reproducible benchmark, not a complete benchmark report. We do not claim a complete official benchmark result, nor that the same ordering must hold under all datasets, proxies, or shifts. The paper isolates one concrete point: regional versus coarse forecasting can look different depending on metric, slice, asset boundary, and execution path.

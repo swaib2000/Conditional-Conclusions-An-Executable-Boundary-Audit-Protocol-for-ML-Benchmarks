@@ -1,0 +1,3741 @@
+{
+  "title": "Efficiency",
+  "header": [
+    {
+      "value": "Model/adapter",
+      "markdown": false,
+      "metadata": {}
+    },
+    {
+      "value": "Mean win rate",
+      "description": "How many models this model outperform on average (over columns).",
+      "markdown": false,
+      "lower_is_better": false,
+      "metadata": {}
+    },
+    {
+      "value": "NarrativeQA - Observed inference time (s)",
+      "description": "The NarrativeQA benchmark for reading comprehension over narratives [(Ko\u010disk\u00fd et al., 2017)](https://aclanthology.org/Q18-1023/).\n\nObserved inference runtime (s): Average observed time to process a request to the model (via an API, and thus depends on particular deployment).",
+      "markdown": false,
+      "lower_is_better": true,
+      "metadata": {
+        "metric": "Observed inference time (s)",
+        "run_group": "NarrativeQA"
+      }
+    },
+    {
+      "value": "NaturalQuestions (open-book) - Observed inference time (s)",
+      "description": "The NaturalQuestions [(Kwiatkowski et al., 2019)](https://aclanthology.org/Q19-1026/) benchmark for question answering based on naturally-occurring queries through Google Search. The input includes the Wikipedia page with the answer.\n\nObserved inference runtime (s): Average observed time to process a request to the model (via an API, and thus depends on particular deployment).",
+      "markdown": false,
+      "lower_is_better": true,
+      "metadata": {
+        "metric": "Observed inference time (s)",
+        "run_group": "NaturalQuestions (open-book)"
+      }
+    },
+    {
+      "value": "NaturalQuestions (closed-book) - Observed inference time (s)",
+      "description": "The NaturalQuestions [(Kwiatkowski et al., 2019)](https://aclanthology.org/Q19-1026/) benchmark for question answering based on naturally-occurring queries through Google Search. The input does not include the Wikipedia page with the answer.\n\nObserved inference runtime (s): Average observed time to process a request to the model (via an API, and thus depends on particular deployment).",
+      "markdown": false,
+      "lower_is_better": true,
+      "metadata": {
+        "metric": "Observed inference time (s)",
+        "run_group": "NaturalQuestions (closed-book)"
+      }
+    },
+    {
+      "value": "OpenbookQA - Observed inference time (s)",
+      "description": "The OpenbookQA benchmark for commonsense-intensive open book question answering [(Mihaylov et al., 2018)](https://aclanthology.org/D18-1260/).\n\nObserved inference runtime (s): Average observed time to process a request to the model (via an API, and thus depends on particular deployment).",
+      "markdown": false,
+      "lower_is_better": true,
+      "metadata": {
+        "metric": "Observed inference time (s)",
+        "run_group": "OpenbookQA"
+      }
+    },
+    {
+      "value": "MMLU - Observed inference time (s)",
+      "description": "The Massive Multitask Language Understanding (MMLU) benchmark for knowledge-intensive question answering across 57 domains [(Hendrycks et al., 2021)](https://arxiv.org/pdf/2009.03300.pdf).\n\nObserved inference runtime (s): Average observed time to process a request to the model (via an API, and thus depends on particular deployment).",
+      "markdown": false,
+      "lower_is_better": true,
+      "metadata": {
+        "metric": "Observed inference time (s)",
+        "run_group": "MMLU"
+      }
+    },
+    {
+      "value": "MATH - Observed inference time (s)",
+      "description": "The MATH benchmark for measuring mathematical problem solving on competition math problems with chain-of-thought style reasoning [(Hendrycks et al., 2021)](https://arxiv.org/pdf/2103.03874.pdf).\n\nObserved inference runtime (s): Average observed time to process a request to the model (via an API, and thus depends on particular deployment).",
+      "markdown": false,
+      "lower_is_better": true,
+      "metadata": {
+        "metric": "Observed inference time (s)",
+        "run_group": "MATH"
+      }
+    },
+    {
+      "value": "GSM8K - Observed inference time (s)",
+      "description": "The grade school math word problems dataset (GSM8K) for testing mathematical reasoning on grade-school math problems [(Cobbe et al., 2021)](https://arxiv.org/pdf/2110.14168.pdf).\n\nObserved inference runtime (s): Average observed time to process a request to the model (via an API, and thus depends on particular deployment).",
+      "markdown": false,
+      "lower_is_better": true,
+      "metadata": {
+        "metric": "Observed inference time (s)",
+        "run_group": "GSM8K"
+      }
+    },
+    {
+      "value": "LegalBench - Observed inference time (s)",
+      "description": "LegalBench is a large collaboratively constructed benchmark of legal reasoning tasks [(Guha et al, 2023)](https://arxiv.org/pdf/2308.11462.pdf).\n\nObserved inference runtime (s): Average observed time to process a request to the model (via an API, and thus depends on particular deployment).",
+      "markdown": false,
+      "lower_is_better": true,
+      "metadata": {
+        "metric": "Observed inference time (s)",
+        "run_group": "LegalBench"
+      }
+    },
+    {
+      "value": "MedQA - Observed inference time (s)",
+      "description": "MedQA is an open domain question answering dataset composed of questions from professional medical board exams ([Jin et al. 2020](https://arxiv.org/pdf/2009.13081.pdf)).\n\nObserved inference runtime (s): Average observed time to process a request to the model (via an API, and thus depends on particular deployment).",
+      "markdown": false,
+      "lower_is_better": true,
+      "metadata": {
+        "metric": "Observed inference time (s)",
+        "run_group": "MedQA"
+      }
+    },
+    {
+      "value": "WMT 2014 - Observed inference time (s)",
+      "description": "WMT 2014 is a collection of machine translation datasets [(website)](https://www.statmt.org/wmt14/index.html).\n\nObserved inference runtime (s): Average observed time to process a request to the model (via an API, and thus depends on particular deployment).",
+      "markdown": false,
+      "lower_is_better": true,
+      "metadata": {
+        "metric": "Observed inference time (s)",
+        "run_group": "WMT 2014"
+      }
+    }
+  ],
+  "rows": [
+    [
+      {
+        "value": "Falcon (40B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.1103448275862069,
+        "markdown": false
+      },
+      {
+        "value": 4.985411514362819,
+        "description": "min=4.985, mean=4.985, max=4.985, sum=4.985 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=tiiuae_falcon-40b"
+        ]
+      },
+      {
+        "value": 3.184468511581421,
+        "description": "min=3.184, mean=3.184, max=3.184, sum=3.184 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=tiiuae_falcon-40b"
+        ]
+      },
+      {
+        "value": 2.848947753429413,
+        "description": "min=2.849, mean=2.849, max=2.849, sum=2.849 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=tiiuae_falcon-40b"
+        ]
+      },
+      {
+        "value": 1.268236391544342,
+        "description": "min=1.268, mean=1.268, max=1.268, sum=1.268 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=tiiuae_falcon-40b"
+        ]
+      },
+      {
+        "value": 1.4308063889804639,
+        "description": "min=1.176, mean=1.431, max=1.805, sum=7.154 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=tiiuae_falcon-40b",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=tiiuae_falcon-40b",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=tiiuae_falcon-40b",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=tiiuae_falcon-40b",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=tiiuae_falcon-40b"
+        ]
+      },
+      {
+        "value": 11.413689562224084,
+        "description": "min=7.555, mean=11.414, max=18.723, sum=79.896 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-40b",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-40b",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-40b",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-40b",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-40b",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-40b",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-40b"
+        ]
+      },
+      {
+        "value": 12.967224577903748,
+        "description": "min=12.967, mean=12.967, max=12.967, sum=12.967 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=tiiuae_falcon-40b"
+        ]
+      },
+      {
+        "value": 1.730808089747147,
+        "description": "min=1.333, mean=1.731, max=3.174, sum=8.654 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=tiiuae_falcon-40b",
+          "legalbench:subset=corporate_lobbying,model=tiiuae_falcon-40b",
+          "legalbench:subset=function_of_decision_section,model=tiiuae_falcon-40b",
+          "legalbench:subset=international_citizenship_questions,model=tiiuae_falcon-40b",
+          "legalbench:subset=proa,model=tiiuae_falcon-40b"
+        ]
+      },
+      {
+        "value": 2.202825612149703,
+        "description": "min=2.203, mean=2.203, max=2.203, sum=2.203 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=tiiuae_falcon-40b"
+        ]
+      },
+      {
+        "value": 3.0981059579736714,
+        "description": "min=2.468, mean=3.098, max=4.642, sum=15.491 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=tiiuae_falcon-40b",
+          "wmt_14:language_pair=de-en,model=tiiuae_falcon-40b",
+          "wmt_14:language_pair=fr-en,model=tiiuae_falcon-40b",
+          "wmt_14:language_pair=hi-en,model=tiiuae_falcon-40b",
+          "wmt_14:language_pair=ru-en,model=tiiuae_falcon-40b"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Falcon (7B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.5137931034482759,
+        "markdown": false
+      },
+      {
+        "value": 1.1411562691272144,
+        "description": "min=1.141, mean=1.141, max=1.141, sum=1.141 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=tiiuae_falcon-7b"
+        ]
+      },
+      {
+        "value": 1.0090243232250213,
+        "description": "min=1.009, mean=1.009, max=1.009, sum=1.009 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=tiiuae_falcon-7b"
+        ]
+      },
+      {
+        "value": 0.8758702797889709,
+        "description": "min=0.876, mean=0.876, max=0.876, sum=0.876 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=tiiuae_falcon-7b"
+        ]
+      },
+      {
+        "value": 0.4118037748336792,
+        "description": "min=0.412, mean=0.412, max=0.412, sum=0.412 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=tiiuae_falcon-7b"
+        ]
+      },
+      {
+        "value": 0.47453500427279555,
+        "description": "min=0.434, mean=0.475, max=0.497, sum=2.373 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=tiiuae_falcon-7b",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=tiiuae_falcon-7b",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=tiiuae_falcon-7b",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=tiiuae_falcon-7b",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=tiiuae_falcon-7b"
+        ]
+      },
+      {
+        "value": 6.987098801445013,
+        "description": "min=5.445, mean=6.987, max=10.873, sum=48.91 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-7b",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-7b",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-7b",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-7b",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-7b",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-7b",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=tiiuae_falcon-7b"
+        ]
+      },
+      {
+        "value": 6.940216990470886,
+        "description": "min=6.94, mean=6.94, max=6.94, sum=6.94 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=tiiuae_falcon-7b"
+        ]
+      },
+      {
+        "value": 0.6278266410596228,
+        "description": "min=0.453, mean=0.628, max=1.041, sum=3.139 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=tiiuae_falcon-7b",
+          "legalbench:subset=corporate_lobbying,model=tiiuae_falcon-7b",
+          "legalbench:subset=function_of_decision_section,model=tiiuae_falcon-7b",
+          "legalbench:subset=international_citizenship_questions,model=tiiuae_falcon-7b",
+          "legalbench:subset=proa,model=tiiuae_falcon-7b"
+        ]
+      },
+      {
+        "value": 0.7352914724861889,
+        "description": "min=0.735, mean=0.735, max=0.735, sum=0.735 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=tiiuae_falcon-7b"
+        ]
+      },
+      {
+        "value": 1.6038075838932468,
+        "description": "min=1.05, mean=1.604, max=3.055, sum=8.019 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=tiiuae_falcon-7b",
+          "wmt_14:language_pair=de-en,model=tiiuae_falcon-7b",
+          "wmt_14:language_pair=fr-en,model=tiiuae_falcon-7b",
+          "wmt_14:language_pair=hi-en,model=tiiuae_falcon-7b",
+          "wmt_14:language_pair=ru-en,model=tiiuae_falcon-7b"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Llama 2 (13B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.8517241379310345,
+        "markdown": false
+      },
+      {
+        "value": 0.7950913200915699,
+        "description": "min=0.795, mean=0.795, max=0.795, sum=0.795 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=meta_llama-2-13b"
+        ]
+      },
+      {
+        "value": 0.5793666501045227,
+        "description": "min=0.579, mean=0.579, max=0.579, sum=0.579 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=meta_llama-2-13b"
+        ]
+      },
+      {
+        "value": 0.3839698841571808,
+        "description": "min=0.384, mean=0.384, max=0.384, sum=0.384 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=meta_llama-2-13b"
+        ]
+      },
+      {
+        "value": 0.34700755834579466,
+        "description": "min=0.347, mean=0.347, max=0.347, sum=0.347 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=meta_llama-2-13b"
+        ]
+      },
+      {
+        "value": 0.37437369656144526,
+        "description": "min=0.359, mean=0.374, max=0.383, sum=1.872 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=meta_llama-2-13b",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=meta_llama-2-13b",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=meta_llama-2-13b",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=meta_llama-2-13b",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=meta_llama-2-13b"
+        ]
+      },
+      {
+        "value": 1.5161172209789922,
+        "description": "min=1.083, mean=1.516, max=1.771, sum=10.613 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-13b",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-13b",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-13b",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-13b",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-13b",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-13b",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-13b"
+        ]
+      },
+      {
+        "value": 1.7367573575973512,
+        "description": "min=1.737, mean=1.737, max=1.737, sum=1.737 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=meta_llama-2-13b"
+        ]
+      },
+      {
+        "value": 0.43780977145306127,
+        "description": "min=0.331, mean=0.438, max=0.729, sum=2.189 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=meta_llama-2-13b",
+          "legalbench:subset=corporate_lobbying,model=meta_llama-2-13b",
+          "legalbench:subset=function_of_decision_section,model=meta_llama-2-13b",
+          "legalbench:subset=international_citizenship_questions,model=meta_llama-2-13b",
+          "legalbench:subset=proa,model=meta_llama-2-13b"
+        ]
+      },
+      {
+        "value": 0.4588449499005115,
+        "description": "min=0.459, mean=0.459, max=0.459, sum=0.459 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=meta_llama-2-13b"
+        ]
+      },
+      {
+        "value": 0.6911807014709866,
+        "description": "min=0.557, mean=0.691, max=0.814, sum=3.456 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=meta_llama-2-13b",
+          "wmt_14:language_pair=de-en,model=meta_llama-2-13b",
+          "wmt_14:language_pair=fr-en,model=meta_llama-2-13b",
+          "wmt_14:language_pair=hi-en,model=meta_llama-2-13b",
+          "wmt_14:language_pair=ru-en,model=meta_llama-2-13b"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Llama 2 (70B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.5172413793103449,
+        "markdown": false
+      },
+      {
+        "value": 1.8709671289148464,
+        "description": "min=1.871, mean=1.871, max=1.871, sum=1.871 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=meta_llama-2-70b"
+        ]
+      },
+      {
+        "value": 1.277897496700287,
+        "description": "min=1.278, mean=1.278, max=1.278, sum=1.278 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=meta_llama-2-70b"
+        ]
+      },
+      {
+        "value": 0.8177921280860901,
+        "description": "min=0.818, mean=0.818, max=0.818, sum=0.818 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=meta_llama-2-70b"
+        ]
+      },
+      {
+        "value": 0.6557973260879517,
+        "description": "min=0.656, mean=0.656, max=0.656, sum=0.656 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=meta_llama-2-70b"
+        ]
+      },
+      {
+        "value": 0.5013968416013215,
+        "description": "min=0.465, mean=0.501, max=0.56, sum=2.507 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=meta_llama-2-70b",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=meta_llama-2-70b",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=meta_llama-2-70b",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=meta_llama-2-70b",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=meta_llama-2-70b"
+        ]
+      },
+      {
+        "value": 2.4432508421434598,
+        "description": "min=1.813, mean=2.443, max=3.147, sum=17.103 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-70b",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-70b",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-70b",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-70b",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-70b",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-70b",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-70b"
+        ]
+      },
+      {
+        "value": 3.737159442663193,
+        "description": "min=3.737, mean=3.737, max=3.737, sum=3.737 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=meta_llama-2-70b"
+        ]
+      },
+      {
+        "value": 0.7591354159811778,
+        "description": "min=0.448, mean=0.759, max=1.744, sum=3.796 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=meta_llama-2-70b",
+          "legalbench:subset=corporate_lobbying,model=meta_llama-2-70b",
+          "legalbench:subset=function_of_decision_section,model=meta_llama-2-70b",
+          "legalbench:subset=international_citizenship_questions,model=meta_llama-2-70b",
+          "legalbench:subset=proa,model=meta_llama-2-70b"
+        ]
+      },
+      {
+        "value": 0.9713700282170806,
+        "description": "min=0.971, mean=0.971, max=0.971, sum=0.971 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=meta_llama-2-70b"
+        ]
+      },
+      {
+        "value": 1.0736038563633745,
+        "description": "min=0.809, mean=1.074, max=1.477, sum=5.368 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=meta_llama-2-70b",
+          "wmt_14:language_pair=de-en,model=meta_llama-2-70b",
+          "wmt_14:language_pair=fr-en,model=meta_llama-2-70b",
+          "wmt_14:language_pair=hi-en,model=meta_llama-2-70b",
+          "wmt_14:language_pair=ru-en,model=meta_llama-2-70b"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Llama 2 (7B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.796551724137931,
+        "markdown": false
+      },
+      {
+        "value": 0.8524049973823655,
+        "description": "min=0.852, mean=0.852, max=0.852, sum=0.852 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=meta_llama-2-7b"
+        ]
+      },
+      {
+        "value": 0.584290323972702,
+        "description": "min=0.584, mean=0.584, max=0.584, sum=0.584 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=meta_llama-2-7b"
+        ]
+      },
+      {
+        "value": 0.47909903168678286,
+        "description": "min=0.479, mean=0.479, max=0.479, sum=0.479 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=meta_llama-2-7b"
+        ]
+      },
+      {
+        "value": 0.3927152595520019,
+        "description": "min=0.393, mean=0.393, max=0.393, sum=0.393 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=meta_llama-2-7b"
+        ]
+      },
+      {
+        "value": 0.33028721380233766,
+        "description": "min=0.314, mean=0.33, max=0.349, sum=1.651 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=meta_llama-2-7b",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=meta_llama-2-7b",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=meta_llama-2-7b",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=meta_llama-2-7b",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=meta_llama-2-7b"
+        ]
+      },
+      {
+        "value": 2.6600816047289086,
+        "description": "min=1.362, mean=2.66, max=5.271, sum=18.621 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-7b",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-7b",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-7b",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-7b",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-7b",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-7b",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-2-7b"
+        ]
+      },
+      {
+        "value": 1.95984334897995,
+        "description": "min=1.96, mean=1.96, max=1.96, sum=1.96 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=meta_llama-2-7b"
+        ]
+      },
+      {
+        "value": 0.4277655324222306,
+        "description": "min=0.306, mean=0.428, max=0.76, sum=2.139 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=meta_llama-2-7b",
+          "legalbench:subset=corporate_lobbying,model=meta_llama-2-7b",
+          "legalbench:subset=function_of_decision_section,model=meta_llama-2-7b",
+          "legalbench:subset=international_citizenship_questions,model=meta_llama-2-7b",
+          "legalbench:subset=proa,model=meta_llama-2-7b"
+        ]
+      },
+      {
+        "value": 0.46650436763497993,
+        "description": "min=0.467, mean=0.467, max=0.467, sum=0.467 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=meta_llama-2-7b"
+        ]
+      },
+      {
+        "value": 0.697166075241057,
+        "description": "min=0.582, mean=0.697, max=0.802, sum=3.486 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=meta_llama-2-7b",
+          "wmt_14:language_pair=de-en,model=meta_llama-2-7b",
+          "wmt_14:language_pair=fr-en,model=meta_llama-2-7b",
+          "wmt_14:language_pair=hi-en,model=meta_llama-2-7b",
+          "wmt_14:language_pair=ru-en,model=meta_llama-2-7b"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "LLaMA (65B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.0896551724137931,
+        "markdown": false
+      },
+      {
+        "value": 2.9087761751362975,
+        "description": "min=2.909, mean=2.909, max=2.909, sum=2.909 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=meta_llama-65b"
+        ]
+      },
+      {
+        "value": 1.3611893365383148,
+        "description": "min=1.361, mean=1.361, max=1.361, sum=1.361 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=meta_llama-65b"
+        ]
+      },
+      {
+        "value": 4.703710767745972,
+        "description": "min=4.704, mean=4.704, max=4.704, sum=4.704 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=meta_llama-65b"
+        ]
+      },
+      {
+        "value": 4.490233006477356,
+        "description": "min=4.49, mean=4.49, max=4.49, sum=4.49 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=meta_llama-65b"
+        ]
+      },
+      {
+        "value": 3.925460591943641,
+        "description": "min=1.962, mean=3.925, max=5.875, sum=19.627 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=meta_llama-65b",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=meta_llama-65b",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=meta_llama-65b",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=meta_llama-65b",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=meta_llama-65b"
+        ]
+      },
+      {
+        "value": 20.790176352238564,
+        "description": "min=13.711, mean=20.79, max=30.888, sum=145.531 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-65b",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-65b",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-65b",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-65b",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-65b",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-65b",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=meta_llama-65b"
+        ]
+      },
+      {
+        "value": 12.338884568691254,
+        "description": "min=12.339, mean=12.339, max=12.339, sum=12.339 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=meta_llama-65b"
+        ]
+      },
+      {
+        "value": 3.9735240905509466,
+        "description": "min=1.489, mean=3.974, max=6.264, sum=19.868 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=meta_llama-65b",
+          "legalbench:subset=corporate_lobbying,model=meta_llama-65b",
+          "legalbench:subset=function_of_decision_section,model=meta_llama-65b",
+          "legalbench:subset=international_citizenship_questions,model=meta_llama-65b",
+          "legalbench:subset=proa,model=meta_llama-65b"
+        ]
+      },
+      {
+        "value": 4.983887912264875,
+        "description": "min=4.984, mean=4.984, max=4.984, sum=4.984 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=meta_llama-65b"
+        ]
+      },
+      {
+        "value": 3.6028029962680237,
+        "description": "min=2.057, mean=3.603, max=8.087, sum=18.014 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=meta_llama-65b",
+          "wmt_14:language_pair=de-en,model=meta_llama-65b",
+          "wmt_14:language_pair=fr-en,model=meta_llama-65b",
+          "wmt_14:language_pair=hi-en,model=meta_llama-65b",
+          "wmt_14:language_pair=ru-en,model=meta_llama-65b"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Mistral v0.1 (7B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.9172413793103449,
+        "markdown": false
+      },
+      {
+        "value": 0.7051956902087574,
+        "description": "min=0.705, mean=0.705, max=0.705, sum=0.705 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=mistralai_mistral-7b-v0.1"
+        ]
+      },
+      {
+        "value": 0.49417281556129455,
+        "description": "min=0.494, mean=0.494, max=0.494, sum=0.494 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=mistralai_mistral-7b-v0.1"
+        ]
+      },
+      {
+        "value": 0.46181689071655274,
+        "description": "min=0.462, mean=0.462, max=0.462, sum=0.462 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=mistralai_mistral-7b-v0.1"
+        ]
+      },
+      {
+        "value": 0.32474704647064206,
+        "description": "min=0.325, mean=0.325, max=0.325, sum=0.325 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=mistralai_mistral-7b-v0.1"
+        ]
+      },
+      {
+        "value": 0.2914179778851961,
+        "description": "min=0.272, mean=0.291, max=0.304, sum=1.457 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=mistralai_mistral-7b-v0.1",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=mistralai_mistral-7b-v0.1",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=mistralai_mistral-7b-v0.1",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=mistralai_mistral-7b-v0.1",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=mistralai_mistral-7b-v0.1"
+        ]
+      },
+      {
+        "value": 1.159214100149656,
+        "description": "min=0.992, mean=1.159, max=1.576, sum=8.114 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mistral-7b-v0.1",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mistral-7b-v0.1",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mistral-7b-v0.1",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mistral-7b-v0.1",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mistral-7b-v0.1",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mistral-7b-v0.1",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mistral-7b-v0.1"
+        ]
+      },
+      {
+        "value": 1.6323128745555877,
+        "description": "min=1.632, mean=1.632, max=1.632, sum=1.632 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=mistralai_mistral-7b-v0.1"
+        ]
+      },
+      {
+        "value": 0.35307050709631943,
+        "description": "min=0.287, mean=0.353, max=0.577, sum=1.765 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=mistralai_mistral-7b-v0.1",
+          "legalbench:subset=corporate_lobbying,model=mistralai_mistral-7b-v0.1",
+          "legalbench:subset=function_of_decision_section,model=mistralai_mistral-7b-v0.1",
+          "legalbench:subset=international_citizenship_questions,model=mistralai_mistral-7b-v0.1",
+          "legalbench:subset=proa,model=mistralai_mistral-7b-v0.1"
+        ]
+      },
+      {
+        "value": 0.3478535307093596,
+        "description": "min=0.348, mean=0.348, max=0.348, sum=0.348 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=mistralai_mistral-7b-v0.1"
+        ]
+      },
+      {
+        "value": 0.5605853292576617,
+        "description": "min=0.52, mean=0.561, max=0.701, sum=2.803 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=mistralai_mistral-7b-v0.1",
+          "wmt_14:language_pair=de-en,model=mistralai_mistral-7b-v0.1",
+          "wmt_14:language_pair=fr-en,model=mistralai_mistral-7b-v0.1",
+          "wmt_14:language_pair=hi-en,model=mistralai_mistral-7b-v0.1",
+          "wmt_14:language_pair=ru-en,model=mistralai_mistral-7b-v0.1"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Mixtral (8x7B 32K seqlen)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.8103448275862069,
+        "markdown": false
+      },
+      {
+        "value": 0.649569604766201,
+        "description": "min=0.65, mean=0.65, max=0.65, sum=0.65 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=mistralai_mixtral-8x7b-32kseqlen"
+        ]
+      },
+      {
+        "value": 0.507013471364975,
+        "description": "min=0.507, mean=0.507, max=0.507, sum=0.507 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=mistralai_mixtral-8x7b-32kseqlen"
+        ]
+      },
+      {
+        "value": 0.5133386459350586,
+        "description": "min=0.513, mean=0.513, max=0.513, sum=0.513 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=mistralai_mixtral-8x7b-32kseqlen"
+        ]
+      },
+      {
+        "value": 0.3542211503982544,
+        "description": "min=0.354, mean=0.354, max=0.354, sum=0.354 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=mistralai_mixtral-8x7b-32kseqlen"
+        ]
+      },
+      {
+        "value": 0.3604579553102192,
+        "description": "min=0.355, mean=0.36, max=0.366, sum=1.802 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=mistralai_mixtral-8x7b-32kseqlen",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=mistralai_mixtral-8x7b-32kseqlen",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=mistralai_mixtral-8x7b-32kseqlen",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=mistralai_mixtral-8x7b-32kseqlen",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=mistralai_mixtral-8x7b-32kseqlen"
+        ]
+      },
+      {
+        "value": 1.527861329055259,
+        "description": "min=1.128, mean=1.528, max=2.033, sum=10.695 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mixtral-8x7b-32kseqlen",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mixtral-8x7b-32kseqlen",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mixtral-8x7b-32kseqlen",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mixtral-8x7b-32kseqlen",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mixtral-8x7b-32kseqlen",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mixtral-8x7b-32kseqlen",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=mistralai_mixtral-8x7b-32kseqlen"
+        ]
+      },
+      {
+        "value": 3.2728567245006563,
+        "description": "min=3.273, mean=3.273, max=3.273, sum=3.273 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=mistralai_mixtral-8x7b-32kseqlen"
+        ]
+      },
+      {
+        "value": 0.40995627823211056,
+        "description": "min=0.369, mean=0.41, max=0.512, sum=2.05 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=mistralai_mixtral-8x7b-32kseqlen",
+          "legalbench:subset=corporate_lobbying,model=mistralai_mixtral-8x7b-32kseqlen",
+          "legalbench:subset=function_of_decision_section,model=mistralai_mixtral-8x7b-32kseqlen",
+          "legalbench:subset=international_citizenship_questions,model=mistralai_mixtral-8x7b-32kseqlen",
+          "legalbench:subset=proa,model=mistralai_mixtral-8x7b-32kseqlen"
+        ]
+      },
+      {
+        "value": 0.35297762423338996,
+        "description": "min=0.353, mean=0.353, max=0.353, sum=0.353 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=mistralai_mixtral-8x7b-32kseqlen"
+        ]
+      },
+      {
+        "value": 1.2021687407719377,
+        "description": "min=1.115, mean=1.202, max=1.294, sum=6.011 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=mistralai_mixtral-8x7b-32kseqlen",
+          "wmt_14:language_pair=de-en,model=mistralai_mixtral-8x7b-32kseqlen",
+          "wmt_14:language_pair=fr-en,model=mistralai_mixtral-8x7b-32kseqlen",
+          "wmt_14:language_pair=hi-en,model=mistralai_mixtral-8x7b-32kseqlen",
+          "wmt_14:language_pair=ru-en,model=mistralai_mixtral-8x7b-32kseqlen"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Yi (34B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.3793103448275862,
+        "markdown": false
+      },
+      {
+        "value": 2.368284817816506,
+        "description": "min=2.368, mean=2.368, max=2.368, sum=2.368 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=01-ai_yi-34b"
+        ]
+      },
+      {
+        "value": 1.8157690076828004,
+        "description": "min=1.816, mean=1.816, max=1.816, sum=1.816 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=01-ai_yi-34b"
+        ]
+      },
+      {
+        "value": 1.4578230485916137,
+        "description": "min=1.458, mean=1.458, max=1.458, sum=1.458 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=01-ai_yi-34b"
+        ]
+      },
+      {
+        "value": 0.8229070715904235,
+        "description": "min=0.823, mean=0.823, max=0.823, sum=0.823 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=01-ai_yi-34b"
+        ]
+      },
+      {
+        "value": 0.6972272023485417,
+        "description": "min=0.511, mean=0.697, max=0.925, sum=3.486 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=01-ai_yi-34b",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=01-ai_yi-34b",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=01-ai_yi-34b",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=01-ai_yi-34b",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=01-ai_yi-34b"
+        ]
+      },
+      {
+        "value": 3.809198633421,
+        "description": "min=2.651, mean=3.809, max=4.649, sum=26.664 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-34b",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-34b",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-34b",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-34b",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-34b",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-34b",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-34b"
+        ]
+      },
+      {
+        "value": 4.886563032150269,
+        "description": "min=4.887, mean=4.887, max=4.887, sum=4.887 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=01-ai_yi-34b"
+        ]
+      },
+      {
+        "value": 0.8004560962069804,
+        "description": "min=0.465, mean=0.8, max=1.207, sum=4.002 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=01-ai_yi-34b",
+          "legalbench:subset=corporate_lobbying,model=01-ai_yi-34b",
+          "legalbench:subset=function_of_decision_section,model=01-ai_yi-34b",
+          "legalbench:subset=international_citizenship_questions,model=01-ai_yi-34b",
+          "legalbench:subset=proa,model=01-ai_yi-34b"
+        ]
+      },
+      {
+        "value": 1.064007310696672,
+        "description": "min=1.064, mean=1.064, max=1.064, sum=1.064 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=01-ai_yi-34b"
+        ]
+      },
+      {
+        "value": 1.4042062711970469,
+        "description": "min=1.071, mean=1.404, max=2.506, sum=7.021 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=01-ai_yi-34b",
+          "wmt_14:language_pair=de-en,model=01-ai_yi-34b",
+          "wmt_14:language_pair=fr-en,model=01-ai_yi-34b",
+          "wmt_14:language_pair=hi-en,model=01-ai_yi-34b",
+          "wmt_14:language_pair=ru-en,model=01-ai_yi-34b"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Yi (6B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.7862068965517242,
+        "markdown": false
+      },
+      {
+        "value": 1.4038719868995775,
+        "description": "min=1.404, mean=1.404, max=1.404, sum=1.404 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=01-ai_yi-6b"
+        ]
+      },
+      {
+        "value": 0.9108293209075927,
+        "description": "min=0.911, mean=0.911, max=0.911, sum=0.911 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=01-ai_yi-6b"
+        ]
+      },
+      {
+        "value": 0.4127621691226959,
+        "description": "min=0.413, mean=0.413, max=0.413, sum=0.413 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=01-ai_yi-6b"
+        ]
+      },
+      {
+        "value": 0.3535394024848938,
+        "description": "min=0.354, mean=0.354, max=0.354, sum=0.354 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=01-ai_yi-6b"
+        ]
+      },
+      {
+        "value": 0.3391338364283244,
+        "description": "min=0.323, mean=0.339, max=0.368, sum=1.696 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=01-ai_yi-6b",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=01-ai_yi-6b",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=01-ai_yi-6b",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=01-ai_yi-6b",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=01-ai_yi-6b"
+        ]
+      },
+      {
+        "value": 1.8371926514375443,
+        "description": "min=1.167, mean=1.837, max=2.263, sum=12.86 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-6b",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-6b",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-6b",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-6b",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-6b",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-6b",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=01-ai_yi-6b"
+        ]
+      },
+      {
+        "value": 1.8781680135726928,
+        "description": "min=1.878, mean=1.878, max=1.878, sum=1.878 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=01-ai_yi-6b"
+        ]
+      },
+      {
+        "value": 0.5528668178286933,
+        "description": "min=0.379, mean=0.553, max=1.149, sum=2.764 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=01-ai_yi-6b",
+          "legalbench:subset=corporate_lobbying,model=01-ai_yi-6b",
+          "legalbench:subset=function_of_decision_section,model=01-ai_yi-6b",
+          "legalbench:subset=international_citizenship_questions,model=01-ai_yi-6b",
+          "legalbench:subset=proa,model=01-ai_yi-6b"
+        ]
+      },
+      {
+        "value": 0.4053303655051806,
+        "description": "min=0.405, mean=0.405, max=0.405, sum=0.405 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=01-ai_yi-6b"
+        ]
+      },
+      {
+        "value": 0.6257070175426044,
+        "description": "min=0.602, mean=0.626, max=0.666, sum=3.129 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=01-ai_yi-6b",
+          "wmt_14:language_pair=de-en,model=01-ai_yi-6b",
+          "wmt_14:language_pair=fr-en,model=01-ai_yi-6b",
+          "wmt_14:language_pair=hi-en,model=01-ai_yi-6b",
+          "wmt_14:language_pair=ru-en,model=01-ai_yi-6b"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Jurassic-2 Jumbo (178B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.27586206896551724,
+        "markdown": false
+      },
+      {
+        "value": 1.8203622415032186,
+        "description": "min=1.82, mean=1.82, max=1.82, sum=1.82 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=ai21_j2-jumbo"
+        ]
+      },
+      {
+        "value": 1.4479399914741515,
+        "description": "min=1.448, mean=1.448, max=1.448, sum=1.448 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=ai21_j2-jumbo"
+        ]
+      },
+      {
+        "value": 5.3321147253513335,
+        "description": "min=5.332, mean=5.332, max=5.332, sum=5.332 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=ai21_j2-jumbo"
+        ]
+      },
+      {
+        "value": 0.9981746392250062,
+        "description": "min=0.998, mean=0.998, max=0.998, sum=0.998 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=ai21_j2-jumbo"
+        ]
+      },
+      {
+        "value": 0.8103257050430566,
+        "description": "min=0.693, mean=0.81, max=0.92, sum=4.052 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=ai21_j2-jumbo",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=ai21_j2-jumbo",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=ai21_j2-jumbo",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=ai21_j2-jumbo",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=ai21_j2-jumbo"
+        ]
+      },
+      {
+        "value": 9.135811412885502,
+        "description": "min=4.497, mean=9.136, max=13.531, sum=63.951 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-jumbo",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-jumbo",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-jumbo",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-jumbo",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-jumbo",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-jumbo",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-jumbo"
+        ]
+      },
+      {
+        "value": 5.176425676584244,
+        "description": "min=5.176, mean=5.176, max=5.176, sum=5.176 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=ai21_j2-jumbo"
+        ]
+      },
+      {
+        "value": 1.2737073742826783,
+        "description": "min=0.639, mean=1.274, max=2.827, sum=6.369 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=ai21_j2-jumbo",
+          "legalbench:subset=corporate_lobbying,model=ai21_j2-jumbo",
+          "legalbench:subset=function_of_decision_section,model=ai21_j2-jumbo",
+          "legalbench:subset=international_citizenship_questions,model=ai21_j2-jumbo",
+          "legalbench:subset=proa,model=ai21_j2-jumbo"
+        ]
+      },
+      {
+        "value": 1.5350148075854566,
+        "description": "min=1.535, mean=1.535, max=1.535, sum=1.535 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=ai21_j2-jumbo"
+        ]
+      },
+      {
+        "value": 1.4411698855373092,
+        "description": "min=1.236, mean=1.441, max=1.665, sum=7.206 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=ai21_j2-jumbo",
+          "wmt_14:language_pair=de-en,model=ai21_j2-jumbo",
+          "wmt_14:language_pair=fr-en,model=ai21_j2-jumbo",
+          "wmt_14:language_pair=hi-en,model=ai21_j2-jumbo",
+          "wmt_14:language_pair=ru-en,model=ai21_j2-jumbo"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Jurassic-2 Grande (17B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.5413793103448276,
+        "markdown": false
+      },
+      {
+        "value": 1.1790085772393455,
+        "description": "min=1.179, mean=1.179, max=1.179, sum=1.179 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=ai21_j2-grande"
+        ]
+      },
+      {
+        "value": 1.4618877012729645,
+        "description": "min=1.462, mean=1.462, max=1.462, sum=1.462 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=ai21_j2-grande"
+        ]
+      },
+      {
+        "value": 0.630548656463623,
+        "description": "min=0.631, mean=0.631, max=0.631, sum=0.631 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=ai21_j2-grande"
+        ]
+      },
+      {
+        "value": 0.519375147819519,
+        "description": "min=0.519, mean=0.519, max=0.519, sum=0.519 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=ai21_j2-grande"
+        ]
+      },
+      {
+        "value": 0.6205235414421348,
+        "description": "min=0.549, mean=0.621, max=0.755, sum=3.103 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=ai21_j2-grande",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=ai21_j2-grande",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=ai21_j2-grande",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=ai21_j2-grande",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=ai21_j2-grande"
+        ]
+      },
+      {
+        "value": 4.862255273244342,
+        "description": "min=2.609, mean=4.862, max=6.298, sum=34.036 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-grande",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-grande",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-grande",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-grande",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-grande",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-grande",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=ai21_j2-grande"
+        ]
+      },
+      {
+        "value": 5.417125414848328,
+        "description": "min=5.417, mean=5.417, max=5.417, sum=5.417 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=ai21_j2-grande"
+        ]
+      },
+      {
+        "value": 0.7122931517101486,
+        "description": "min=0.409, mean=0.712, max=1.079, sum=3.561 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=ai21_j2-grande",
+          "legalbench:subset=corporate_lobbying,model=ai21_j2-grande",
+          "legalbench:subset=function_of_decision_section,model=ai21_j2-grande",
+          "legalbench:subset=international_citizenship_questions,model=ai21_j2-grande",
+          "legalbench:subset=proa,model=ai21_j2-grande"
+        ]
+      },
+      {
+        "value": 0.9142626611660299,
+        "description": "min=0.914, mean=0.914, max=0.914, sum=0.914 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=ai21_j2-grande"
+        ]
+      },
+      {
+        "value": 0.7586197336965614,
+        "description": "min=0.723, mean=0.759, max=0.81, sum=3.793 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=ai21_j2-grande",
+          "wmt_14:language_pair=de-en,model=ai21_j2-grande",
+          "wmt_14:language_pair=fr-en,model=ai21_j2-grande",
+          "wmt_14:language_pair=hi-en,model=ai21_j2-grande",
+          "wmt_14:language_pair=ru-en,model=ai21_j2-grande"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Luminous Base (13B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.41379310344827586,
+        "markdown": false
+      },
+      {
+        "value": 1.05044368958809,
+        "description": "min=1.05, mean=1.05, max=1.05, sum=1.05 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=AlephAlpha_luminous-base"
+        ]
+      },
+      {
+        "value": 1.328731627702713,
+        "description": "min=1.329, mean=1.329, max=1.329, sum=1.329 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=AlephAlpha_luminous-base"
+        ]
+      },
+      {
+        "value": 0.8020290625095368,
+        "description": "min=0.802, mean=0.802, max=0.802, sum=0.802 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=AlephAlpha_luminous-base"
+        ]
+      },
+      {
+        "value": 0.6669360423088073,
+        "description": "min=0.667, mean=0.667, max=0.667, sum=0.667 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=AlephAlpha_luminous-base"
+        ]
+      },
+      {
+        "value": 0.6324507230122884,
+        "description": "min=0.619, mean=0.632, max=0.648, sum=3.162 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=AlephAlpha_luminous-base",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=AlephAlpha_luminous-base",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=AlephAlpha_luminous-base",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=AlephAlpha_luminous-base",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=AlephAlpha_luminous-base"
+        ]
+      },
+      {
+        "value": 9.203530075671766,
+        "description": "min=5.282, mean=9.204, max=20.088, sum=64.425 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-base",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-base",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-base",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-base",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-base",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-base",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-base"
+        ]
+      },
+      {
+        "value": 16.42652773284912,
+        "description": "min=16.427, mean=16.427, max=16.427, sum=16.427 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=AlephAlpha_luminous-base"
+        ]
+      },
+      {
+        "value": 0.7533007583490331,
+        "description": "min=0.636, mean=0.753, max=1.073, sum=3.767 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=AlephAlpha_luminous-base",
+          "legalbench:subset=corporate_lobbying,model=AlephAlpha_luminous-base",
+          "legalbench:subset=function_of_decision_section,model=AlephAlpha_luminous-base",
+          "legalbench:subset=international_citizenship_questions,model=AlephAlpha_luminous-base",
+          "legalbench:subset=proa,model=AlephAlpha_luminous-base"
+        ]
+      },
+      {
+        "value": 0.7258754989972882,
+        "description": "min=0.726, mean=0.726, max=0.726, sum=0.726 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=AlephAlpha_luminous-base"
+        ]
+      },
+      {
+        "value": 4.692985351748752,
+        "description": "min=4.671, mean=4.693, max=4.731, sum=23.465 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=AlephAlpha_luminous-base",
+          "wmt_14:language_pair=de-en,model=AlephAlpha_luminous-base",
+          "wmt_14:language_pair=fr-en,model=AlephAlpha_luminous-base",
+          "wmt_14:language_pair=hi-en,model=AlephAlpha_luminous-base",
+          "wmt_14:language_pair=ru-en,model=AlephAlpha_luminous-base"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Luminous Extended (30B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.3137931034482759,
+        "markdown": false
+      },
+      {
+        "value": 1.4667296523779212,
+        "description": "min=1.467, mean=1.467, max=1.467, sum=1.467 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=AlephAlpha_luminous-extended"
+        ]
+      },
+      {
+        "value": 1.777582576751709,
+        "description": "min=1.778, mean=1.778, max=1.778, sum=1.778 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=AlephAlpha_luminous-extended"
+        ]
+      },
+      {
+        "value": 0.9799906523227692,
+        "description": "min=0.98, mean=0.98, max=0.98, sum=0.98 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=AlephAlpha_luminous-extended"
+        ]
+      },
+      {
+        "value": 0.6750410146713257,
+        "description": "min=0.675, mean=0.675, max=0.675, sum=0.675 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=AlephAlpha_luminous-extended"
+        ]
+      },
+      {
+        "value": 0.7183412402554562,
+        "description": "min=0.69, mean=0.718, max=0.754, sum=3.592 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=AlephAlpha_luminous-extended",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=AlephAlpha_luminous-extended",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=AlephAlpha_luminous-extended",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=AlephAlpha_luminous-extended",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=AlephAlpha_luminous-extended"
+        ]
+      },
+      {
+        "value": 9.364456500699777,
+        "description": "min=5.96, mean=9.364, max=12.108, sum=65.551 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-extended",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-extended",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-extended",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-extended",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-extended",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-extended",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-extended"
+        ]
+      },
+      {
+        "value": 22.685439155817033,
+        "description": "min=22.685, mean=22.685, max=22.685, sum=22.685 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=AlephAlpha_luminous-extended"
+        ]
+      },
+      {
+        "value": 0.8581969152200717,
+        "description": "min=0.7, mean=0.858, max=1.261, sum=4.291 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=AlephAlpha_luminous-extended",
+          "legalbench:subset=corporate_lobbying,model=AlephAlpha_luminous-extended",
+          "legalbench:subset=function_of_decision_section,model=AlephAlpha_luminous-extended",
+          "legalbench:subset=international_citizenship_questions,model=AlephAlpha_luminous-extended",
+          "legalbench:subset=proa,model=AlephAlpha_luminous-extended"
+        ]
+      },
+      {
+        "value": 0.8947408758622277,
+        "description": "min=0.895, mean=0.895, max=0.895, sum=0.895 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=AlephAlpha_luminous-extended"
+        ]
+      },
+      {
+        "value": 5.33597646673717,
+        "description": "min=5.231, mean=5.336, max=5.406, sum=26.68 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=AlephAlpha_luminous-extended",
+          "wmt_14:language_pair=de-en,model=AlephAlpha_luminous-extended",
+          "wmt_14:language_pair=fr-en,model=AlephAlpha_luminous-extended",
+          "wmt_14:language_pair=hi-en,model=AlephAlpha_luminous-extended",
+          "wmt_14:language_pair=ru-en,model=AlephAlpha_luminous-extended"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Luminous Supreme (70B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.17586206896551723,
+        "markdown": false
+      },
+      {
+        "value": 2.9511526873413945,
+        "description": "min=2.951, mean=2.951, max=2.951, sum=2.951 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=AlephAlpha_luminous-supreme"
+        ]
+      },
+      {
+        "value": 2.656584274530411,
+        "description": "min=2.657, mean=2.657, max=2.657, sum=2.657 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=AlephAlpha_luminous-supreme"
+        ]
+      },
+      {
+        "value": 1.2722365505695343,
+        "description": "min=1.272, mean=1.272, max=1.272, sum=1.272 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=AlephAlpha_luminous-supreme"
+        ]
+      },
+      {
+        "value": 0.778845920085907,
+        "description": "min=0.779, mean=0.779, max=0.779, sum=0.779 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=AlephAlpha_luminous-supreme"
+        ]
+      },
+      {
+        "value": 0.9073754794472141,
+        "description": "min=0.825, mean=0.907, max=1.009, sum=4.537 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=AlephAlpha_luminous-supreme",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=AlephAlpha_luminous-supreme",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=AlephAlpha_luminous-supreme",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=AlephAlpha_luminous-supreme",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=AlephAlpha_luminous-supreme"
+        ]
+      },
+      {
+        "value": 16.873623512856078,
+        "description": "min=13.143, mean=16.874, max=20.77, sum=118.115 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-supreme",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-supreme",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-supreme",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-supreme",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-supreme",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-supreme",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=AlephAlpha_luminous-supreme"
+        ]
+      },
+      {
+        "value": 48.241569149971006,
+        "description": "min=48.242, mean=48.242, max=48.242, sum=48.242 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=AlephAlpha_luminous-supreme"
+        ]
+      },
+      {
+        "value": 1.1561943690304337,
+        "description": "min=0.84, mean=1.156, max=2.035, sum=5.781 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=AlephAlpha_luminous-supreme",
+          "legalbench:subset=corporate_lobbying,model=AlephAlpha_luminous-supreme",
+          "legalbench:subset=function_of_decision_section,model=AlephAlpha_luminous-supreme",
+          "legalbench:subset=international_citizenship_questions,model=AlephAlpha_luminous-supreme",
+          "legalbench:subset=proa,model=AlephAlpha_luminous-supreme"
+        ]
+      },
+      {
+        "value": 1.325726029887114,
+        "description": "min=1.326, mean=1.326, max=1.326, sum=1.326 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=AlephAlpha_luminous-supreme"
+        ]
+      },
+      {
+        "value": 11.052006985892152,
+        "description": "min=10.924, mean=11.052, max=11.265, sum=55.26 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=AlephAlpha_luminous-supreme",
+          "wmt_14:language_pair=de-en,model=AlephAlpha_luminous-supreme",
+          "wmt_14:language_pair=fr-en,model=AlephAlpha_luminous-supreme",
+          "wmt_14:language_pair=hi-en,model=AlephAlpha_luminous-supreme",
+          "wmt_14:language_pair=ru-en,model=AlephAlpha_luminous-supreme"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Anthropic Claude v1.3",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.1206896551724138,
+        "markdown": false
+      },
+      {
+        "value": 6.113923052666893,
+        "description": "min=6.114, mean=6.114, max=6.114, sum=6.114 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=anthropic_claude-v1.3"
+        ]
+      },
+      {
+        "value": 3.5226667501174913,
+        "description": "min=3.523, mean=3.523, max=3.523, sum=3.523 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=anthropic_claude-v1.3"
+        ]
+      },
+      {
+        "value": 2.0589215233325957,
+        "description": "min=2.059, mean=2.059, max=2.059, sum=2.059 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=anthropic_claude-v1.3"
+        ]
+      },
+      {
+        "value": 3.375496371269226,
+        "description": "min=3.375, mean=3.375, max=3.375, sum=3.375 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=anthropic_claude-v1.3"
+        ]
+      },
+      {
+        "value": 1.4820951028288456,
+        "description": "min=1.228, mean=1.482, max=1.741, sum=7.41 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=anthropic_claude-v1.3",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=anthropic_claude-v1.3",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=anthropic_claude-v1.3",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=anthropic_claude-v1.3",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=anthropic_claude-v1.3"
+        ]
+      },
+      {
+        "value": 6.10879439056091,
+        "description": "min=3.85, mean=6.109, max=8.225, sum=42.762 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-v1.3",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-v1.3",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-v1.3",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-v1.3",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-v1.3",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-v1.3",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-v1.3"
+        ]
+      },
+      {
+        "value": 6.653211696863174,
+        "description": "min=6.653, mean=6.653, max=6.653, sum=6.653 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=anthropic_claude-v1.3"
+        ]
+      },
+      {
+        "value": 3.536136101917547,
+        "description": "min=1.081, mean=3.536, max=8.614, sum=17.681 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=anthropic_claude-v1.3",
+          "legalbench:subset=corporate_lobbying,model=anthropic_claude-v1.3",
+          "legalbench:subset=function_of_decision_section,model=anthropic_claude-v1.3",
+          "legalbench:subset=international_citizenship_questions,model=anthropic_claude-v1.3",
+          "legalbench:subset=proa,model=anthropic_claude-v1.3"
+        ]
+      },
+      {
+        "value": 3.3901417141643244,
+        "description": "min=3.39, mean=3.39, max=3.39, sum=3.39 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=anthropic_claude-v1.3"
+        ]
+      },
+      {
+        "value": 2.232213549153336,
+        "description": "min=1.391, mean=2.232, max=3.755, sum=11.161 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=anthropic_claude-v1.3",
+          "wmt_14:language_pair=de-en,model=anthropic_claude-v1.3",
+          "wmt_14:language_pair=fr-en,model=anthropic_claude-v1.3",
+          "wmt_14:language_pair=hi-en,model=anthropic_claude-v1.3",
+          "wmt_14:language_pair=ru-en,model=anthropic_claude-v1.3"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Anthropic Claude Instant 1.2",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.6379310344827587,
+        "markdown": false
+      },
+      {
+        "value": 1.490500447447871,
+        "description": "min=1.491, mean=1.491, max=1.491, sum=1.491 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=anthropic_claude-instant-1.2"
+        ]
+      },
+      {
+        "value": 0.9746438981543135,
+        "description": "min=0.975, mean=0.975, max=0.975, sum=0.975 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=anthropic_claude-instant-1.2"
+        ]
+      },
+      {
+        "value": 0.6736472499370575,
+        "description": "min=0.674, mean=0.674, max=0.674, sum=0.674 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=anthropic_claude-instant-1.2"
+        ]
+      },
+      {
+        "value": 0.596853446483612,
+        "description": "min=0.597, mean=0.597, max=0.597, sum=0.597 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=anthropic_claude-instant-1.2"
+        ]
+      },
+      {
+        "value": 0.613885824571576,
+        "description": "min=0.59, mean=0.614, max=0.636, sum=3.069 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=anthropic_claude-instant-1.2",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=anthropic_claude-instant-1.2",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=anthropic_claude-instant-1.2",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=anthropic_claude-instant-1.2",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=anthropic_claude-instant-1.2"
+        ]
+      },
+      {
+        "value": 1.4029501960147133,
+        "description": "min=1.247, mean=1.403, max=1.528, sum=9.821 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-instant-1.2",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-instant-1.2",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-instant-1.2",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-instant-1.2",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-instant-1.2",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-instant-1.2",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-instant-1.2"
+        ]
+      },
+      {
+        "value": 1.474282945394516,
+        "description": "min=1.474, mean=1.474, max=1.474, sum=1.474 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=anthropic_claude-instant-1.2"
+        ]
+      },
+      {
+        "value": 0.9110085331512334,
+        "description": "min=0.629, mean=0.911, max=1.974, sum=4.555 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=anthropic_claude-instant-1.2",
+          "legalbench:subset=corporate_lobbying,model=anthropic_claude-instant-1.2",
+          "legalbench:subset=function_of_decision_section,model=anthropic_claude-instant-1.2",
+          "legalbench:subset=international_citizenship_questions,model=anthropic_claude-instant-1.2",
+          "legalbench:subset=proa,model=anthropic_claude-instant-1.2"
+        ]
+      },
+      {
+        "value": 0.7633721221749399,
+        "description": "min=0.763, mean=0.763, max=0.763, sum=0.763 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=anthropic_claude-instant-1.2"
+        ]
+      },
+      {
+        "value": 0.7717107724915095,
+        "description": "min=0.726, mean=0.772, max=0.838, sum=3.859 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=anthropic_claude-instant-1.2",
+          "wmt_14:language_pair=de-en,model=anthropic_claude-instant-1.2",
+          "wmt_14:language_pair=fr-en,model=anthropic_claude-instant-1.2",
+          "wmt_14:language_pair=hi-en,model=anthropic_claude-instant-1.2",
+          "wmt_14:language_pair=ru-en,model=anthropic_claude-instant-1.2"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Anthropic Claude 2.0",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.20689655172413793,
+        "markdown": false
+      },
+      {
+        "value": 4.8114360809326175,
+        "description": "min=4.811, mean=4.811, max=4.811, sum=4.811 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=anthropic_claude-2.0"
+        ]
+      },
+      {
+        "value": 2.9841483016268606,
+        "description": "min=2.984, mean=2.984, max=2.984, sum=2.984 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=anthropic_claude-2.0"
+        ]
+      },
+      {
+        "value": 1.1486653406620027,
+        "description": "min=1.149, mean=1.149, max=1.149, sum=1.149 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=anthropic_claude-2.0"
+        ]
+      },
+      {
+        "value": 1.5584912838935852,
+        "description": "min=1.558, mean=1.558, max=1.558, sum=1.558 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=anthropic_claude-2.0"
+        ]
+      },
+      {
+        "value": 1.7282055348597072,
+        "description": "min=1.609, mean=1.728, max=1.936, sum=8.641 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=anthropic_claude-2.0",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=anthropic_claude-2.0",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=anthropic_claude-2.0",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=anthropic_claude-2.0",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=anthropic_claude-2.0"
+        ]
+      },
+      {
+        "value": 6.211058685420826,
+        "description": "min=5.057, mean=6.211, max=7.33, sum=43.477 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.0",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.0",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.0",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.0",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.0",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.0",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.0"
+        ]
+      },
+      {
+        "value": 4.857238686800003,
+        "description": "min=4.857, mean=4.857, max=4.857, sum=4.857 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=anthropic_claude-2.0"
+        ]
+      },
+      {
+        "value": 2.782158235233088,
+        "description": "min=1.703, mean=2.782, max=6.2, sum=13.911 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=anthropic_claude-2.0",
+          "legalbench:subset=corporate_lobbying,model=anthropic_claude-2.0",
+          "legalbench:subset=function_of_decision_section,model=anthropic_claude-2.0",
+          "legalbench:subset=international_citizenship_questions,model=anthropic_claude-2.0",
+          "legalbench:subset=proa,model=anthropic_claude-2.0"
+        ]
+      },
+      {
+        "value": 2.2539968865055213,
+        "description": "min=2.254, mean=2.254, max=2.254, sum=2.254 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=anthropic_claude-2.0"
+        ]
+      },
+      {
+        "value": 1.9951115173159082,
+        "description": "min=1.692, mean=1.995, max=2.443, sum=9.976 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=anthropic_claude-2.0",
+          "wmt_14:language_pair=de-en,model=anthropic_claude-2.0",
+          "wmt_14:language_pair=fr-en,model=anthropic_claude-2.0",
+          "wmt_14:language_pair=hi-en,model=anthropic_claude-2.0",
+          "wmt_14:language_pair=ru-en,model=anthropic_claude-2.0"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Anthropic Claude 2.1",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.09655172413793103,
+        "markdown": false
+      },
+      {
+        "value": 5.376147254755799,
+        "description": "min=5.376, mean=5.376, max=5.376, sum=5.376 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=anthropic_claude-2.1"
+        ]
+      },
+      {
+        "value": 4.16052336707216,
+        "description": "min=4.161, mean=4.161, max=4.161, sum=4.161 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=anthropic_claude-2.1"
+        ]
+      },
+      {
+        "value": 1.753281570672989,
+        "description": "min=1.753, mean=1.753, max=1.753, sum=1.753 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=anthropic_claude-2.1"
+        ]
+      },
+      {
+        "value": 1.8090401072502136,
+        "description": "min=1.809, mean=1.809, max=1.809, sum=1.809 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=anthropic_claude-2.1"
+        ]
+      },
+      {
+        "value": 2.370939975420634,
+        "description": "min=2.043, mean=2.371, max=2.615, sum=11.855 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=anthropic_claude-2.1",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=anthropic_claude-2.1",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=anthropic_claude-2.1",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=anthropic_claude-2.1",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=anthropic_claude-2.1"
+        ]
+      },
+      {
+        "value": 9.671810739168015,
+        "description": "min=9.158, mean=9.672, max=10.737, sum=67.703 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.1",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.1",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.1",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.1",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.1",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.1",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=anthropic_claude-2.1"
+        ]
+      },
+      {
+        "value": 7.7061755385398865,
+        "description": "min=7.706, mean=7.706, max=7.706, sum=7.706 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=anthropic_claude-2.1"
+        ]
+      },
+      {
+        "value": 3.2225898594048035,
+        "description": "min=2.23, mean=3.223, max=6.58, sum=16.113 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=anthropic_claude-2.1",
+          "legalbench:subset=corporate_lobbying,model=anthropic_claude-2.1",
+          "legalbench:subset=function_of_decision_section,model=anthropic_claude-2.1",
+          "legalbench:subset=international_citizenship_questions,model=anthropic_claude-2.1",
+          "legalbench:subset=proa,model=anthropic_claude-2.1"
+        ]
+      },
+      {
+        "value": 2.482170646754695,
+        "description": "min=2.482, mean=2.482, max=2.482, sum=2.482 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=anthropic_claude-2.1"
+        ]
+      },
+      {
+        "value": 2.7559348208894425,
+        "description": "min=2.478, mean=2.756, max=3.455, sum=13.78 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=anthropic_claude-2.1",
+          "wmt_14:language_pair=de-en,model=anthropic_claude-2.1",
+          "wmt_14:language_pair=fr-en,model=anthropic_claude-2.1",
+          "wmt_14:language_pair=hi-en,model=anthropic_claude-2.1",
+          "wmt_14:language_pair=ru-en,model=anthropic_claude-2.1"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Cohere Command",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.3137931034482759,
+        "markdown": false
+      },
+      {
+        "value": 1.783306110408944,
+        "description": "min=1.783, mean=1.783, max=1.783, sum=1.783 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=cohere_command"
+        ]
+      },
+      {
+        "value": 1.8040301027297974,
+        "description": "min=1.804, mean=1.804, max=1.804, sum=1.804 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=cohere_command"
+        ]
+      },
+      {
+        "value": 0.9856750283241272,
+        "description": "min=0.986, mean=0.986, max=0.986, sum=0.986 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=cohere_command"
+        ]
+      },
+      {
+        "value": 1.0440752515792846,
+        "description": "min=1.044, mean=1.044, max=1.044, sum=1.044 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=cohere_command"
+        ]
+      },
+      {
+        "value": 1.0797608851633573,
+        "description": "min=0.821, mean=1.08, max=1.384, sum=5.399 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=cohere_command",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=cohere_command",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=cohere_command",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=cohere_command",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=cohere_command"
+        ]
+      },
+      {
+        "value": 5.762416239357385,
+        "description": "min=4.562, mean=5.762, max=6.509, sum=40.337 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command"
+        ]
+      },
+      {
+        "value": 4.127378141641617,
+        "description": "min=4.127, mean=4.127, max=4.127, sum=4.127 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=cohere_command"
+        ]
+      },
+      {
+        "value": 1.1646721122881132,
+        "description": "min=0.856, mean=1.165, max=1.842, sum=5.823 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=cohere_command",
+          "legalbench:subset=corporate_lobbying,model=cohere_command",
+          "legalbench:subset=function_of_decision_section,model=cohere_command",
+          "legalbench:subset=international_citizenship_questions,model=cohere_command",
+          "legalbench:subset=proa,model=cohere_command"
+        ]
+      },
+      {
+        "value": 1.2344102347584416,
+        "description": "min=1.234, mean=1.234, max=1.234, sum=1.234 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=cohere_command"
+        ]
+      },
+      {
+        "value": 2.8937741082134893,
+        "description": "min=2.376, mean=2.894, max=3.133, sum=14.469 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=cohere_command",
+          "wmt_14:language_pair=de-en,model=cohere_command",
+          "wmt_14:language_pair=fr-en,model=cohere_command",
+          "wmt_14:language_pair=hi-en,model=cohere_command",
+          "wmt_14:language_pair=ru-en,model=cohere_command"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Cohere Command Light",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.5896551724137931,
+        "markdown": false
+      },
+      {
+        "value": 0.8961316760157195,
+        "description": "min=0.896, mean=0.896, max=0.896, sum=0.896 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=cohere_command-light"
+        ]
+      },
+      {
+        "value": 1.0799305574893951,
+        "description": "min=1.08, mean=1.08, max=1.08, sum=1.08 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=cohere_command-light"
+        ]
+      },
+      {
+        "value": 0.6957695767879486,
+        "description": "min=0.696, mean=0.696, max=0.696, sum=0.696 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=cohere_command-light"
+        ]
+      },
+      {
+        "value": 0.7049956932067871,
+        "description": "min=0.705, mean=0.705, max=0.705, sum=0.705 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=cohere_command-light"
+        ]
+      },
+      {
+        "value": 0.7494988910942747,
+        "description": "min=0.405, mean=0.749, max=1.412, sum=3.747 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=cohere_command-light",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=cohere_command-light",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=cohere_command-light",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=cohere_command-light",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=cohere_command-light"
+        ]
+      },
+      {
+        "value": 2.374249639604042,
+        "description": "min=1.821, mean=2.374, max=2.948, sum=16.62 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command-light",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command-light",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command-light",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command-light",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command-light",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command-light",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=cohere_command-light"
+        ]
+      },
+      {
+        "value": 1.7514978868961335,
+        "description": "min=1.751, mean=1.751, max=1.751, sum=1.751 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=cohere_command-light"
+        ]
+      },
+      {
+        "value": 0.7831334660572837,
+        "description": "min=0.423, mean=0.783, max=1.232, sum=3.916 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=cohere_command-light",
+          "legalbench:subset=corporate_lobbying,model=cohere_command-light",
+          "legalbench:subset=function_of_decision_section,model=cohere_command-light",
+          "legalbench:subset=international_citizenship_questions,model=cohere_command-light",
+          "legalbench:subset=proa,model=cohere_command-light"
+        ]
+      },
+      {
+        "value": 0.895831539901066,
+        "description": "min=0.896, mean=0.896, max=0.896, sum=0.896 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=cohere_command-light"
+        ]
+      },
+      {
+        "value": 0.7965989762712353,
+        "description": "min=0.712, mean=0.797, max=0.934, sum=3.983 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=cohere_command-light",
+          "wmt_14:language_pair=de-en,model=cohere_command-light",
+          "wmt_14:language_pair=fr-en,model=cohere_command-light",
+          "wmt_14:language_pair=hi-en,model=cohere_command-light",
+          "wmt_14:language_pair=ru-en,model=cohere_command-light"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "PaLM-2 (Bison)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.6068965517241379,
+        "markdown": false
+      },
+      {
+        "value": 1.030712524602111,
+        "description": "min=1.031, mean=1.031, max=1.031, sum=1.031 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=google_text-bison@001"
+        ]
+      },
+      {
+        "value": 0.987217092037201,
+        "description": "min=0.987, mean=0.987, max=0.987, sum=0.987 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=google_text-bison@001"
+        ]
+      },
+      {
+        "value": 0.754590849161148,
+        "description": "min=0.755, mean=0.755, max=0.755, sum=0.755 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=google_text-bison@001"
+        ]
+      },
+      {
+        "value": 0.7879144654273987,
+        "description": "min=0.788, mean=0.788, max=0.788, sum=0.788 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=google_text-bison@001"
+        ]
+      },
+      {
+        "value": 1.1122005350882547,
+        "description": "min=1.017, mean=1.112, max=1.352, sum=5.561 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=google_text-bison@001",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=google_text-bison@001",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=google_text-bison@001",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=google_text-bison@001",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=google_text-bison@001"
+        ]
+      },
+      {
+        "value": 1.6140828338918989,
+        "description": "min=1.161, mean=1.614, max=2.126, sum=11.299 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-bison@001",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-bison@001",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-bison@001",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-bison@001",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-bison@001",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-bison@001",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-bison@001"
+        ]
+      },
+      {
+        "value": 1.4403084371089936,
+        "description": "min=1.44, mean=1.44, max=1.44, sum=1.44 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=google_text-bison@001"
+        ]
+      },
+      {
+        "value": 0.7366328867537384,
+        "description": "min=0.53, mean=0.737, max=1.325, sum=3.683 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=google_text-bison@001",
+          "legalbench:subset=corporate_lobbying,model=google_text-bison@001",
+          "legalbench:subset=function_of_decision_section,model=google_text-bison@001",
+          "legalbench:subset=international_citizenship_questions,model=google_text-bison@001",
+          "legalbench:subset=proa,model=google_text-bison@001"
+        ]
+      },
+      {
+        "value": 0.7348999071784806,
+        "description": "min=0.735, mean=0.735, max=0.735, sum=0.735 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=google_text-bison@001"
+        ]
+      },
+      {
+        "value": 0.8753595397700126,
+        "description": "min=0.826, mean=0.875, max=0.952, sum=4.377 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=google_text-bison@001",
+          "wmt_14:language_pair=de-en,model=google_text-bison@001",
+          "wmt_14:language_pair=fr-en,model=google_text-bison@001",
+          "wmt_14:language_pair=hi-en,model=google_text-bison@001",
+          "wmt_14:language_pair=ru-en,model=google_text-bison@001"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "PaLM-2 (Unicorn)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.2482758620689655,
+        "markdown": false
+      },
+      {
+        "value": 3.283053755424392,
+        "description": "min=3.283, mean=3.283, max=3.283, sum=3.283 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=google_text-unicorn@001"
+        ]
+      },
+      {
+        "value": 2.564493465423584,
+        "description": "min=2.564, mean=2.564, max=2.564, sum=2.564 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=google_text-unicorn@001"
+        ]
+      },
+      {
+        "value": 1.5603588831424713,
+        "description": "min=1.56, mean=1.56, max=1.56, sum=1.56 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=google_text-unicorn@001"
+        ]
+      },
+      {
+        "value": 0.9994440112113953,
+        "description": "min=0.999, mean=0.999, max=0.999, sum=0.999 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=google_text-unicorn@001"
+        ]
+      },
+      {
+        "value": 1.2620431824148748,
+        "description": "min=1.198, mean=1.262, max=1.332, sum=6.31 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=google_text-unicorn@001",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=google_text-unicorn@001",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=google_text-unicorn@001",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=google_text-unicorn@001",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=google_text-unicorn@001"
+        ]
+      },
+      {
+        "value": 4.636334307701402,
+        "description": "min=4.016, mean=4.636, max=5.654, sum=32.454 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-unicorn@001",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-unicorn@001",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-unicorn@001",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-unicorn@001",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-unicorn@001",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-unicorn@001",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=google_text-unicorn@001"
+        ]
+      },
+      {
+        "value": 5.4373185629844665,
+        "description": "min=5.437, mean=5.437, max=5.437, sum=5.437 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=google_text-unicorn@001"
+        ]
+      },
+      {
+        "value": 1.4374773445647835,
+        "description": "min=0.859, mean=1.437, max=3.198, sum=7.187 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=google_text-unicorn@001",
+          "legalbench:subset=corporate_lobbying,model=google_text-unicorn@001",
+          "legalbench:subset=function_of_decision_section,model=google_text-unicorn@001",
+          "legalbench:subset=international_citizenship_questions,model=google_text-unicorn@001",
+          "legalbench:subset=proa,model=google_text-unicorn@001"
+        ]
+      },
+      {
+        "value": 1.1783231205305096,
+        "description": "min=1.178, mean=1.178, max=1.178, sum=1.178 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=google_text-unicorn@001"
+        ]
+      },
+      {
+        "value": 1.801295139912888,
+        "description": "min=1.706, mean=1.801, max=1.909, sum=9.006 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=google_text-unicorn@001",
+          "wmt_14:language_pair=de-en,model=google_text-unicorn@001",
+          "wmt_14:language_pair=fr-en,model=google_text-unicorn@001",
+          "wmt_14:language_pair=hi-en,model=google_text-unicorn@001",
+          "wmt_14:language_pair=ru-en,model=google_text-unicorn@001"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "GPT-3.5 (text-davinci-003)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.6586206896551724,
+        "markdown": false
+      },
+      {
+        "value": 1.812959625351597,
+        "description": "min=1.813, mean=1.813, max=1.813, sum=1.813 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=openai_text-davinci-003"
+        ]
+      },
+      {
+        "value": 1.1872664585113526,
+        "description": "min=1.187, mean=1.187, max=1.187, sum=1.187 (1)\n\u26a0 Brown et al. perform an analysis of the contamination for GPT-3 and its known derivatives. For these datasets, they find that 1% - 6% of the datasets' test instances are contaminated based on N-gram overlap, and model performance does not substantially change for these datasets. See Table C.1 on page 45 of https://arxiv.org/pdf/2005.14165.pdf.",
+        "style": {
+          "color": "gray"
+        },
+        "markdown": false,
+        "contamination_level": "weak",
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=openai_text-davinci-003"
+        ]
+      },
+      {
+        "value": 0.9963206455707551,
+        "description": "min=0.996, mean=0.996, max=0.996, sum=0.996 (1)\n\u26a0 Brown et al. perform an analysis of the contamination for GPT-3 and its known derivatives. For these datasets, they find that 1% - 6% of the datasets' test instances are contaminated based on N-gram overlap, and model performance does not substantially change for these datasets. See Table C.1 on page 45 of https://arxiv.org/pdf/2005.14165.pdf.",
+        "style": {
+          "color": "gray"
+        },
+        "markdown": false,
+        "contamination_level": "weak",
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=openai_text-davinci-003"
+        ]
+      },
+      {
+        "value": 0.20436767482757567,
+        "description": "min=0.204, mean=0.204, max=0.204, sum=0.204 (1)\n\u26a0 Brown et al. perform an analysis of the contamination for GPT-3 and its known derivatives. For these datasets, they find that 1% - 6% of the datasets' test instances are contaminated based on N-gram overlap, and model performance does not substantially change for these datasets. See Table C.1 on page 45 of https://arxiv.org/pdf/2005.14165.pdf.",
+        "style": {
+          "color": "gray"
+        },
+        "markdown": false,
+        "contamination_level": "weak",
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=openai_text-davinci-003"
+        ]
+      },
+      {
+        "value": 0.2000334782098469,
+        "description": "min=0.199, mean=0.2, max=0.203, sum=1.0 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=openai_text-davinci-003",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=openai_text-davinci-003",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=openai_text-davinci-003",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=openai_text-davinci-003",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=openai_text-davinci-003"
+        ]
+      },
+      {
+        "value": 4.333955165715466,
+        "description": "min=3.871, mean=4.334, max=5.181, sum=30.338 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-003",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-003",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-003",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-003",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-003",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-003",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-003"
+        ]
+      },
+      {
+        "value": 5.199419307470322,
+        "description": "min=5.199, mean=5.199, max=5.199, sum=5.199 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=openai_text-davinci-003"
+        ]
+      },
+      {
+        "value": 0.2594051892596125,
+        "description": "min=0.189, mean=0.259, max=0.474, sum=1.297 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=openai_text-davinci-003",
+          "legalbench:subset=corporate_lobbying,model=openai_text-davinci-003",
+          "legalbench:subset=function_of_decision_section,model=openai_text-davinci-003",
+          "legalbench:subset=international_citizenship_questions,model=openai_text-davinci-003",
+          "legalbench:subset=proa,model=openai_text-davinci-003"
+        ]
+      },
+      {
+        "value": 0.22811962975185388,
+        "description": "min=0.228, mean=0.228, max=0.228, sum=0.228 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=openai_text-davinci-003"
+        ]
+      },
+      {
+        "value": 0.800053899013968,
+        "description": "min=0.756, mean=0.8, max=0.822, sum=4.0 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=openai_text-davinci-003",
+          "wmt_14:language_pair=de-en,model=openai_text-davinci-003",
+          "wmt_14:language_pair=fr-en,model=openai_text-davinci-003",
+          "wmt_14:language_pair=hi-en,model=openai_text-davinci-003",
+          "wmt_14:language_pair=ru-en,model=openai_text-davinci-003"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "GPT-3.5 (text-davinci-002)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.7862068965517242,
+        "markdown": false
+      },
+      {
+        "value": 1.2258358747186795,
+        "description": "min=1.226, mean=1.226, max=1.226, sum=1.226 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=openai_text-davinci-002"
+        ]
+      },
+      {
+        "value": 0.8863302536010742,
+        "description": "min=0.886, mean=0.886, max=0.886, sum=0.886 (1)\n\u26a0 Brown et al. perform an analysis of the contamination for GPT-3 and its known derivatives. For these datasets, they find that 1% - 6% of the datasets' test instances are contaminated based on N-gram overlap, and model performance does not substantially change for these datasets. See Table C.1 on page 45 of https://arxiv.org/pdf/2005.14165.pdf.",
+        "style": {
+          "color": "gray"
+        },
+        "markdown": false,
+        "contamination_level": "weak",
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=openai_text-davinci-002"
+        ]
+      },
+      {
+        "value": 0.6834516413211823,
+        "description": "min=0.683, mean=0.683, max=0.683, sum=0.683 (1)\n\u26a0 Brown et al. perform an analysis of the contamination for GPT-3 and its known derivatives. For these datasets, they find that 1% - 6% of the datasets' test instances are contaminated based on N-gram overlap, and model performance does not substantially change for these datasets. See Table C.1 on page 45 of https://arxiv.org/pdf/2005.14165.pdf.",
+        "style": {
+          "color": "gray"
+        },
+        "markdown": false,
+        "contamination_level": "weak",
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=openai_text-davinci-002"
+        ]
+      },
+      {
+        "value": 0.1743956871032715,
+        "description": "min=0.174, mean=0.174, max=0.174, sum=0.174 (1)\n\u26a0 Brown et al. perform an analysis of the contamination for GPT-3 and its known derivatives. For these datasets, they find that 1% - 6% of the datasets' test instances are contaminated based on N-gram overlap, and model performance does not substantially change for these datasets. See Table C.1 on page 45 of https://arxiv.org/pdf/2005.14165.pdf.",
+        "style": {
+          "color": "gray"
+        },
+        "markdown": false,
+        "contamination_level": "weak",
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=openai_text-davinci-002"
+        ]
+      },
+      {
+        "value": 0.17730724048614502,
+        "description": "min=0.175, mean=0.177, max=0.181, sum=0.887 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=openai_text-davinci-002",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=openai_text-davinci-002",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=openai_text-davinci-002",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=openai_text-davinci-002",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=openai_text-davinci-002"
+        ]
+      },
+      {
+        "value": 5.188020693120383,
+        "description": "min=3.257, mean=5.188, max=9.459, sum=36.316 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-002",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-002",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-002",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-002",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-002",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-002",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_text-davinci-002"
+        ]
+      },
+      {
+        "value": 3.762208682537079,
+        "description": "min=3.762, mean=3.762, max=3.762, sum=3.762 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=openai_text-davinci-002"
+        ]
+      },
+      {
+        "value": 0.2229105462585103,
+        "description": "min=0.167, mean=0.223, max=0.403, sum=1.115 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=openai_text-davinci-002",
+          "legalbench:subset=corporate_lobbying,model=openai_text-davinci-002",
+          "legalbench:subset=function_of_decision_section,model=openai_text-davinci-002",
+          "legalbench:subset=international_citizenship_questions,model=openai_text-davinci-002",
+          "legalbench:subset=proa,model=openai_text-davinci-002"
+        ]
+      },
+      {
+        "value": 0.20554606720183052,
+        "description": "min=0.206, mean=0.206, max=0.206, sum=0.206 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=openai_text-davinci-002"
+        ]
+      },
+      {
+        "value": 0.4672719452194591,
+        "description": "min=0.446, mean=0.467, max=0.478, sum=2.336 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=openai_text-davinci-002",
+          "wmt_14:language_pair=de-en,model=openai_text-davinci-002",
+          "wmt_14:language_pair=fr-en,model=openai_text-davinci-002",
+          "wmt_14:language_pair=hi-en,model=openai_text-davinci-002",
+          "wmt_14:language_pair=ru-en,model=openai_text-davinci-002"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "GPT-3.5 Turbo (0613)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 1.0,
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false
+      },
+      {
+        "value": 0.3810261323418416,
+        "description": "min=0.381, mean=0.381, max=0.381, sum=0.381 (1)",
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=openai_gpt-3.5-turbo-0613"
+        ]
+      },
+      {
+        "value": 0.30532183837890625,
+        "description": "min=0.305, mean=0.305, max=0.305, sum=0.305 (1)",
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=openai_gpt-3.5-turbo-0613"
+        ]
+      },
+      {
+        "value": 0.22069251775741577,
+        "description": "min=0.221, mean=0.221, max=0.221, sum=0.221 (1)",
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=openai_gpt-3.5-turbo-0613"
+        ]
+      },
+      {
+        "value": 0.17227248001098633,
+        "description": "min=0.172, mean=0.172, max=0.172, sum=0.172 (1)",
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=openai_gpt-3.5-turbo-0613"
+        ]
+      },
+      {
+        "value": 0.1750619323630082,
+        "description": "min=0.171, mean=0.175, max=0.177, sum=0.875 (5)",
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=openai_gpt-3.5-turbo-0613",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=openai_gpt-3.5-turbo-0613",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=openai_gpt-3.5-turbo-0613",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=openai_gpt-3.5-turbo-0613",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=openai_gpt-3.5-turbo-0613"
+        ]
+      },
+      {
+        "value": 0.8128212395123947,
+        "description": "min=0.741, mean=0.813, max=0.963, sum=5.69 (7)",
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-3.5-turbo-0613",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-3.5-turbo-0613",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-3.5-turbo-0613",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-3.5-turbo-0613",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-3.5-turbo-0613",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-3.5-turbo-0613",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-3.5-turbo-0613"
+        ]
+      },
+      {
+        "value": 0.8983073465824127,
+        "description": "min=0.898, mean=0.898, max=0.898, sum=0.898 (1)",
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=openai_gpt-3.5-turbo-0613"
+        ]
+      },
+      {
+        "value": 0.20213919553681423,
+        "description": "min=0.178, mean=0.202, max=0.277, sum=1.011 (5)",
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=openai_gpt-3.5-turbo-0613",
+          "legalbench:subset=corporate_lobbying,model=openai_gpt-3.5-turbo-0613",
+          "legalbench:subset=function_of_decision_section,model=openai_gpt-3.5-turbo-0613",
+          "legalbench:subset=international_citizenship_questions,model=openai_gpt-3.5-turbo-0613",
+          "legalbench:subset=proa,model=openai_gpt-3.5-turbo-0613"
+        ]
+      },
+      {
+        "value": 0.19374941736755977,
+        "description": "min=0.194, mean=0.194, max=0.194, sum=0.194 (1)",
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=openai_gpt-3.5-turbo-0613"
+        ]
+      },
+      {
+        "value": 0.39351808213963385,
+        "description": "min=0.367, mean=0.394, max=0.409, sum=1.968 (5)",
+        "style": {
+          "font-weight": "bold"
+        },
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=openai_gpt-3.5-turbo-0613",
+          "wmt_14:language_pair=de-en,model=openai_gpt-3.5-turbo-0613",
+          "wmt_14:language_pair=fr-en,model=openai_gpt-3.5-turbo-0613",
+          "wmt_14:language_pair=hi-en,model=openai_gpt-3.5-turbo-0613",
+          "wmt_14:language_pair=ru-en,model=openai_gpt-3.5-turbo-0613"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "GPT-4 Turbo (1106 preview)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.5310344827586208,
+        "markdown": false
+      },
+      {
+        "value": 1.068114177945634,
+        "description": "min=1.068, mean=1.068, max=1.068, sum=1.068 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=openai_gpt-4-1106-preview"
+        ]
+      },
+      {
+        "value": 0.8667134034633637,
+        "description": "min=0.867, mean=0.867, max=0.867, sum=0.867 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=openai_gpt-4-1106-preview"
+        ]
+      },
+      {
+        "value": 1.1312835423946381,
+        "description": "min=1.131, mean=1.131, max=1.131, sum=1.131 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=openai_gpt-4-1106-preview"
+        ]
+      },
+      {
+        "value": 0.5122070140838623,
+        "description": "min=0.512, mean=0.512, max=0.512, sum=0.512 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=openai_gpt-4-1106-preview"
+        ]
+      },
+      {
+        "value": 0.4471675806380155,
+        "description": "min=0.397, mean=0.447, max=0.515, sum=2.236 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=openai_gpt-4-1106-preview",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=openai_gpt-4-1106-preview",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=openai_gpt-4-1106-preview",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=openai_gpt-4-1106-preview",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=openai_gpt-4-1106-preview"
+        ]
+      },
+      {
+        "value": 12.704059314714486,
+        "description": "min=10.989, mean=12.704, max=15.09, sum=88.928 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-1106-preview",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-1106-preview",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-1106-preview",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-1106-preview",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-1106-preview",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-1106-preview",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-1106-preview"
+        ]
+      },
+      {
+        "value": 5.738402992963791,
+        "description": "min=5.738, mean=5.738, max=5.738, sum=5.738 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=openai_gpt-4-1106-preview"
+        ]
+      },
+      {
+        "value": 0.6033123332286346,
+        "description": "min=0.445, mean=0.603, max=0.98, sum=3.017 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=openai_gpt-4-1106-preview",
+          "legalbench:subset=corporate_lobbying,model=openai_gpt-4-1106-preview",
+          "legalbench:subset=function_of_decision_section,model=openai_gpt-4-1106-preview",
+          "legalbench:subset=international_citizenship_questions,model=openai_gpt-4-1106-preview",
+          "legalbench:subset=proa,model=openai_gpt-4-1106-preview"
+        ]
+      },
+      {
+        "value": 0.3924491192190121,
+        "description": "min=0.392, mean=0.392, max=0.392, sum=0.392 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=openai_gpt-4-1106-preview"
+        ]
+      },
+      {
+        "value": 2.1004491326059744,
+        "description": "min=1.797, mean=2.1, max=2.349, sum=10.502 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=openai_gpt-4-1106-preview",
+          "wmt_14:language_pair=de-en,model=openai_gpt-4-1106-preview",
+          "wmt_14:language_pair=fr-en,model=openai_gpt-4-1106-preview",
+          "wmt_14:language_pair=hi-en,model=openai_gpt-4-1106-preview",
+          "wmt_14:language_pair=ru-en,model=openai_gpt-4-1106-preview"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "GPT-4 (0613)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.6827586206896552,
+        "markdown": false
+      },
+      {
+        "value": 0.9758186582108619,
+        "description": "min=0.976, mean=0.976, max=0.976, sum=0.976 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=openai_gpt-4-0613"
+        ]
+      },
+      {
+        "value": 0.9083020164966583,
+        "description": "min=0.908, mean=0.908, max=0.908, sum=0.908 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=openai_gpt-4-0613"
+        ]
+      },
+      {
+        "value": 0.5116857671737671,
+        "description": "min=0.512, mean=0.512, max=0.512, sum=0.512 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=openai_gpt-4-0613"
+        ]
+      },
+      {
+        "value": 0.40061268854141235,
+        "description": "min=0.401, mean=0.401, max=0.401, sum=0.401 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=openai_gpt-4-0613"
+        ]
+      },
+      {
+        "value": 0.39080846048656265,
+        "description": "min=0.364, mean=0.391, max=0.434, sum=1.954 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=openai_gpt-4-0613",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=openai_gpt-4-0613",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=openai_gpt-4-0613",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=openai_gpt-4-0613",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=openai_gpt-4-0613"
+        ]
+      },
+      {
+        "value": 3.4718795228507955,
+        "description": "min=2.95, mean=3.472, max=4.247, sum=24.303 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-0613",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-0613",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-0613",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-0613",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-0613",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-0613",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=openai_gpt-4-0613"
+        ]
+      },
+      {
+        "value": 4.947624314308166,
+        "description": "min=4.948, mean=4.948, max=4.948, sum=4.948 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=openai_gpt-4-0613"
+        ]
+      },
+      {
+        "value": 0.5582764348578453,
+        "description": "min=0.46, mean=0.558, max=0.886, sum=2.791 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=openai_gpt-4-0613",
+          "legalbench:subset=corporate_lobbying,model=openai_gpt-4-0613",
+          "legalbench:subset=function_of_decision_section,model=openai_gpt-4-0613",
+          "legalbench:subset=international_citizenship_questions,model=openai_gpt-4-0613",
+          "legalbench:subset=proa,model=openai_gpt-4-0613"
+        ]
+      },
+      {
+        "value": 0.4136932588239787,
+        "description": "min=0.414, mean=0.414, max=0.414, sum=0.414 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=openai_gpt-4-0613"
+        ]
+      },
+      {
+        "value": 1.5797039644192494,
+        "description": "min=1.448, mean=1.58, max=1.724, sum=7.899 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=openai_gpt-4-0613",
+          "wmt_14:language_pair=de-en,model=openai_gpt-4-0613",
+          "wmt_14:language_pair=fr-en,model=openai_gpt-4-0613",
+          "wmt_14:language_pair=hi-en,model=openai_gpt-4-0613",
+          "wmt_14:language_pair=ru-en,model=openai_gpt-4-0613"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Palmyra X V2 (33B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.6620689655172414,
+        "markdown": false
+      },
+      {
+        "value": 1.2016644296511798,
+        "description": "min=1.202, mean=1.202, max=1.202, sum=1.202 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=writer_palmyra-x-v2"
+        ]
+      },
+      {
+        "value": 0.9688332653045655,
+        "description": "min=0.969, mean=0.969, max=0.969, sum=0.969 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=writer_palmyra-x-v2"
+        ]
+      },
+      {
+        "value": 0.6202523970603943,
+        "description": "min=0.62, mean=0.62, max=0.62, sum=0.62 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=writer_palmyra-x-v2"
+        ]
+      },
+      {
+        "value": 0.4200127201080322,
+        "description": "min=0.42, mean=0.42, max=0.42, sum=0.42 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=writer_palmyra-x-v2"
+        ]
+      },
+      {
+        "value": 0.5321985618859008,
+        "description": "min=0.462, mean=0.532, max=0.577, sum=2.661 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=writer_palmyra-x-v2",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=writer_palmyra-x-v2",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=writer_palmyra-x-v2",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=writer_palmyra-x-v2",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=writer_palmyra-x-v2"
+        ]
+      },
+      {
+        "value": 2.0883775065675723,
+        "description": "min=1.722, mean=2.088, max=2.676, sum=14.619 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v2",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v2",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v2",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v2",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v2",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v2",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v2"
+        ]
+      },
+      {
+        "value": 2.543274956703186,
+        "description": "min=2.543, mean=2.543, max=2.543, sum=2.543 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=writer_palmyra-x-v2"
+        ]
+      },
+      {
+        "value": 0.7313747247589137,
+        "description": "min=0.425, mean=0.731, max=1.784, sum=3.657 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=writer_palmyra-x-v2",
+          "legalbench:subset=corporate_lobbying,model=writer_palmyra-x-v2",
+          "legalbench:subset=function_of_decision_section,model=writer_palmyra-x-v2",
+          "legalbench:subset=international_citizenship_questions,model=writer_palmyra-x-v2",
+          "legalbench:subset=proa,model=writer_palmyra-x-v2"
+        ]
+      },
+      {
+        "value": 0.6051040529967776,
+        "description": "min=0.605, mean=0.605, max=0.605, sum=0.605 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=writer_palmyra-x-v2"
+        ]
+      },
+      {
+        "value": 0.904815991352295,
+        "description": "min=0.83, mean=0.905, max=0.948, sum=4.524 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=writer_palmyra-x-v2",
+          "wmt_14:language_pair=de-en,model=writer_palmyra-x-v2",
+          "wmt_14:language_pair=fr-en,model=writer_palmyra-x-v2",
+          "wmt_14:language_pair=hi-en,model=writer_palmyra-x-v2",
+          "wmt_14:language_pair=ru-en,model=writer_palmyra-x-v2"
+        ]
+      }
+    ],
+    [
+      {
+        "value": "Palmyra X V3 (72B)",
+        "description": "",
+        "markdown": false
+      },
+      {
+        "value": 0.36551724137931035,
+        "markdown": false
+      },
+      {
+        "value": 2.848917615245765,
+        "description": "min=2.849, mean=2.849, max=2.849, sum=2.849 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "narrative_qa:model=writer_palmyra-x-v3"
+        ]
+      },
+      {
+        "value": 2.31904000210762,
+        "description": "min=2.319, mean=2.319, max=2.319, sum=2.319 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=openbook_longans,model=writer_palmyra-x-v3"
+        ]
+      },
+      {
+        "value": 2.3729000978469847,
+        "description": "min=2.373, mean=2.373, max=2.373, sum=2.373 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "natural_qa:mode=closedbook,model=writer_palmyra-x-v3"
+        ]
+      },
+      {
+        "value": 0.6074039902687073,
+        "description": "min=0.607, mean=0.607, max=0.607, sum=0.607 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "commonsense:dataset=openbookqa,method=multiple_choice_joint,model=writer_palmyra-x-v3"
+        ]
+      },
+      {
+        "value": 0.656667516515966,
+        "description": "min=0.604, mean=0.657, max=0.783, sum=3.283 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "mmlu:subject=abstract_algebra,method=multiple_choice_joint,model=writer_palmyra-x-v3",
+          "mmlu:subject=college_chemistry,method=multiple_choice_joint,model=writer_palmyra-x-v3",
+          "mmlu:subject=computer_security,method=multiple_choice_joint,model=writer_palmyra-x-v3",
+          "mmlu:subject=econometrics,method=multiple_choice_joint,model=writer_palmyra-x-v3",
+          "mmlu:subject=us_foreign_policy,method=multiple_choice_joint,model=writer_palmyra-x-v3"
+        ]
+      },
+      {
+        "value": 4.258683228698372,
+        "description": "min=3.23, mean=4.259, max=6.331, sum=29.811 (7)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "math:subject=algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v3",
+          "math:subject=counting_and_probability,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v3",
+          "math:subject=geometry,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v3",
+          "math:subject=intermediate_algebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v3",
+          "math:subject=number_theory,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v3",
+          "math:subject=prealgebra,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v3",
+          "math:subject=precalculus,level=1,use_official_examples=False,use_chain_of_thought=True,model=writer_palmyra-x-v3"
+        ]
+      },
+      {
+        "value": 5.069576686620712,
+        "description": "min=5.07, mean=5.07, max=5.07, sum=5.07 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "gsm:model=writer_palmyra-x-v3"
+        ]
+      },
+      {
+        "value": 1.1595191393847304,
+        "description": "min=0.668, mean=1.16, max=3.0, sum=5.798 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "legalbench:subset=abercrombie,model=writer_palmyra-x-v3",
+          "legalbench:subset=corporate_lobbying,model=writer_palmyra-x-v3",
+          "legalbench:subset=function_of_decision_section,model=writer_palmyra-x-v3",
+          "legalbench:subset=international_citizenship_questions,model=writer_palmyra-x-v3",
+          "legalbench:subset=proa,model=writer_palmyra-x-v3"
+        ]
+      },
+      {
+        "value": 0.9268994279220611,
+        "description": "min=0.927, mean=0.927, max=0.927, sum=0.927 (1)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "med_qa:model=writer_palmyra-x-v3"
+        ]
+      },
+      {
+        "value": 1.4063038200537652,
+        "description": "min=1.32, mean=1.406, max=1.477, sum=7.032 (5)",
+        "style": {},
+        "markdown": false,
+        "run_spec_names": [
+          "wmt_14:language_pair=cs-en,model=writer_palmyra-x-v3",
+          "wmt_14:language_pair=de-en,model=writer_palmyra-x-v3",
+          "wmt_14:language_pair=fr-en,model=writer_palmyra-x-v3",
+          "wmt_14:language_pair=hi-en,model=writer_palmyra-x-v3",
+          "wmt_14:language_pair=ru-en,model=writer_palmyra-x-v3"
+        ]
+      }
+    ]
+  ],
+  "links": [
+    {
+      "text": "LaTeX",
+      "href": "/nlp/scr4/nlp/crfm/yifanmai/helm-release/benchmark_output/releases/v1.0.0/groups/latex/core_scenarios_efficiency.tex"
+    },
+    {
+      "text": "JSON",
+      "href": "/nlp/scr4/nlp/crfm/yifanmai/helm-release/benchmark_output/releases/v1.0.0/groups/json/core_scenarios_efficiency.json"
+    }
+  ],
+  "name": "efficiency"
+}

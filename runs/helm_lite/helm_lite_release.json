@@ -1,0 +1,29 @@
+{
+  "schema": "helm_lite_release/v1",
+  "release": "v1.0.0",
+  "release_url": "https://storage.googleapis.com/crfm-helm-public/gzip/lite/benchmark_output/releases/v1.0.0",
+  "n_tables": 3,
+  "sources": [
+    {
+      "name": "core_scenarios_accuracy",
+      "url": "https://storage.googleapis.com/crfm-helm-public/gzip/lite/benchmark_output/releases/v1.0.0/groups/json/core_scenarios_accuracy.json",
+      "local_path": "runs/helm_lite/core_scenarios_accuracy.json",
+      "sha256": "df89c6dda662d978478165aee37cddfa65d19c616d8f6ada24d18a534bb9022f",
+      "size_bytes": 153051
+    },
+    {
+      "name": "core_scenarios_efficiency",
+      "url": "https://storage.googleapis.com/crfm-helm-public/gzip/lite/benchmark_output/releases/v1.0.0/groups/json/core_scenarios_efficiency.json",
+      "local_path": "runs/helm_lite/core_scenarios_efficiency.json",
+      "sha256": "5c322f905c613fd844bc860efdc4d0423ebc1b8c4d362e1646778eb10067d61c",
+      "size_bytes": 154696
+    },
+    {
+      "name": "core_scenarios_general_information",
+      "url": "https://storage.googleapis.com/crfm-helm-public/gzip/lite/benchmark_output/releases/v1.0.0/groups/json/core_scenarios_general_information.json",
+      "local_path": "runs/helm_lite/core_scenarios_general_information.json",
+      "sha256": "d4752dec1d5cc0d90f9124e1f676c8d1e1513aea2f9ea1e51ce1f1d3fb788334",
+      "size_bytes": 711848
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+benchmark:
+  name: HELM-Lite
+  version: "v1.0.0"
+  homepage: "https://crfm.stanford.edu/helm/lite/v1.0.0/"
+  license: "Apache-2.0 (HELM code); per-scenario datasets retain their original licenses"
+
+repo_root: "."
+
+# ---------------------------------------------------------------------------- #
+# Public asset boundary                                                        #
+# ---------------------------------------------------------------------------- #
+assets:
+  - name: helm_lite_release_metadata
+    role: evaluation_log
+    availability: derived
+    location: runs/helm_lite/helm_lite_release.json
+    notes: "Release pin and SHA-256 of each downloaded HELM-Lite v1.0.0 group table."
+  - name: helm_lite_core_scenarios_accuracy
+    role: evaluation_log
+    availability: public
+    location: runs/helm_lite/core_scenarios_accuracy.json
+    upstream_url: "https://storage.googleapis.com/crfm-helm-public/gzip/lite/benchmark_output/releases/v1.0.0/groups/json/core_scenarios_accuracy.json"
+    notes: "Public release-level accuracy table: 30 models x 10 scenarios."
+  - name: helm_lite_core_scenarios_efficiency
+    role: evaluation_log
+    availability: public
+    location: runs/helm_lite/core_scenarios_efficiency.json
+    upstream_url: "https://storage.googleapis.com/crfm-helm-public/gzip/lite/benchmark_output/releases/v1.0.0/groups/json/core_scenarios_efficiency.json"
+    notes: "Public release-level efficiency table: 30 models x 10 scenarios, observed inference time (s)."
+  - name: helm_lite_per_instance_outputs
+    role: evaluation_log
+    availability: private
+    location: null
+    notes: "Per-instance per-model raw model outputs are NOT in the release-level public tables. They live under runs/<run_suite>/scenario_state.json in the upstream HELM benchmark output, which for closed proprietary models (e.g. GPT-4, GPT-3.5, PaLM-2, Anthropic) is not redistributed under HELM's release. This is the LLM-eval analogue of the OneForecast regional asset gap."
+
+# ---------------------------------------------------------------------------- #
+# Slice evidence: per-scenario metric-flip summary (filled by fetch_helm_lite) #
+# ---------------------------------------------------------------------------- #
+slice_evidence: []
+
+# ---------------------------------------------------------------------------- #
+# Claim ladder                                                                 #
+# ---------------------------------------------------------------------------- #
+claims:
+  - claim_id: L0-helm-lite-tables-loadable
+    level: 0
+    statement: "The HELM-Lite v1.0.0 release-level accuracy and efficiency tables are publicly downloadable and parse end-to-end."
+    required_evidence:
+      - runs/helm_lite/helm_lite_release.json
+      - runs/helm_lite/core_scenarios_accuracy.json
+      - runs/helm_lite/core_scenarios_efficiency.json
+    metric_family: deterministic
+    slice_provenance: [official_split]
+
+  - claim_id: L3-helm-lite-metric-sensitivity
+    level: 3
+    statement: "On HELM-Lite v1.0.0 core scenarios, the model preferred by accuracy differs from the model preferred by efficiency (observed inference time) on a non-trivial fraction of scenarios; this is the LLM-eval analogue of the ChaosBench RMSE vs physics-metric divergence."
+    required_evidence:
+      - runs/helm_lite/helm_lite_metric_sensitivity.json
+    metric_family: tail
+    slice_provenance: [official_split]
+
+# ---------------------------------------------------------------------------- #
+# Metric-rank evidence (the audit summary stat)                                #
+# ---------------------------------------------------------------------------- #
+metric_rank_evidence:
+  source: runs/helm_lite/helm_lite_metric_sensitivity.json
+  note: "Per-scenario Spearman(accuracy_rank, efficiency_rank) and top-1 flip count."

@@ -137,6 +137,39 @@ Table~\ref{tab:expanded-panel-bootstrap} reports paired bootstrap 95\% CIs on th
 \resizebox{\linewidth}{!}{\input{runs/audits/tex/expanded_panel_bootstrap}}
 \end{table}
 
+\subsection{Cross-Domain Audit: HELM-Lite}
+\label{sec:helm-lite}
+The boundary-audit spec format and audit driver are domain-neutral by construction. To check that the protocol applies outside weather and climate forecasting we instantiate it on \emph{HELM-Lite v1.0.0}~\citep{liang2023helm}, a public LLM-evaluation release that publishes per-(model, scenario) accuracy and per-(model, scenario) observed-inference-time tables for $30$ language models across $10$ core scenarios (NarrativeQA, NaturalQuestions open-/closed-book, OpenbookQA, MMLU, MATH, GSM8K, LegalBench, MedQA, WMT 2014). The spec lives at \texttt{boundary\_audit/specs/helm\_lite.yaml}; the fetcher \texttt{scripts/fetch\_helm\_lite.py} pins \texttt{release=v1.0.0} and writes both the raw release tables and a metric-sensitivity summary to \texttt{runs/helm\_lite/}.
+
+\paragraph{Asset-boundary callout.} The release-level tables are publicly downloadable, so the L0 ``runnable'' claim resolves to \texttt{supported}. The per-instance, per-model raw outputs (\texttt{scenario\_state.json} files under the upstream \texttt{runs/} prefix) are \emph{not} included in the release-level bundle for closed proprietary models (GPT-3.5, GPT-4, PaLM-2, Anthropic, etc.); this is the LLM-eval analogue of OneForecast's regional-asset gap. We declare it as a \texttt{private} \texttt{evaluation\_log} role asset in the spec so it is recorded in the audit JSON, but the current L0 / L3 claims do not require it (they evaluate against the released aggregated tables), so the headline \texttt{asset\_complete\_for\_official\_path} resolves to \texttt{true} for the present claim ladder. A future extension claim that needed, e.g., per-instance calibration would surface this asset gap as a downgrade, exactly as the OneForecast regional asset surfaces today.
+
+\paragraph{Cross-metric divergence (the headline finding).} For each of the $10$ HELM-Lite core scenarios we compute the Spearman rank correlation between the model ordering under accuracy (higher-is-better, scenario-specific metric) and the model ordering under efficiency (lower-is-better observed inference time). We then identify the top-1 winner under each metric and flag the scenario as a \emph{flip} if the two winners differ. The result is striking: \textbf{$10/10$ scenarios produce a top-1 metric flip}; per-scenario Spearman correlations between accuracy-rank and efficiency-rank range from $-0.31$ (NaturalQuestions closed-book) to $+0.24$ (NaturalQuestions open-book) and are close to zero on average. This is the LLM-eval analogue of the ChaosBench $44/44$ leads finding (Section~\ref{sec:expanded-panel}): the model preferred by an accuracy metric differs from the model preferred by an efficiency metric on every scenario.
+
+\begin{table}[h]
+\centering
+\small
+\caption{HELM-Lite v1.0.0 cross-metric divergence: per-scenario top-1 winner under accuracy vs.\ efficiency, plus Spearman$(\rho)$ between the two model rankings. ``Flip'' indicates the accuracy winner differs from the efficiency winner. Computed by \texttt{scripts/fetch\_helm\_lite.py}.}
+\label{tab:helm-lite-flip}
+\begin{tabular}{lllc}
+\toprule
+Scenario & Accuracy winner & Efficiency winner & Spearman$(\rho)$ \\
+\midrule
+NarrativeQA -- F1                    & Yi (34B)                & GPT-3.5 Turbo (0613) & $-0.005$ \\
+NaturalQuestions (open-book) -- F1   & PaLM-2 (Bison)          & GPT-3.5 Turbo (0613) & $+0.240$ \\
+NaturalQuestions (closed-book) -- F1 & Llama 2 (70B)           & GPT-3.5 Turbo (0613) & $-0.307$ \\
+OpenbookQA -- EM                     & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.071$ \\
+MMLU -- EM                           & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.075$ \\
+MATH -- Equivalent (CoT)             & GPT-4 Turbo (1106 prev.)& GPT-3.5 Turbo (0613) & $+0.189$ \\
+GSM8K -- EM                          & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $+0.196$ \\
+LegalBench -- EM                     & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.052$ \\
+MedQA -- EM                          & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.050$ \\
+WMT 2014 -- BLEU                     & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $+0.111$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The HELM-Lite audit is included in Figure~\ref{fig:claim-ladder-status} as a fourth panel; both declared claims resolve to \texttt{supported}, the asset boundary is complete for the released claim ladder, and the metric-rank divergence is the cross-domain transfer of the conditional-conclusions argument: in LLM evaluation, just as in weather/climate forecasting, the model preferred by one metric family is in general not the model preferred by another. We frame this as evidence that the protocol \emph{applies} outside forecasting; broader cross-domain validation (vision robustness, RL benchmarks, multiple LLM-eval releases) is left to future work.
+
 \subsection{Pressure-Level Variables on the WB2 Panel: $z500$ and $t850$}
 \label{sec:pressure-panel}
 The expanded panel in the body uses the surface variables $u10$ and $msl$. To check that the metric-sensitivity finding is not an artefact of variable choice, we re-pulled the same six-model panel (persistence, blurred persistence, climatology, \textsc{GraphCast}, \textsc{Pangu}, \textsc{HRES}) on the canonical mid-tropospheric variables $z500$ (geopotential at 500\,hPa) and $t850$ (temperature at 850\,hPa) from the same WB2 GCS bucket, on the same two windows (2020-01-01--2020-01-15 and 2020-07-01--2020-07-15) at the same lead $=6$\,h. Fetch and evaluation are reproduced by \texttt{scripts/fetch\_wb2\_forecasts\_pressure.py}; per-window per-model results are released as \texttt{runs/expanded\_model\_panel/wb2\_2020\_*\_pressure.json}.

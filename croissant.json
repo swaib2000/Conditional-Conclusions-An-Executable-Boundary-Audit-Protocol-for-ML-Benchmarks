@@ -190,6 +190,52 @@
     },
     {
       "@type": "cr:FileObject",
+      "@id": "audit-helm-lite",
+      "name": "audits/helm_lite_audit.json",
+      "description": "Cross-domain HELM-Lite v1.0.0 boundary audit: both declared claims (L0 release tables loadable, L3 metric-rank divergence) resolve to supported. The LLM-eval analogue of the OneForecast asset gap is declared as a private evaluation_log asset (per-instance raw outputs not redistributed for closed proprietary models).",
+      "contentUrl": "runs/audits/helm_lite_audit.json",
+      "encodingFormat": "application/json",
+      "sha256": "ca385d358456c089f2c9b1523ab45f8318571a03613105b809902947bb481abb",
+      "contentSize": "5528 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "helm-lite-release-pin",
+      "name": "helm_lite/helm_lite_release.json",
+      "description": "Pin of HELM-Lite release v1.0.0 with per-table SHA-256 of each downloaded group table.",
+      "contentUrl": "runs/helm_lite/helm_lite_release.json",
+      "encodingFormat": "application/json",
+      "sha256": "66f1c40d37c968c691c9af10858610b5c68998c4e96b92e65b9670402a51fe11",
+      "contentSize": "1387 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "helm-lite-metric-sensitivity",
+      "name": "helm_lite/helm_lite_metric_sensitivity.json",
+      "description": "Per-scenario top-1 winner under accuracy vs efficiency on HELM-Lite v1.0.0 plus Spearman rank correlation between the two model orderings; flip rate 10/10.",
+      "contentUrl": "runs/helm_lite/helm_lite_metric_sensitivity.json",
+      "encodingFormat": "application/json",
+      "sha256": "5149db69df1f3e6b9f60ed4c481fb15b999f587f383065b1469c4044133cfd81",
+      "contentSize": "3846 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "wb2-pressure-panel",
+      "name": "expanded_model_panel/expanded_model_panel_pressure_summary.json",
+      "description": "Six-model panel results on z500 and t850 for both WB2 windows (2020-01 and 2020-07) at lead = 6 h. Companion to the surface-variable panel.",
+      "contentUrl": "runs/expanded_model_panel/expanded_model_panel_pressure_summary.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "per-variable-rank-correlation",
+      "name": "expanded_model_panel/per_variable_rank_correlation.json",
+      "description": "Per-(window, metric) Spearman rank correlation between the six-model ordering on (u10/msl) vs (z500/t850); 0/4 top-1 flips, Spearman = 1.000 in every comparison.",
+      "contentUrl": "runs/expanded_model_panel/per_variable_rank_correlation.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
       "@id": "cross-slice-bootstrap",
       "name": "audits/cross_slice_bootstrap.json",
       "description": "Per-IC paired bootstrap CIs and Holm-adjusted permutation p-values on the seven constructed cross-slice runs.",
