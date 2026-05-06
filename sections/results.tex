@@ -1,0 +1,97 @@
+\section{Results}
+
+\subsection{Controlled OneForecast Sweep}
+On the primary local slice, the full regional path beats coarse upsampling at every data fraction from 10\% to 100\% on both aggregate RMSE and extreme-event RMSE (Table~\ref{tab:main-results}). The advantage is largest on the hardest settings---extreme-event RMSE benefits most from regional refinement---and shrinks as data grows: relative aggregate-RMSE gains drop from $18.6$\% at $10$\% data to $3.4$\% at $100$\% data, with smaller seed variance for the full path at every fraction. Constructed-shift cross-slice deltas (Appendix Table~\ref{tab:cross-slice-bootstrap}) preserve the tail advantage on same-location seasonal slices but flip on out-of-location proxy slices; the bootstrap CIs do not survive Holm correction, so we treat the constructed-shift result as exploratory and rely on the real-ERA5 evidence below for the cross-slice claim.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Controlled local data-scaling sweep. Values are mean $\pm$ std over seeds 0/1/2. Paired-bootstrap CIs and permutation tests are reported in Table~\ref{tab:bootstrap-ci-main}.}
+\label{tab:main-results}
+\begin{tabular}{llcc}
+\toprule
+Data Fraction & Mode & Aggregate RMSE & Extreme-event RMSE \\
+\midrule
+10\%  & Full   & $3.654 \pm 0.372$ & $8.074 \pm 0.563$ \\
+10\%  & Coarse & $4.489 \pm 0.544$ & $9.029 \pm 0.777$ \\
+25\%  & Full   & $3.901 \pm 0.370$ & $8.676 \pm 0.568$ \\
+25\%  & Coarse & $4.630 \pm 0.481$ & $9.618 \pm 0.725$ \\
+50\%  & Full   & $3.720 \pm 0.341$ & $8.488 \pm 0.534$ \\
+50\%  & Coarse & $4.329 \pm 0.419$ & $9.299 \pm 0.680$ \\
+75\%  & Full   & $3.589 \pm 0.221$ & $8.391 \pm 0.498$ \\
+75\%  & Coarse & $3.927 \pm 0.278$ & $8.997 \pm 0.626$ \\
+100\% & Full   & $3.682 \pm 0.114$ & $8.444 \pm 0.370$ \\
+100\% & Coarse & $3.811 \pm 0.128$ & $8.843 \pm 0.504$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Implementation Robustness and Public-Path Realism}
+A 10\%, seed-0 replay under the official DGL stack preserves the ordering on both metrics (Appendix Table~\ref{tab:fallback-dgl}); the absolute effect size shifts, but the qualitative result is not an implementation artifact. The released global checkpoint also runs end-to-end on GPU on the released \texttt{2020.h5} test split (aggregate RMSE $213.32$ at $\textsc{max\_ics}=32$; Appendix Table~\ref{tab:official-global-gpu}), which establishes that the missing regional asset, not the official stack, is the audit gap.
+A checkpoint-wired regional proxy long run on $1420$ ICs further constrains the claim boundary: the full path is \emph{worse} than coarse upsampling on both aggregate RMSE ($131.25$ vs.\ $127.34$) and extreme-event RMSE ($389.12$ vs.\ $381.63$), so the controlled local advantage does not generalise past its slice and metric assumptions (Appendix Table~\ref{tab:regional-proxy}). Throughput is $12.20$\,h (full) and $10.38$\,h (coarse upsample) per arm at the released batch-size-$1$ setting, with peak GPU memory of $2654$\,MB and $2637$\,MB respectively (Appendix Table~\ref{tab:runtime-cost}).
+
+\subsection{Released Boundary-Audit Artifact}
+\label{sec:audit-artifact}
+The protocol described in Section~\ref{sec:protocol-evidence} is released as a small Python package, \texttt{boundary\_audit/}, that consumes a benchmark spec (declared assets, metric families, slice plans, claim ladder) and emits a single machine-readable audit report. Three reference specs are included: \texttt{specs/oneforecast.yaml}, \texttt{specs/weatherbench2.yaml}, and \texttt{specs/chaosbench.yaml}. Running \texttt{./reproduce\_audit.sh} regenerates every numerical claim in this paper from the released JSON evidence in under thirty minutes on CPU. On OneForecast the audit surfaces a missing regional asset (\texttt{official\_regional\_test\_split}) as an asset-boundary callout while every declared claim resolves to ``supported'' under the available evidence; on WeatherBench~2 and ChaosBench the asset boundary is complete and all declared claims resolve to ``supported.'' This makes the asset-availability boundary itself a programmatically checkable object rather than a paragraph in prose.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/claim_ladder_status.pdf}
+\caption{Boundary-audit claim-ladder status across the three reference benchmarks. The OneForecast panel surfaces the asset-boundary callout (red, bordered): the official regional test split is documented but not publicly reachable, so the audit reports \texttt{asset-incomplete} even though every declared claim resolves to ``supported.'' WB2 and ChaosBench are clean on both axes.}
+\label{fig:claim-ladder-status}
+\end{figure}
+
+\subsection{Bootstrap Confidence Intervals on the Controlled Sweep}
+Table~\ref{tab:bootstrap-ci-main} reports paired-bootstrap confidence intervals for the controlled local sweep, computed over per-IC squared errors pooled across the three seeds at each fraction. The 95\% delta CI excludes zero at every fraction except \texttt{100\%}, where the CI crosses zero and the permutation $p$-value is $0.20$; we therefore downgrade the 100\% claim to ``directionally consistent but not statistically distinguishable.'' Applying a family-wise Holm step-down across the five pooled-by-fraction permutation $p$-values (Holm-5, last column of Table~\ref{tab:bootstrap-ci-main}) confirms this verdict: the $10$\%--$75$\% claims still all survive at $\alpha=0.05$ ($p_{\text{Holm-5}} \le 0.039$), and the $100$\% claim remains non-significant. The Holm correction is restricted to aggregate-RMSE because per-IC tail-RMSE arrays are not in the released evidence; extending it to a Holm-10 over $(5\text{ fractions})\times(2\text{ metrics})$ would require re-evaluating tail squared errors from prediction tensors, which is out of scope for the CPU-only \texttt{./reproduce\_audit.sh} path.
+
+\begin{table}[t]
+\centering
+\caption{Pooled paired-bootstrap 95\% CIs and paired-permutation $p$-values on the controlled local subset. Negative deltas favor the full regional path. The 100\% delta CI crosses zero, which we treat as a downgrade rather than a refutation.}
+\label{tab:bootstrap-ci-main}
+\resizebox{\linewidth}{!}{\input{runs/audits/tex/bootstrap_ci_main}}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.88\linewidth]{figs/scaling_sweep_with_ci.pdf}
+\caption{Controlled local sweep with paired-bootstrap uncertainty. \emph{Left:} per-arm aggregate RMSE with 95\% bootstrap CI bands. \emph{Right:} paired delta (full $-$ coarse) with CI band and per-fraction permutation $p$. The CI excludes zero at 10\%--75\% (perm $p \le 0.003$) but crosses zero at 100\% (perm $p = 0.20$), the headline downgrade.}
+\label{fig:scaling-with-ci}
+\end{figure}
+
+\subsection{Real-ERA5 Cross-Slice Evidence}
+We pulled \emph{real} ERA5 windows from the public WB2 ARCO mirror at the same locations and dates as the constructed cross-slice family, materialised them as $121\!\times\!240$ local crops centred on each city, and ran the same persistence-vs-blurred-persistence metric-sensitivity check. Blurred persistence wins aggregate RMSE on $7/7$ slices and tail RMSE on $5/7$; the two slices that flip---Miami summer 2020 and Seattle autumn 2020---supply real-data backing for the metric-sensitivity claim (Appendix Table~\ref{tab:era5-real-slices}).
+
+\subsection{Expanded Model Panel and Bounded Metric Sensitivity}
+\label{sec:expanded-panel}
+We expand the WB2 panel to six models---persistence, blurred persistence, climatology, and the open-weight foundation models \textsc{GraphCast}, \textsc{PanguWeather}, and \textsc{HRES} pulled from the public WB2 GCS bucket at $240\!\times\!121$, lead $=6$\,h, on \texttt{u10} and \texttt{msl} (Appendix Tables~\ref{tab:expanded-panel}--\ref{tab:expanded-panel-rank}). At synoptic 6-hour leads the panel agrees: \textsc{GraphCast} wins both aggregate and tail RMSE with Spearman$=1.000$ in both windows. The same panel applied to the seven real ERA5 local slices (Section~\ref{sec:panel-on-local}, Figure~\ref{fig:panel-strength}) yields \texttt{0/7} flips, with per-slice Spearman ranging from $0.943$ on \texttt{seattle\_autumn} to $1.000$ elsewhere, so the two flips observed under the weak persistence-vs-blurred panel were a panel-composition artefact, not an intrinsic data property.
+
+\paragraph{When does the flip emerge?} A lead-time sweep on the WB2 \texttt{2020-07} window across $\{6\text{h}, 1\text{d}, 3\text{d}, 5\text{d}, 10\text{d}\}$ places the metric-flip onset between 5 and 10 days: at leads $\le 5$ days Spearman$=1.0$; at $10$\,d aggregate RMSE still prefers \textsc{GraphCast} but tail RMSE flips to climatology and Spearman drops to $0.5$ (Figure~\ref{fig:lead-time-bound}, Appendix Table~\ref{tab:lead-sweep}). On ChaosBench's S2S logs the flip is universal: deterministic RMSE selects \textsc{GraphCast} on all $44/44$ leads while spectral-divergence and spectral-residual select ECMWF or persistence (Spearman matrix in Appendix Table~\ref{tab:chaosbench-rank-matrix}).
+
+\paragraph{Statistical rigour.} For every per-window and per-slice ranking we compute paired-bootstrap CIs on the (best$-$runner-up) RMSE delta from per-IC squared errors. The CI excludes zero on \emph{all} $18$ (window/slice)$\times$(metric) comparisons (Appendix Table~\ref{tab:expanded-panel-bootstrap}, Figure~\ref{fig:expanded-panel-forest}), which makes the unanimous-\textsc{GraphCast} finding statistically clean rather than a single-point claim.
+
+\label{sec:panel-on-local}\label{sec:lead-sweep}\label{sec:expanded-panel-ci}%
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/cross_slice_panel_comparison.pdf}
+\caption{Panel strength explains the local flips. \emph{Left:} weak panel (persistence vs blurred) on the seven real ERA5 slices flips on Miami and Seattle (red stars). \emph{Right:} strong panel (adds climatology, \textsc{GraphCast}, \textsc{PanguWeather}, \textsc{HRES}) shows \texttt{0/7} flips. The flip is a panel-composition artifact, not an intrinsic data property.}
+\label{fig:panel-strength}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figs/lead_time_bound.pdf}
+\caption{Lead-time bound on the metric-sensitivity flip (WB2 2020-07 window). Spearman drops from $1.0$ at $\le5$\,d to $0.5$ at $10$\,d.}
+\label{fig:lead-time-bound}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figs/expanded_panel_forest.pdf}
+\caption{Paired-bootstrap CIs on $18$ (window/slice)$\times$(metric) best-vs-runner-up comparisons. Every interval lies left of zero.}
+\label{fig:expanded-panel-forest}
+\end{minipage}
+\end{figure}
+
+% End of Results.
