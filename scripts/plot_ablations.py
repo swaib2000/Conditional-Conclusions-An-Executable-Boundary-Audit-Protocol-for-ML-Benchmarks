@@ -277,23 +277,62 @@ def plot_lead_time_trajectories() -> None:
 
     color_for = {"persistence": C_GRAY, "climatology": C_ORANGE, "graphcast": C_BLUE,
                  "panguweather": C_PURPLE, "hres": C_GREEN}
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0), gridspec_kw={"wspace": 0.30})
-    for m, vals in by_model_rmse.items():
-        axes[0].plot(leads_d, vals, marker="o", lw=1.4,
-                     color=color_for.get(m, C_GRAY), label=m)
-    for m, vals in by_model_tail.items():
-        axes[1].plot(leads_d, vals, marker="s", lw=1.4,
-                     color=color_for.get(m, C_GRAY), label=m)
+    label_for = {"persistence": "persistence", "climatology": "climatology",
+                 "graphcast": "GraphCast", "panguweather": "PanguWeather", "hres": "HRES"}
+    # Stable model order so the two panels render with the same legend order
+    model_order = ["graphcast", "persistence", "climatology", "panguweather", "hres"]
+    models_present = [m for m in model_order if m in by_model_rmse]
+
+    fig, axes = plt.subplots(
+        1, 2, figsize=(7.6, 3.4),
+        gridspec_kw={"wspace": 0.30, "top": 0.84, "bottom": 0.24},
+    )
+
+    handles_for_legend = []
+    for m in models_present:
+        line0, = axes[0].plot(
+            leads_d, by_model_rmse[m],
+            marker="o", markersize=6.5, lw=1.7, alpha=0.95,
+            color=color_for.get(m, C_GRAY),
+            markeredgecolor="white", markeredgewidth=0.9,
+            label=label_for.get(m, m),
+        )
+        axes[1].plot(
+            leads_d, by_model_tail[m],
+            marker="o", markersize=6.5, lw=1.7, alpha=0.95,
+            color=color_for.get(m, C_GRAY),
+            markeredgecolor="white", markeredgewidth=0.9,
+        )
+        handles_for_legend.append(line0)
+
     for ax, ylabel, title in (
         (axes[0], "Aggregate RMSE", "Aggregate-RMSE trajectory"),
-        (axes[1], "Tail RMSE", "Tail-RMSE trajectory"),
+        (axes[1], "Tail RMSE",      "Tail-RMSE trajectory"),
     ):
         ax.set_xscale("log")
-        ax.set_xlabel("Forecast lead (days, log scale)")
-        ax.set_ylabel(ylabel)
-        ax.set_title(title)
-        ax.grid(True, color="#dddddd", linewidth=0.5)
-        ax.legend(frameon=False, loc="best", fontsize=7.5)
+        ax.set_xlabel("Forecast lead (days)", fontsize=10)
+        ax.set_ylabel(ylabel, fontsize=10)
+        ax.set_title(title, fontsize=10.5, pad=8)
+        ax.grid(True, color="#e6e6e6", linewidth=0.5, zorder=0)
+        ax.set_axisbelow(True)
+        # Explicit ticks at the actual sweep leads, with day-suffix labels
+        ax.set_xticks(leads_d)
+        ax.set_xticklabels([f"{ld:g} d" for ld in leads_d])
+        ax.minorticks_off()
+        # Headroom so the climatology / persistence flat lines don't kiss
+        # the top spine
+        y0, y1 = ax.get_ylim()
+        ax.set_ylim(y0, y1 * 1.05)
+
+    # Single shared legend below both panels: identical order, larger font,
+    # ncol = number of models so it occupies one row only.
+    fig.legend(
+        handles=handles_for_legend,
+        labels=[label_for.get(m, m) for m in models_present],
+        loc="lower center", bbox_to_anchor=(0.5, -0.02),
+        ncol=len(models_present), frameon=False, fontsize=10,
+        handlelength=2.0, columnspacing=2.0,
+    )
     save(fig, "lead_time_trajectories")
 
 
@@ -340,30 +379,53 @@ def plot_implementation_robustness() -> None:
     full_tail = [d[s]["full_extreme_rmse"] for s in stacks]
     coarse_tail = [d[s]["coarse_extreme_rmse"] for s in stacks]
 
-    fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.0), gridspec_kw={"wspace": 0.30})
+    fig, axes = plt.subplots(
+        1, 2, figsize=(7.4, 3.4),
+        gridspec_kw={"wspace": 0.30, "top": 0.84, "bottom": 0.22},
+    )
     x = np.arange(len(stacks))
-    w = 0.36
-    axes[0].bar(x - w / 2, full_rmse, w, color=C_BLUE, label="Full", alpha=0.85)
-    axes[0].bar(x + w / 2, coarse_rmse, w, color=C_VERMILLION, label="Coarse", alpha=0.85)
-    axes[0].set_xticks(x); axes[0].set_xticklabels([s.upper() for s in stacks])
-    axes[0].set_ylabel("Aggregate RMSE")
-    axes[0].set_title("Implementation stack — Aggregate RMSE")
-    axes[0].legend(frameon=False)
-    axes[0].grid(True, axis="y", color="#dddddd", linewidth=0.5)
-    for i, (fv, cv) in enumerate(zip(full_rmse, coarse_rmse)):
-        axes[0].text(i - w / 2, fv + 0.05, f"{fv:.2f}", ha="center", fontsize=7.5)
-        axes[0].text(i + w / 2, cv + 0.05, f"{cv:.2f}", ha="center", fontsize=7.5)
+    w = 0.34
 
-    axes[1].bar(x - w / 2, full_tail, w, color=C_BLUE, label="Full", alpha=0.85)
-    axes[1].bar(x + w / 2, coarse_tail, w, color=C_VERMILLION, label="Coarse", alpha=0.85)
-    axes[1].set_xticks(x); axes[1].set_xticklabels([s.upper() for s in stacks])
-    axes[1].set_ylabel("Extreme-event RMSE")
-    axes[1].set_title("Implementation stack — Tail RMSE")
-    axes[1].legend(frameon=False)
-    axes[1].grid(True, axis="y", color="#dddddd", linewidth=0.5)
-    for i, (fv, cv) in enumerate(zip(full_tail, coarse_tail)):
-        axes[1].text(i - w / 2, fv + 0.05, f"{fv:.2f}", ha="center", fontsize=7.5)
-        axes[1].text(i + w / 2, cv + 0.05, f"{cv:.2f}", ha="center", fontsize=7.5)
+    def _panel(ax, fulls, coarses, ylabel, title):
+        bars_f = ax.bar(
+            x - w / 2, fulls, w, color=C_BLUE, alpha=0.92,
+            edgecolor="white", linewidth=0.8, label="Full",
+        )
+        bars_c = ax.bar(
+            x + w / 2, coarses, w, color=C_VERMILLION, alpha=0.92,
+            edgecolor="white", linewidth=0.8, label="Coarse",
+        )
+        y_top = max(max(fulls), max(coarses)) * 1.22
+        ax.set_ylim(0, y_top)
+        for i, (fv, cv) in enumerate(zip(fulls, coarses)):
+            ax.text(i - w / 2, fv + y_top * 0.02, f"{fv:.2f}",
+                    ha="center", va="bottom", fontsize=9, fontweight="bold", color=C_BLUE)
+            ax.text(i + w / 2, cv + y_top * 0.02, f"{cv:.2f}",
+                    ha="center", va="bottom", fontsize=9, fontweight="bold", color=C_VERMILLION)
+        ax.set_xticks(x)
+        ax.set_xticklabels([s.upper() for s in stacks], fontsize=10)
+        ax.set_ylabel(ylabel, fontsize=10)
+        ax.set_title(title, fontsize=10.5, pad=8)
+        ax.grid(True, axis="y", color="#e6e6e6", linewidth=0.5, zorder=0)
+        ax.set_axisbelow(True)
+        return bars_f, bars_c
+
+    bars_f, bars_c = _panel(
+        axes[0], full_rmse, coarse_rmse,
+        "Aggregate RMSE", "Implementation stack — Aggregate RMSE",
+    )
+    _panel(
+        axes[1], full_tail, coarse_tail,
+        "Extreme-event RMSE", "Implementation stack — Tail RMSE",
+    )
+
+    # Single shared legend below both panels.
+    fig.legend(
+        handles=[bars_f, bars_c], labels=["Full", "Coarse upsample"],
+        loc="lower center", bbox_to_anchor=(0.5, -0.02),
+        ncol=2, frameon=False, fontsize=10,
+        handlelength=1.4, columnspacing=2.4,
+    )
     save(fig, "implementation_robustness")
 
 
