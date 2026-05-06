@@ -135,24 +135,26 @@ The boundary-audit spec format and audit driver are domain-neutral by constructi
 \begin{table}[h]
 \centering
 \small
-\caption{HELM-Lite v1.0.0 cross-metric divergence: per-scenario top-1 winner under accuracy vs.\ efficiency, plus Spearman$(\rho)$ between the two model rankings. ``Flip'' indicates the accuracy winner differs from the efficiency winner. Computed by \texttt{scripts/fetch\_helm\_lite.py}.}
+\caption{HELM-Lite v1.0.0 cross-metric divergence: per-scenario top-1 winner under accuracy vs.\ efficiency, plus Spearman$(\rho)$ between the two model rankings. ``Flip'' indicates the accuracy winner differs from the efficiency winner. Citations identify the source dataset for each scenario. Computed by \texttt{scripts/fetch\_helm\_lite.py}.}
 \label{tab:helm-lite-flip}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lllc}
 \toprule
 Scenario & Accuracy winner & Efficiency winner & Spearman$(\rho)$ \\
 \midrule
-NarrativeQA -- F1                    & Yi (34B)                & GPT-3.5 Turbo (0613) & $-0.005$ \\
-NaturalQuestions (open-book) -- F1   & PaLM-2 (Bison)          & GPT-3.5 Turbo (0613) & $+0.240$ \\
-NaturalQuestions (closed-book) -- F1 & Llama 2 (70B)           & GPT-3.5 Turbo (0613) & $-0.307$ \\
-OpenbookQA -- EM                     & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.071$ \\
-MMLU -- EM                           & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.075$ \\
-MATH -- Equivalent (CoT)             & GPT-4 Turbo (1106 prev.)& GPT-3.5 Turbo (0613) & $+0.189$ \\
-GSM8K -- EM                          & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $+0.196$ \\
-LegalBench -- EM                     & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.052$ \\
-MedQA -- EM                          & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.050$ \\
-WMT 2014 -- BLEU                     & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $+0.111$ \\
+NarrativeQA~\citep{kocisky2018narrativeqa} -- F1                          & Yi (34B)                & GPT-3.5 Turbo (0613) & $-0.005$ \\
+NaturalQuestions (open-book)~\citep{kwiatkowski2019naturalquestions} -- F1 & PaLM-2 (Bison)          & GPT-3.5 Turbo (0613) & $+0.240$ \\
+NaturalQuestions (closed-book)~\citep{kwiatkowski2019naturalquestions} -- F1 & Llama 2 (70B)         & GPT-3.5 Turbo (0613) & $-0.307$ \\
+OpenbookQA~\citep{mihaylov2018openbookqa} -- EM                            & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.071$ \\
+MMLU~\citep{hendrycks2021mmlu} -- EM                                       & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.075$ \\
+MATH~\citep{hendrycks2021math} -- Equivalent (CoT)                         & GPT-4 Turbo (1106 prev.)& GPT-3.5 Turbo (0613) & $+0.189$ \\
+GSM8K~\citep{cobbe2021gsm8k} -- EM                                         & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $+0.196$ \\
+LegalBench~\citep{guha2024legalbench} -- EM                                & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.052$ \\
+MedQA~\citep{jin2021medqa} -- EM                                           & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $-0.050$ \\
+WMT 2014~\citep{bojar2014wmt} -- BLEU                                      & GPT-4 (0613)            & GPT-3.5 Turbo (0613) & $+0.111$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 The HELM-Lite audit is included in Figure~\ref{fig:claim-ladder-status} as a fourth panel; both declared claims resolve to \texttt{supported}, the asset boundary is complete for the released claim ladder, and the metric-rank divergence is the cross-domain transfer of the conditional-conclusions argument: in LLM evaluation, just as in weather/climate forecasting, the model preferred by one metric family is in general not the model preferred by another. We frame this as evidence that the protocol \emph{applies} outside forecasting; broader cross-domain validation (vision robustness, RL benchmarks, multiple LLM-eval releases) is left to future work.
@@ -166,6 +168,7 @@ The expanded panel in the body uses the surface variables $u10$ and $msl$. To ch
 \small
 \caption{Six-model panel results on the pressure-level variables $z500$ and $t850$ for both WB2 windows. Aggregate RMSE and tail RMSE are computed jointly over the two-channel tensor; per-channel RMSE is reported separately. Lower is better.}
 \label{tab:pressure-panel}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llcccc}
 \toprule
 Window & Model & Aggregate RMSE & Tail RMSE & per-ch.\ $z500$ & per-ch.\ $t850$ \\
@@ -184,7 +187,8 @@ Window & Model & Aggregate RMSE & Tail RMSE & per-ch.\ $z500$ & per-ch.\ $t850$ 
 \texttt{wb2\_2020\_07} & \texttt{pangu}               & 14.17 & 27.64 & 20.03 & 0.35 \\
 \texttt{wb2\_2020\_07} & \texttt{hres}                & 21.47 & 38.55 & 30.36 & 0.68 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \textsc{GraphCast} wins both aggregate-RMSE and tail-RMSE on both windows on $z500/t850$, exactly as on $u10/msl$. The Spearman rank correlation between the surface-variable model ordering and the pressure-level model ordering is $1.000$ in every $(\text{window}\times\text{metric})$ comparison (Table~\ref{tab:per-var-rank}), so the metric-sensitivity finding at synoptic 6-hour leads is variable-robust within the WB2 panel: no new top-1 flip appears on the pressure-level variables, and no flip on the surface variables disappears.
