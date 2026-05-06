@@ -1,0 +1,77 @@
+{
+  "schema": "per_variable_rank_correlation/v1",
+  "surface_panel": "runs/expanded_model_panel/expanded_model_panel_summary.json",
+  "pressure_panel": "runs/expanded_model_panel/expanded_model_panel_pressure_summary.json",
+  "n_comparisons": 4,
+  "n_top1_flips": 0,
+  "rows": [
+    {
+      "window_id": "wb2_2020_01",
+      "metric": "aggregate_rmse",
+      "n_models_common": 6,
+      "models_common": [
+        "blurred_persistence",
+        "climatology",
+        "graphcast",
+        "hres",
+        "pangu",
+        "persistence"
+      ],
+      "spearman_surface_vs_pressure": 1.0,
+      "winner_on_surface": "graphcast",
+      "winner_on_pressure": "graphcast",
+      "top1_flip": false
+    },
+    {
+      "window_id": "wb2_2020_01",
+      "metric": "tail_rmse",
+      "n_models_common": 6,
+      "models_common": [
+        "blurred_persistence",
+        "climatology",
+        "graphcast",
+        "hres",
+        "pangu",
+        "persistence"
+      ],
+      "spearman_surface_vs_pressure": 1.0,
+      "winner_on_surface": "graphcast",
+      "winner_on_pressure": "graphcast",
+      "top1_flip": false
+    },
+    {
+      "window_id": "wb2_2020_07",
+      "metric": "aggregate_rmse",
+      "n_models_common": 6,
+      "models_common": [
+        "blurred_persistence",
+        "climatology",
+        "graphcast",
+        "hres",
+        "pangu",
+        "persistence"
+      ],
+      "spearman_surface_vs_pressure": 1.0,
+      "winner_on_surface": "graphcast",
+      "winner_on_pressure": "graphcast",
+      "top1_flip": false
+    },
+    {
+      "window_id": "wb2_2020_07",
+      "metric": "tail_rmse",
+      "n_models_common": 6,
+      "models_common": [
+        "blurred_persistence",
+        "climatology",
+        "graphcast",
+        "hres",
+        "pangu",
+        "persistence"
+      ],
+      "spearman_surface_vs_pressure": 1.0,
+      "winner_on_surface": "graphcast",
+      "winner_on_pressure": "graphcast",
+      "top1_flip": false
+    }
+  ]
+}

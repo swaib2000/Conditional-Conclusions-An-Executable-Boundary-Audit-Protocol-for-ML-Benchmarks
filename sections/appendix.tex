@@ -137,6 +137,57 @@ Table~\ref{tab:expanded-panel-bootstrap} reports paired bootstrap 95\% CIs on th
 \resizebox{\linewidth}{!}{\input{runs/audits/tex/expanded_panel_bootstrap}}
 \end{table}
 
+\subsection{Pressure-Level Variables on the WB2 Panel: $z500$ and $t850$}
+\label{sec:pressure-panel}
+The expanded panel in the body uses the surface variables $u10$ and $msl$. To check that the metric-sensitivity finding is not an artefact of variable choice, we re-pulled the same six-model panel (persistence, blurred persistence, climatology, \textsc{GraphCast}, \textsc{Pangu}, \textsc{HRES}) on the canonical mid-tropospheric variables $z500$ (geopotential at 500\,hPa) and $t850$ (temperature at 850\,hPa) from the same WB2 GCS bucket, on the same two windows (2020-01-01--2020-01-15 and 2020-07-01--2020-07-15) at the same lead $=6$\,h. Fetch and evaluation are reproduced by \texttt{scripts/fetch\_wb2\_forecasts\_pressure.py}; per-window per-model results are released as \texttt{runs/expanded\_model\_panel/wb2\_2020\_*\_pressure.json}.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Six-model panel results on the pressure-level variables $z500$ and $t850$ for both WB2 windows. Aggregate RMSE and tail RMSE are computed jointly over the two-channel tensor; per-channel RMSE is reported separately. Lower is better.}
+\label{tab:pressure-panel}
+\begin{tabular}{llcccc}
+\toprule
+Window & Model & Aggregate RMSE & Tail RMSE & per-ch.\ $z500$ & per-ch.\ $t850$ \\
+\midrule
+\texttt{wb2\_2020\_01} & \texttt{persistence}         & 169.97 & 151.10 & 240.37 & 1.45 \\
+\texttt{wb2\_2020\_01} & \texttt{blurred\_persistence}& 167.31 & 149.25 & 236.61 & 1.39 \\
+\texttt{wb2\_2020\_01} & \texttt{climatology}         & 1068.38 & 1988.95 & 1510.89 & 7.62 \\
+\texttt{wb2\_2020\_01} & \texttt{graphcast}           & 10.80 & 12.62 & 15.27 & 0.19 \\
+\texttt{wb2\_2020\_01} & \texttt{pangu}               & 11.96 & 14.71 & 16.92 & 0.30 \\
+\texttt{wb2\_2020\_01} & \texttt{hres}                & 20.74 & 21.13 & 29.32 & 0.64 \\
+\midrule
+\texttt{wb2\_2020\_07} & \texttt{persistence}         & 161.38 & 197.17 & 228.23 & 1.54 \\
+\texttt{wb2\_2020\_07} & \texttt{blurred\_persistence}& 158.84 & 196.21 & 224.63 & 1.50 \\
+\texttt{wb2\_2020\_07} & \texttt{climatology}         & 1251.40 & 894.01 & 1769.72 & 8.91 \\
+\texttt{wb2\_2020\_07} & \texttt{graphcast}           & 11.73 & 15.75 & 16.58 & 0.22 \\
+\texttt{wb2\_2020\_07} & \texttt{pangu}               & 14.17 & 27.64 & 20.03 & 0.35 \\
+\texttt{wb2\_2020\_07} & \texttt{hres}                & 21.47 & 38.55 & 30.36 & 0.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textsc{GraphCast} wins both aggregate-RMSE and tail-RMSE on both windows on $z500/t850$, exactly as on $u10/msl$. The Spearman rank correlation between the surface-variable model ordering and the pressure-level model ordering is $1.000$ in every $(\text{window}\times\text{metric})$ comparison (Table~\ref{tab:per-var-rank}), so the metric-sensitivity finding at synoptic 6-hour leads is variable-robust within the WB2 panel: no new top-1 flip appears on the pressure-level variables, and no flip on the surface variables disappears.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Per-variable rank correlation: Spearman$(\rho)$ between the six-model ordering on the surface panel ($u10/msl$) and the same panel on the pressure-level variables ($z500/t850$), per (window, metric). Computed by \texttt{scripts/compute\_per\_variable\_rank\_correlation.py}; output JSON at \texttt{runs/expanded\_model\_panel/per\_variable\_rank\_correlation.json}.}
+\label{tab:per-var-rank}
+\begin{tabular}{llcccc}
+\toprule
+Window & Metric & Spearman$(\rho)$ & Surface winner & Pressure winner & Top-1 flip \\
+\midrule
+\texttt{wb2\_2020\_01} & aggregate RMSE & 1.000 & \texttt{graphcast} & \texttt{graphcast} & no \\
+\texttt{wb2\_2020\_01} & tail RMSE      & 1.000 & \texttt{graphcast} & \texttt{graphcast} & no \\
+\texttt{wb2\_2020\_07} & aggregate RMSE & 1.000 & \texttt{graphcast} & \texttt{graphcast} & no \\
+\texttt{wb2\_2020\_07} & tail RMSE      & 1.000 & \texttt{graphcast} & \texttt{graphcast} & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This is a \emph{neutralising} result, deliberately reported. It tightens the bound on where metric-sensitivity flips emerge: at synoptic 6-hour leads, on the WB2 panel, neither surface nor pressure-level variables produce a flip. The flips reported elsewhere in the paper (Miami / Seattle on the weak persistence-vs-blurred panel; ChaosBench at S2S leads; the WB2 lead-time sweep at $10$\,d) are therefore properties of the slice, the panel composition, or the lead time, not of the variable choice.
+
 \subsection{Failure Modes of the Audit Driver}
 \label{sec:failure-modes}
 The audit driver is designed to fail loudly on adversarial or careless spec authors rather than silently producing a stale ``supported'' verdict. Four classes of failure are caught at audit time and downgrade the affected claim or asset row:

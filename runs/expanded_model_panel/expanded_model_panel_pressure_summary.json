@@ -1,0 +1,133 @@
+{
+  "schema": "expanded_model_panel_pressure/v1",
+  "variables": [
+    "z500",
+    "t850"
+  ],
+  "windows": [
+    {
+      "window_id": "wb2_2020_01",
+      "start": "2020-01-01",
+      "end": "2020-01-15",
+      "n_truth_steps": 59,
+      "n_models": 6
+    },
+    {
+      "window_id": "wb2_2020_07",
+      "start": "2020-07-01",
+      "end": "2020-07-15",
+      "n_truth_steps": 59,
+      "n_models": 6
+    }
+  ],
+  "rows": [
+    {
+      "window_id": "wb2_2020_01",
+      "model": "persistence",
+      "n_forecasts": 59,
+      "aggregate_rmse": 169.96769815606885,
+      "tail_rmse": 151.10426447221568,
+      "per_channel_rmse_z500": 240.36627151428658,
+      "per_channel_rmse_t850": 1.4464962030227417
+    },
+    {
+      "window_id": "wb2_2020_01",
+      "model": "blurred_persistence",
+      "n_forecasts": 59,
+      "aggregate_rmse": 167.30968070398853,
+      "tail_rmse": 149.2525195159561,
+      "per_channel_rmse_z500": 236.60751292749444,
+      "per_channel_rmse_t850": 1.3940375915767782
+    },
+    {
+      "window_id": "wb2_2020_01",
+      "model": "climatology",
+      "n_forecasts": 59,
+      "aggregate_rmse": 1068.3758736167563,
+      "tail_rmse": 1988.9461896523953,
+      "per_channel_rmse_z500": 1510.892427281628,
+      "per_channel_rmse_t850": 7.621537624728002
+    },
+    {
+      "window_id": "wb2_2020_01",
+      "model": "graphcast",
+      "n_forecasts": 30,
+      "aggregate_rmse": 10.79651415504092,
+      "tail_rmse": 12.62153439546512,
+      "per_channel_rmse_z500": 15.267338692815873,
+      "per_channel_rmse_t850": 0.19443517903206187
+    },
+    {
+      "window_id": "wb2_2020_01",
+      "model": "pangu",
+      "n_forecasts": 30,
+      "aggregate_rmse": 11.964502083879456,
+      "tail_rmse": 14.705985537228413,
+      "per_channel_rmse_z500": 16.91773342303489,
+      "per_channel_rmse_t850": 0.2981879565645455
+    },
+    {
+      "window_id": "wb2_2020_01",
+      "model": "hres",
+      "n_forecasts": 30,
+      "aggregate_rmse": 20.736021186514417,
+      "tail_rmse": 21.128671437355106,
+      "per_channel_rmse_z500": 29.31827446920009,
+      "per_channel_rmse_t850": 0.6355560115361887
+    },
+    {
+      "window_id": "wb2_2020_07",
+      "model": "persistence",
+      "n_forecasts": 59,
+      "aggregate_rmse": 161.38435815760033,
+      "tail_rmse": 197.17068202006777,
+      "per_channel_rmse_z500": 228.2267296961269,
+      "per_channel_rmse_t850": 1.543362592614755
+    },
+    {
+      "window_id": "wb2_2020_07",
+      "model": "blurred_persistence",
+      "n_forecasts": 59,
+      "aggregate_rmse": 158.84103422673542,
+      "tail_rmse": 196.20502523747854,
+      "per_channel_rmse_z500": 224.63012362401992,
+      "per_channel_rmse_t850": 1.5019550910031545
+    },
+    {
+      "window_id": "wb2_2020_07",
+      "model": "climatology",
+      "n_forecasts": 59,
+      "aggregate_rmse": 1251.3999184822085,
+      "tail_rmse": 894.0101203047574,
+      "per_channel_rmse_z500": 1769.724294712889,
+      "per_channel_rmse_t850": 8.91250007133318
+    },
+    {
+      "window_id": "wb2_2020_07",
+      "model": "graphcast",
+      "n_forecasts": 30,
+      "aggregate_rmse": 11.725153391379362,
+      "tail_rmse": 15.74803906720837,
+      "per_channel_rmse_z500": 16.58039982974961,
+      "per_channel_rmse_t850": 0.22087459878600488
+    },
+    {
+      "window_id": "wb2_2020_07",
+      "model": "pangu",
+      "n_forecasts": 30,
+      "aggregate_rmse": 14.166782200640313,
+      "tail_rmse": 27.63807336475305,
+      "per_channel_rmse_z500": 20.031791698604614,
+      "per_channel_rmse_t850": 0.350367213754236
+    },
+    {
+      "window_id": "wb2_2020_07",
+      "model": "hres",
+      "n_forecasts": 30,
+      "aggregate_rmse": 21.472128709668123,
+      "tail_rmse": 38.54656358649214,
+      "per_channel_rmse_z500": 30.358584498855027,
+      "per_channel_rmse_t850": 0.6789476231548345
+    }
+  ]
+}
