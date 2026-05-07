@@ -114,14 +114,14 @@ Table~\ref{tab:lead-sweep} reports the lead-time sweep on the \texttt{2020-07-01
 
 \subsection{Expanded-Panel Bootstrap CIs}
 
-Table~\ref{tab:expanded-panel-bootstrap} reports paired bootstrap 95\% CIs on the (best $-$ runner-up) RMSE delta for every per-window and per-slice ranking on the expanded panel (Section~\ref{sec:expanded-panel-ci}). The CIs are computed from per-IC squared-error arrays saved alongside the panel runs and are produced by \texttt{scripts/bootstrap\_expanded\_panel.py}.
+Table~\ref{tab:expanded-panel-bootstrap} reports paired bootstrap 95\% CIs on the (best $-$ runner-up) RMSE delta for every per-window and per-slice ranking on the expanded panel (Section~\ref{sec:expanded-panel-ci}). The CIs are computed from per-IC squared-error arrays saved alongside the panel runs and are produced by \texttt{scripts/bootstrap\_expanded\_panel.py}. \textbf{Best model is \texttt{graphcast} and runner-up is \texttt{pangu} on every (window/slice, metric) pair, and all 18 of the 95\% CIs exclude zero}---i.e. every comparison is a clean win for \textsc{GraphCast}. Only the per-comparison CI bounds vary, so the table is collapsed to a single row per window/slice with the aggregate-RMSE and tail-RMSE delta CIs side by side.
 
 \begin{table}[h]
 \centering
 \small
-\caption{Paired bootstrap CIs on the (best $-$ runner-up) RMSE delta across the expanded model panel. ``Excludes 0'' marks comparisons where the 95\% CI does not contain zero, i.e. clean wins.}
+\caption{Paired bootstrap 95\% CIs on the (\textsc{GraphCast} $-$ \textsc{Pangu}) RMSE delta on the expanded model panel, per window or local slice. Negative intervals favour \textsc{GraphCast}; every CI excludes zero (best vs.\ runner-up is unanimous across the panel).}
 \label{tab:expanded-panel-bootstrap}
-\resizebox{\linewidth}{!}{\input{runs/audits/tex/expanded_panel_bootstrap}}
+\input{runs/audits/tex/expanded_panel_bootstrap}
 \end{table}
 
 \subsection{Cross-Domain Audit: HELM-Lite}

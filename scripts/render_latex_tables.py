@@ -347,40 +347,43 @@ def write_lead_sweep() -> None:
 
 
 def write_expanded_panel_bootstrap() -> None:
+    """Pivoted to one row per window/slice with two CI columns side-by-side.
+
+    The original 18-row layout duplicated the constant Best (=graphcast) and
+    Runner-up (=pangu) columns and an always-checked "Excludes 0" column.
+    Those constants are pulled into the surrounding caption (a single line
+    per invariant) and the table is reduced to: window/slice id, aggregate
+    delta CI, tail delta CI -- the only varying signals.
+    """
     path = AUDITS / "expanded_panel_bootstrap.json"
     if not path.exists():
         return
     d = load(path)
     out = []
-    out.append("\\begin{tabular}{llrrrl}")
+    out.append("\\begin{tabular}{lrr}")
     out.append("\\toprule")
     out.append(
-        "Window/Slice & Metric & Best & Runner-up & Delta CI & Excludes 0 \\\\"
+        "Window/Slice & Aggregate-RMSE $\\Delta$ CI & Tail-RMSE $\\Delta$ CI \\\\"
     )
     out.append("\\midrule")
     for collection_key, id_key in (("windows", "window_id"), ("slices", "slice_id")):
         for entry in d.get(collection_key, []):
-            for metric_block, metric_label in (
-                ("best_vs_runner_up_aggregate", "RMSE"),
-                ("best_vs_runner_up_tail", "Tail-RMSE"),
-            ):
-                m = entry.get(metric_block)
-                if not m:
-                    continue
-                wid = (
-                    pretty_slice_id(entry[id_key])
-                    if id_key == "slice_id"
-                    else entry[id_key].replace("_", r"\_")
-                )
-                best = m["best_model"].replace("_", r"\_")
-                runner = m["runner_up"].replace("_", r"\_")
-                ci = f"[{fmt(m['delta_lo'], 2)}, {fmt(m['delta_hi'], 2)}]"
-                excl = "\\checkmark" if m["ci_excludes_zero"] else ""
-                out.append(
-                    f"\\texttt{{{wid}}} & {metric_label} & "
-                    f"\\texttt{{{best}}} & \\texttt{{{runner}}} & "
-                    f"{ci} & {excl} \\\\"
-                )
+            wid = (
+                pretty_slice_id(entry[id_key])
+                if id_key == "slice_id"
+                else entry[id_key].replace("_", r"\_")
+            )
+            agg = entry.get("best_vs_runner_up_aggregate")
+            tail = entry.get("best_vs_runner_up_tail")
+            agg_ci = (
+                f"[{fmt(agg['delta_lo'], 2)}, {fmt(agg['delta_hi'], 2)}]"
+                if agg else "--"
+            )
+            tail_ci = (
+                f"[{fmt(tail['delta_lo'], 2)}, {fmt(tail['delta_hi'], 2)}]"
+                if tail else "--"
+            )
+            out.append(f"\\texttt{{{wid}}} & {agg_ci} & {tail_ci} \\\\")
     out.append("\\bottomrule")
     out.append("\\end{tabular}")
     (TEX_DIR / "expanded_panel_bootstrap.tex").write_text("\n".join(out) + "\n")
