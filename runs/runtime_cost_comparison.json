@@ -1,0 +1,27 @@
+{
+  "source": "runs/official_regional_ckpt_long_run_comparison.json",
+  "rows": [
+    {
+      "mode": "full",
+      "source_label": "official_regional_ckpt_long_run",
+      "num_initial_conditions": 1420,
+      "avg_step_time_sec": 0.6702916847558993,
+      "wall_clock_sec": 43937.93,
+      "wall_clock_hours": 12.204980555555556,
+      "peak_gpu_memory_mb": 2653.607421875,
+      "status": "completed_official_dgl_proxy_long_run",
+      "notes": "Derived from completed checkpoint-wired official-DGL regional proxy long runs; used for runtime/cost comparison, not benchmark accuracy claims."
+    },
+    {
+      "mode": "coarse_upsample",
+      "source_label": "official_regional_ckpt_long_run",
+      "num_initial_conditions": 1420,
+      "avg_step_time_sec": 0.5573094722628593,
+      "wall_clock_sec": 37378.41,
+      "wall_clock_hours": 10.382891666666668,
+      "peak_gpu_memory_mb": 2636.5625,
+      "status": "completed_official_dgl_proxy_long_run",
+      "notes": "Derived from completed checkpoint-wired official-DGL regional proxy long runs; used for runtime/cost comparison, not benchmark accuracy claims."
+    }
+  ]
+}

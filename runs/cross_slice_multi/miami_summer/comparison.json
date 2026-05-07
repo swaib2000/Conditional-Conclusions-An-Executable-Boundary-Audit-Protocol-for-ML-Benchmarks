@@ -1,0 +1,127 @@
+{
+  "baseline": {
+    "compute": {
+      "ablation_mode": "coarse_upsample",
+      "avg_step_time_sec": 0.608547568321228,
+      "checkpoint_path": "/home2/neurips26/paper1_benchmark/runs/official_global_assets/best_ckpt.tar",
+      "checkpoint_path2": null,
+      "device": "cuda:0",
+      "max_memory_mb": 2638.359375,
+      "num_initial_conditions": 6,
+      "num_initial_conditions_processed_this_run": 6,
+      "num_timed_steps": 6,
+      "prediction_length": 2,
+      "resume_inference": false,
+      "resumed_from_initial_condition": 0,
+      "seed": 0,
+      "test_data_path": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/miami_summer/global",
+      "test_data_path2": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/miami_summer/regional"
+    },
+    "label": "coarse_upsample",
+    "metrics": {
+      "extreme_fraction": 0.1,
+      "extreme_mae": 98451.83754596622,
+      "extreme_mse": 9692774158.457628,
+      "extreme_rmse": 98451.88753120799,
+      "extreme_threshold": 98346.78392333984,
+      "mse": 2417303736.4535,
+      "per_channel_mse": [
+        8.683119392627944,
+        4834607464.223879
+      ],
+      "per_horizon_mse": [
+        0.0,
+        4834607472.907
+      ],
+      "per_init_mse": [
+        2417320847.2095127,
+        2417319245.8889327,
+        2417268840.507481,
+        2417180044.386387,
+        2417351818.4105406,
+        2417381622.3181443
+      ],
+      "rmse": 49166.083192110185
+    },
+    "results_path": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/cross_slice_multi/miami_summer/NNG/1_steps_finetune/results_nng_coarse_upsample.h5"
+  },
+  "comparison": {
+    "best_horizons": [
+      0,
+      1
+    ],
+    "delta_extreme_rmse_vs_baseline": 952.0965163193177,
+    "delta_mse_vs_baseline": 48712428.02639723,
+    "delta_rmse_vs_baseline": 492.91563468753156,
+    "horizon_delta_mse": [
+      0.0,
+      97424856.05279541
+    ],
+    "init_delta_mse": [
+      48707062.715910435,
+      48705569.90544605,
+      48715340.0334177,
+      48799768.12589836,
+      48670584.95778942,
+      48676242.419921875
+    ],
+    "win_rate_vs_baseline_by_horizon": 0.0,
+    "win_rate_vs_baseline_by_init": 0.0,
+    "worst_horizons": [
+      1,
+      0
+    ]
+  },
+  "compute": {
+    "ablation_mode": "full",
+    "avg_step_time_sec": 0.7110708554585775,
+    "checkpoint_path": "/home2/neurips26/paper1_benchmark/runs/official_global_assets/best_ckpt.tar",
+    "checkpoint_path2": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/NNG/1_steps_finetune/training_checkpoints/best_ckpt.tar",
+    "device": "cuda:0",
+    "max_memory_mb": 2656.212890625,
+    "num_initial_conditions": 6,
+    "num_initial_conditions_processed_this_run": 6,
+    "num_timed_steps": 6,
+    "prediction_length": 2,
+    "resume_inference": false,
+    "resumed_from_initial_condition": 0,
+    "seed": 0,
+    "test_data_path": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/miami_summer/global",
+    "test_data_path2": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/miami_summer/regional"
+  },
+  "extreme_quantile": 0.9,
+  "extreme_source": "error",
+  "label": "full",
+  "metrics": {
+    "extreme_fraction": 0.1,
+    "extreme_mae": 99403.97213752534,
+    "extreme_mse": 9881152044.521065,
+    "extreme_rmse": 99403.98404752731,
+    "extreme_threshold": 99343.69246826172,
+    "mse": 2466016164.479897,
+    "per_channel_mse": [
+      9.987879073309335,
+      4932032318.971915
+    ],
+    "per_horizon_mse": [
+      0.0,
+      4932032328.959795
+    ],
+    "per_init_mse": [
+      2466027909.925423,
+      2466024815.7943788,
+      2465984180.540899,
+      2465979812.512285,
+      2466022403.36833,
+      2466057864.738066
+    ],
+    "rmse": 49658.99882679772
+  },
+  "results_path": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/cross_slice_multi/miami_summer/NNG/1_steps_finetune/results_nng.h5",
+  "slice": {
+    "horizon_end": null,
+    "horizon_start": 0,
+    "init_end": null,
+    "init_start": 0
+  }
+}

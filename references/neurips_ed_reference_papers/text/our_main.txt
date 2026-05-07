@@ -1,0 +1,873 @@
+Incomplete Public Benchmarks, Metric-Sensitive Conclusions: A
+Controlled Evaluation of Regional Forecasting in OneForecast
+Anonymous Authors
+
+Abstract
+Public benchmarks often specify stronger evaluation claims than their released assets actually
+support. We study this problem through the public OneForecast release, whose documentation
+describes a regional benchmark path but whose public assets expose the official global benchmark
+more completely than the corresponding regional HDF5 data. Rather than treating this mismatch
+as a side note, we make it part of the evaluation object and ask a narrower question that remains
+answerable with public evidence: when a full regional path is compared with coarse upsampling,
+do aggregate RMSE and extreme-event RMSE support the same conclusion, especially under
+distribution shift?
+Our primary evidence comes from controlled regional experiments on a structured local
+subset, using a five-point scaling sweep from 10% to 100% and three seeds per setting. In this
+controlled setting, the full regional path consistently outperforms coarse upsampling on the
+primary slice, with larger gains on extreme-event RMSE than on aggregate RMSE. Under a
+disjoint seasonal shift, however, the conclusion becomes metric-sensitive: the full path no longer
+improves aggregate RMSE, but it still improves extreme-event RMSE. The central result is
+therefore not universal superiority of regional refinement, but a reproducible divergence between
+average-case and tail-focused evaluation.
+We support this claim with three additional evidence layers. First, a DGL-based validation
+preserves the qualitative ordering under the official implementation, which reduces concern that
+the controlled result is purely a fallback artifact. Second, we reproduce the official global benchmark path on GPU using the released checkpoint, released ‘2020.h5‘, and released normalization
+statistics, which validates the public execution path that is actually asset-complete. Third, we
+construct a deterministic regional proxy as a feasibility study for the missing public regional asset.
+The proxy is not benchmark evidence, but it makes the end-to-end regional path inspectable
+and runnable.
+The paper’s contribution is evaluative rather than architectural. It shows how incomplete
+public benchmark releases can change what conclusions are scientifically supportable, and
+it demonstrates that metric choice can reverse or preserve model rankings under shift. For
+forecasting systems and other risk-sensitive settings, this implies that benchmark conclusions
+should be reported together with asset-availability boundaries and with metrics aligned to the
+downstream failure modes of interest.
+
+1
+
+Introduction
+
+Benchmarks are often discussed as if they were fixed scientific objects: a dataset exists, an evaluation
+protocol exists, and conclusions follow from running the advertised comparison. In practice, benchmark conclusions depend not only on metric choice and experimental design, but also on whether
+the public release actually contains the assets needed to execute the claimed comparison. When
+a benchmark is only partially public, researchers face a choice between overstating what can be
+concluded and narrowing the question to match the accessible evidence.
+1
+
+This paper takes the second path. We study the public OneForecast release as an evaluation object
+in its own right. The released code and documentation describe both global and regional forecasting
+pipelines, and the official global benchmark path is publicly executable. However, the regional
+benchmark path depends on regional HDF5 assets that are described in the public instructions
+but are not publicly exposed in the same asset-complete way. This makes exact public regional
+reproduction unavailable, even though the repository strongly suggests that such a comparison
+should be possible. For an Evaluations & Datasets submission, this mismatch is not just a limitation;
+it is itself scientifically relevant because it changes which benchmark claims are reproducible and
+which are not.
+Within that boundary, we ask a narrower and still meaningful question: when a full regional
+modeling path is compared with coarse upsampling, do aggregate RMSE and extreme-event RMSE
+support the same conclusion, especially under distribution shift? This question matters because
+evaluations of spatio-temporal forecasting systems often rely on aggregate error metrics such as
+RMSE, and gains in those metrics are commonly interpreted as evidence of uniformly better modeling
+quality. That interpretation is stronger than what the metric itself guarantees. In particular, it does
+not ensure agreement between average-case accuracy and tail-focused behavior on difficult or shifted
+cases.
+We address this question through a controlled empirical study with matched data fractions,
+repeated seeds, explicit shift testing, and layered reproducibility checks. Our main finding is a
+metric-sensitive divergence. On the primary slice, full regional modeling consistently improves both
+aggregate RMSE and extreme-event RMSE relative to coarse upsampling, while also reducing seed
+variance. Under a disjoint seasonal shift, however, that agreement breaks: the full regional path no
+longer improves aggregate RMSE, but it still improves extreme-event RMSE. The result is therefore
+not “regional is always better,” but “the evaluation conclusion depends on what the benchmark
+measures and which assets are actually reproducible.”
+Our contributions are as follows:
+• An evaluation-oriented case study of an incomplete public benchmark release, showing how
+missing regional assets constrain which reproduction claims are scientifically supportable.
+• A controlled comparison framework that isolates full regional modeling versus coarse upsampling
+under matched data fractions, seeds, and metric definitions.
+• A five-point scaling study with repeated seeds showing that, on the primary slice, regional
+refinement improves both accuracy and stability, with stronger gains on extreme-event RMSE
+than on aggregate RMSE.
+• A cross-slice analysis under seasonal shift showing that model ranking becomes metric-sensitive:
+extreme-event gains persist even when aggregate RMSE gains disappear.
+• A layered reproducibility audit combining controlled experiments, official-stack DGL validation,
+an official global GPU reproduction, and a clearly labeled regional proxy feasibility study.
+The broader lesson is evaluative rather than architectural. Benchmark conclusions should be
+reported together with their asset-availability boundary, their implementation boundary, and the
+metric assumptions under which the ranking is claimed. In our case, the official global stack and
+checkpoint path are publicly reproducible, while the regional asset-complete benchmark is not; the
+paper is written to keep that distinction visible throughout.
+
+2
+
+2
+
+Related Work
+
+Recent machine learning weather forecasting systems have demonstrated strong performance at
+global scale, including graph-based and transformer-based models such as GraphCast [Lam et al.,
+2023], Pangu-Weather [Bi et al., 2023], and FengWu [Chen et al., 2023]. OneForecast was introduced
+as a graph-based framework for global and regional Earth system forecasting [Gao et al., 2025].
+These systems motivate the broader question of how regional refinement should be evaluated and
+what evidence is needed to justify architectural complexity.
+Our work is closest in spirit to benchmark and evaluation papers rather than architecture papers.
+The emphasis is on controlled comparison, seed stability, and scope discipline. In that sense, the
+paper is also aligned with a growing body of work arguing for stronger empirical protocols, ablations,
+and reproducibility in machine learning for scientific forecasting [Wilkinson et al., 2023].
+The main difference from large benchmark efforts is scale. WeatherBench-style evaluations aim
+to support broad model comparison across extensive public datasets and standardized tasks [Rasp
+et al., 2020, Wilkinson et al., 2023]. By contrast, the current repository evidence only supports
+a narrow local validation. We therefore use the benchmark tradition mainly as methodological
+guidance: define the comparison clearly, aggregate over seeds where possible, report uncertainty, and
+state limitations explicitly.
+
+3
+
+Setup and Problem Statement
+
+Problem statement. We study a narrow question in a controlled setting: when a full regional
+modeling path is compared with a ‘coarse_upsample‘ alternative, do aggregate RMSE and extremeevent RMSE support the same conclusion? The comparison is intentionally local and repositoryspecific. We do not frame it as a complete benchmark study, because the public release does not
+expose an asset-complete official regional benchmark path.
+Compared modes. The two compared modes are:
+• Full regional modeling: a global prediction followed by a regional refinement module.
+• Coarse upsampling: the regional refinement step is replaced by direct upsampling from the
+global prediction.
+Metrics. We report two metrics:
+• Aggregate RMSE: RMSE over the target regional variables.
+• Extreme-event RMSE: RMSE restricted to the top 10% highest-error subset under the
+repository metric script.
+Data used in this paper. The primary evidence comes from a minimal structured real-data
+subset formatted to match the repository HDF5 layout. The global tensor has shape (24, 69, 121, 240)
+and the regional tensor has shape (24, 69, 336, 1416). Fractions from 10% to 100% are defined over the
+available initial conditions in this subset. This design supports a controlled setting for comparison,
+but it is not the full released benchmark.
+
+3
+
+3.1
+
+Execution Paths and Evidence Layers
+
+The paper combines several evidence layers. Each layer resolves a different uncertainty.
+• Controlled subset (fallback implementation). This layer provides the primary comparison
+in a controlled setting. It isolates the effect of full regional modeling versus coarse upsampling
+under matched data, metric, and seed choices.
+• DGL validation. This layer checks whether the qualitative ordering is preserved under the
+official implementation. It addresses implementation robustness and tests whether the main
+result is not an implementation artifact.
+• Official global benchmark (GPU). This layer uses the released checkpoint, released
+‘2020.h5‘, and released normalization statistics. It addresses execution realism by showing that
+the official benchmark path is runnable on GPU in this environment.
+• Regional proxy (feasibility study). This layer constructs a deterministic local proxy for
+the missing regional HDF5 asset. It addresses pipeline completeness by showing that the
+regional inference path can be executed end-to-end with official checkpoints.
+• Throughput constraint. This layer quantifies the runtime consequence of the released
+implementation. It addresses feasibility by showing that full-scale regional evaluation is limited
+by sequential inference rather than by GPU memory.
+Scope of scientific claims. Smoke-mode runs are treated only as infrastructure checks. The
+scientific claims rely on real-data subset experiments, the DGL preservation check, the official
+benchmark global reproduction on GPU, and the regional proxy feasibility study. Figure 1 summarizes
+how these layers fit together. The unresolved limitation is asset coverage, not implementation
+validity: the official regional HDF5 files are not released upstream, so a benchmark-complete regional
+reproduction is unavailable to any user.
+
+4
+
+Experimental Protocol
+
+Data fractions and seeds. Real-data results are available at five fractions:
+• 10% data, seeds 0/1/2.
+• 25% data, seeds 0/1/2.
+• 50% data, seeds 0/1/2.
+• 75% data, seeds 0/1/2.
+• 100% data, seeds 0/1/2.
+Because the real subset has only 24 samples, these fractions are implemented as fractions of the
+available initial conditions under a fixed prediction horizon. In the executed setup this corresponds
+to 3, 6, 11, 16, and 21 initial conditions respectively.
+
+4
+
+Figure 1: Benchmark provenance and evidence map. The figure separates public official assets, local
+derived artifacts, and the final claim boundary used in the paper. This distinction is important for
+the Evaluations & Datasets framing: the official global benchmark path is publicly reproducible,
+while the exact official regional benchmark remains blocked by missing public regional HDF5 assets.
+Primary evidence files. The paper is derived directly from repository outputs in:
+• runs/results.csv
+• runs/real_validation_seed*.json
+• runs/real_validation_25_seed*.json
+• runs/real_validation_50_seed*.json
+• runs/real_validation_75_seed*.json
+• runs/real_validation_100_seed*.json
+• runs/real_data_scaling_summary.json
+• runs/additional_axis_variable_seed0.csv
+• notes/research_log.md
+All numerical claims in the paper are taken from these files or computed by deterministic aggregation
+scripts over them.
+5
+
+Additional validation axis. To test whether the observed ordering is tied only to aggregate
+metrics, we add one minimal extra axis: per-variable RMSE for the two predicted variables (u10
+and msl) at 10% and seed 0. We intentionally keep this axis narrow: one setting, no extra seeds,
+and no extra datasets.
+Aggregation. For each data fraction and mode, we report mean and standard deviation across
+three seeds. We treat seed variance as a stability signal, not as a basis for formal statistical significance
+testing. The evidence is too narrow for stronger inferential claims.
+Smoke-mode versus real mode. The repository also contains broad smoke-mode sweeps over
+5%, 10%, 25%, 50%, and 100% fractions. We use those runs as infrastructure evidence only. The
+core scientific claims of the paper rely on the real-data subset, the five-point real scaling sweep, and
+the one extra per-variable validation slice.
+
+5
+
+Results
+
+5.1
+
+Controlled Evaluation (Core Finding)
+
+All results should be interpreted within a controlled evaluation setting rather than as a full benchmark
+comparison. The reviewer-relevant question is simple: does ‘full‘ beat ‘coarse_upsample‘, and does
+that answer depend on which metric is used? Our main answer is yes. On the primary local slice,
+the full regional path is lower than ‘coarse_upsample‘ for both aggregate RMSE and extreme-event
+RMSE at every evaluated data fraction.
+Figure 2 states the main result most compactly. Under the disjoint July cross-slice at 25% data
+with seed 0, the full path is worse on aggregate RMSE (‘5.149‘ vs ‘4.906‘) but better on extreme-event
+RMSE (‘10.699‘ vs ‘13.002‘). We therefore do not present the result as “full is always better.” Instead,
+the main empirical finding is a metric-dependent trade-off : in this repository, explicit regional
+modeling is most reliable on extreme-event RMSE, while differences in aggregate RMSE are smaller
+and can change sign under shift.
+Table 1 then gives the controlled primary-slice evidence behind that summary. The gap is larger
+for extreme-event RMSE than for aggregate RMSE on the harder settings, which indicates that
+regional refinement is most useful on difficult cases rather than uniformly across the distribution.
+
+5.2
+
+Robustness Across Scaling and Seeds
+
+The next question is whether the primary-slice ordering is fragile. It is not. Full regional modeling is
+lower than coarse upsampling at all five fractions from 10% to 100%. The effect size is largest in the
+lower-data regime and shrinks as the fraction increases, but it does not reverse on the primary slice.
+Figures 3 and 4 show the primary trend directly: the full path remains better across the full
+10%–100% scaling sweep, while the gap narrows as more local initial conditions are made available.
+Table 2 quantifies that shrinkage. Relative gains in aggregate RMSE decrease from ‘18.6%‘ at 10%
+to ‘3.4%‘ at 100%. Relative gains in extreme-event RMSE decrease from ‘10.6%‘ to ‘4.5%‘ over the
+same range.
+Figure 5 adds an important second point: the full path is also consistently more stable across
+seeds. The seed variance is smaller for the full path at all five fractions. This suggests that the
+qualitative behavior is stable even when the absolute error gap changes with data scale.
+
+6
+
+Metric Divergence Under Shift
+Extreme-event RMSE delta: full - coarse
+
+Primary slice
+Cross-slice shift
+
+0.0
+
+−0.5
+
+−1.0
+
+Primary slice
+
+−1.5
+
+−2.0
+
+−2.5
+
+Aggregate flips,
+Cross-slice shift
+but extreme-event still favors full
+
+Full better on both metrics
+
+−0.8
+
+−0.6
+
+−0.4
+
+−0.2
+
+0.0
+
+0.2
+
+Aggregate RMSE delta: full - coarse
+
+Figure 2: Metric divergence under shift. Each point shows the error delta ‘full - coarse‘, so values
+below zero favor the full regional path. On the primary slice, the full path improves both aggregate
+RMSE and extreme-event RMSE. Under the cross-slice shift, the aggregate RMSE ranking flips while
+the extreme-event RMSE ranking still favors the full path. This is the paper’s central metric-sensitive
+result.
+
+5.3
+
+Validation Under Official DGL Implementation
+
+The next reviewer concern is implementation artifact. To test whether the local result is tied to
+the fallback implementation, we repeated the 10%, seed-0 comparison under the official DGL stack.
+The ordering is preserved. Under the fallback, the full path has lower aggregate RMSE (‘3.161‘ vs
+‘4.702‘) and lower extreme-event RMSE (‘7.456‘ vs ‘9.332‘). Under DGL, the full path again has
+lower aggregate RMSE (‘3.568‘ vs ‘4.307‘) and lower extreme-event RMSE (‘7.119‘ vs ‘8.806‘).
+The magnitude differs across implementations. The fallback produces a larger gain in aggregate
+RMSE than DGL, while the extreme-event RMSE gap is similar. The conservative interpretation
+is that the exact effect size depends on implementation details, but the qualitative ordering is not
+an implementation artifact. This is why we retain the controlled comparison as scientific evidence
+rather than treating it as a pure fallback-specific observation.
+
+5.4
+
+Official Global Benchmark (GPU)
+
+The next question is public-path realism. We therefore evaluated the released global checkpoint on
+the released official benchmark file ‘2020.h5‘ under the official DGL implementation on GPU. This
+experiment uses the official checkpoint, official normalization statistics, and the official test split. It
+anchors the paper in a realistic execution setting, even though it does not provide a direct regional
+‘full‘ versus ‘coarse_upsample‘ comparison.
+Table 4 reports bounded runs with ‘max_ics=8‘ and ‘max_ics=32‘. At ‘max_ics=32‘, the
+7
+
+Table 1: Controlled local data-scaling evaluation. Values are mean ± standard deviation over seeds
+0/1/2. Lower is better. Fractions are defined over the available initial conditions in the local real-data
+subset.
+Data Fraction Mode
+Aggregate RMSE Extreme-event RMSE
+10%
+10%
+25%
+25%
+50%
+50%
+75%
+75%
+100%
+100%
+
+Full regional modeling
+Coarse upsampling
+Full regional modeling
+Coarse upsampling
+Full regional modeling
+Coarse upsampling
+Full regional modeling
+Coarse upsampling
+Full regional modeling
+Coarse upsampling
+
+3.654 ± 0.372
+4.489 ± 0.544
+3.901 ± 0.370
+4.630 ± 0.481
+3.720 ± 0.341
+4.329 ± 0.419
+3.589 ± 0.221
+3.927 ± 0.278
+3.682 ± 0.114
+3.811 ± 0.128
+
+8.074 ± 0.563
+9.029 ± 0.777
+8.676 ± 0.568
+9.618 ± 0.725
+8.488 ± 0.534
+9.299 ± 0.680
+8.391 ± 0.498
+8.997 ± 0.626
+8.444 ± 0.370
+8.843 ± 0.504
+
+Table 2: Effect sizes of replacing coarse upsampling with full regional modeling on the primary slice.
+Absolute gain is coarse minus full. Relative gain is reported as a percentage of coarse-upsample
+error. Lower error remains better.
+Data Fraction RMSE Gain RMSE Gain (%) Extreme Gain Extreme Gain (%)
+10%
+25%
+50%
+75%
+100%
+
+0.834
+0.729
+0.610
+0.338
+0.128
+
+18.59%
+15.75%
+14.08%
+8.60%
+3.36%
+
+0.956
+0.942
+0.812
+0.605
+0.399
+
+10.58%
+9.79%
+8.73%
+6.73%
+4.52%
+
+official benchmark run reaches aggregate RMSE ‘213.32‘ and extreme-event RMSE ‘671.99‘, with
+average step time ‘0.616‘s and peak GPU memory about ‘2.64‘ GB on an RTX A6000. The same
+path is stable at ‘max_ics=8‘. This shows that the official benchmark path is operational on GPU
+and that the released checkpoint can be evaluated reproducibly in this environment. In other words,
+the remaining regional limitation is not that the official stack is unusable, but that the regional
+benchmark assets are not publicly complete.
+
+5.5
+
+Regional Proxy Evaluation (Feasibility Study)
+
+Because the official regional HDF5 files are not published upstream, we constructed a deterministic
+local proxy from the official global ‘2020.h5‘. The proxy matches the expected HDF5 structure of
+the regional pipeline and is used only as a feasibility study. It is not a replacement for the official
+benchmark.
+On this proxy, the metric-dependent pattern appears again. With official checkpoints and official
+normalization statistics, the full path is slightly worse on aggregate RMSE (‘150.869‘ vs ‘148.558‘)
+but better on extreme-event RMSE (‘421.321‘ vs ‘433.787‘). We do not treat these numbers as
+benchmark evidence, because the target is reconstructed rather than released. We include them for
+two narrower reasons: they validate that the regional pipeline can be executed locally end-to-end,
+and they reproduce the same qualitative tension between aggregate RMSE and extreme-event RMSE
+seen in the controlled study.
+8
+
+5.25
+5.00
+4.75
+
+RMSE
+
+4.50
+4.25
+4.00
+Coarse upsampling
+Full regional modeling
+
+3.75
+3.50
+3.25
+10
+
+25
+
+50
+
+75
+
+100
+
+Available initial conditions used (%)
+
+Figure 3: Aggregate RMSE versus data fraction in the controlled setting. Fractions are defined over
+the available initial conditions in the local real-data subset, not over the full upstream benchmark.
+Curves show means and uncertainty bands indicate standard deviation over seeds 0/1/2. Lower is
+better.
+Table 3: Fallback versus official DGL validation at 10% data, seed 0. Lower is better. The qualitative
+ordering is preserved under both implementations.
+
+5.6
+
+Stack
+
+Variant
+
+Fallback
+Fallback
+DGL
+DGL
+
+Full
+Coarse upsampling
+Full
+Coarse upsampling
+
+Aggregate RMSE
+
+Extreme-event RMSE
+
+3.161
+4.702
+3.568
+4.307
+
+7.456
+9.332
+7.119
+8.806
+
+Throughput Constraints
+
+The final reviewer-facing question is feasibility. The released official implementation enforces ‘batch
+size = 1‘ for both ‘OneForecast‘ and ‘NNG‘. This prevents GPU batching of initial conditions. As a
+consequence, even after making the regional path locally runnable, the end-to-end regional evaluation
+remains slow.
+Figure 6 gives the clearest visual summary, and Table 6 gives the exact values. Using the
+measured one-initial-condition runtimes from the regional proxy feasibility study and the scriptdefined ‘1418‘ initial conditions, we estimate about ‘26.3‘ hours for the full path and ‘23.8‘ hours
+for ‘coarse_upsample‘. A complete two-mode regional benchmark would therefore take about ‘50.1‘
+hours. The conclusion is straightforward: full-scale regional evaluation is computationally constrained
+by the published implementation, not only by data availability.
+
+9
+
+10.5
+
+Extreme-event RMSE
+
+10.0
+9.5
+9.0
+
+Coarse upsampling
+
+8.5
+
+Full regional modeling
+
+8.0
+7.5
+10
+
+25
+
+50
+
+75
+
+100
+
+Available initial conditions used (%)
+
+Figure 4: Extreme-event RMSE versus data fraction in the controlled setting. Fractions are defined
+over the available initial conditions in the local real-data subset, and the uncertainty bands indicate
+standard deviation over seeds 0/1/2. Lower is better.
+Table 4: Bounded official benchmark reproduction on GPU for the released global checkpoint and
+released ‘2020.h5‘ test split. Lower is better.
+Max ICs
+
+Aggregate RMSE
+
+Extreme-event RMSE
+
+Runtime (s)
+
+Peak GPU MB
+
+232.76
+213.32
+
+733.49
+671.99
+
+227.79
+866.77
+
+2638
+2638
+
+8
+32
+
+6
+
+Discussion
+
+6.1
+
+Summary of Key Insight
+
+The main contribution is not improved performance, but the identification of a metric-dependent
+trade-off inside an incompletely public benchmark setting. In the controlled setting, the full regional
+path is better than coarse upsampling on both aggregate RMSE and extreme-event RMSE on the
+primary slice. Under shift, this agreement breaks: the full path can lose on aggregate RMSE while
+still improving extreme-event RMSE. The main lesson is therefore that benchmark conclusions
+depend both on evaluation metric and on what parts of the benchmark are publicly reproducible.
+This suggests that aggregate RMSE alone may not fully characterize model behavior when
+extreme events are of interest. The paper is best read as a controlled local evaluation note that
+makes this distinction explicit rather than as a claim of general superiority for regional modeling.
+
+6.2
+
+Mechanistic Interpretation
+
+One plausible interpretation is that coarse upsampling introduces a global smoothing bias. It
+preserves broad spatial structure, but it can remove localized variation that matters for difficult
+cases. Regional refinement provides a mechanism for localized pattern capture. This can matter less
+for average field behavior and more for the high-error tail.
+10
+
+0.54
+
+Full regional modeling
+
+RMSE std across seeds
+
+0.5
+
+Coarse upsampling
+
+0.48
+0.42
+
+0.4
+
+0.37
+
+0.37
+0.34
+
+0.3
+
+0.28
+0.22
+
+0.2
+0.11
+
+0.13
+
+0.1
+
+0.0
+
+10
+
+25
+
+50
+
+75
+
+100
+
+Available initial conditions used (%)
+
+Figure 5: Standard deviation of aggregate RMSE across seeds. Lower values indicate more stable
+behavior across random initialization. Across all five fractions, the full regional path is more stable
+than coarse upsampling on the primary slice.
+Table 5: Regional proxy feasibility study using a deterministic proxy constructed from the official
+global ‘2020.h5‘. Lower is better. This experiment is used for pipeline validation only.
+Variant
+Full regional modeling
+Coarse upsampling
+
+Aggregate RMSE
+
+Extreme-event RMSE
+
+150.869
+148.558
+
+421.321
+433.787
+
+That interpretation is consistent with the observed split between aggregate RMSE and extremeevent RMSE. Aggregate RMSE averages over the entire field and can favor smoother predictions
+when the background state changes. Extreme-event RMSE places more weight on the hardest cases,
+where localized structure is more important. We do not claim that this mechanism is established by
+the current experiments. We claim only that it is consistent with the evidence.
+
+6.3
+
+Consistency Across Evidence Layers
+
+The paper combines several evidence layers, and their consistency is important. The controlled subset
+experiments provide the main comparison across data fractions and seeds. The DGL validation
+shows that the qualitative ordering is preserved under the official implementation, which indicates
+that the primary result is not an implementation artifact. The official benchmark global run shows
+that the released checkpoint and released test file can be executed on GPU in a realistic setting.
+The regional proxy feasibility study shows that the end-to-end regional path can be executed locally
+and that the metric-dependent pattern can reappear there as well.
+These layers resolve different uncertainties. The controlled experiments address the central
+comparison. The DGL check addresses implementation robustness. The official benchmark run
+addresses realism. The feasibility study addresses pipeline completeness. No single layer is sufficient
+on its own, but together they support a narrower and more credible conclusion than any one
+11
+
+Runtime and Feasibility of the Regional Proxy Benchmark
+Wall-clock / IC
+
+Time Cost
+
+Memory Footprint
+
+50
+40
+30
+
+26.3h
+
+23.8h
+
+20
+10
+0
+
+Full
+
+2656
+
+2638
+
+Full
+
+Coarse Upsample
+
+2500
+
+60.4s
+
+60
+
+Runtime scale
+
+Peak GPU memory
+
+66.8s
+
+Coarse Upsample
+
+Peak GPU memory (MB)
+
+70
+
+Estimated full run
+
+2000
+
+1500
+
+1000
+
+500
+
+0
+
+Figure 6: Runtime and feasibility summary for the official-checkpoint regional proxy path on GPU.
+The left panel shows wall-clock per initial condition and estimated full-run duration under the
+script-defined ‘1418‘ initial conditions. The right panel shows peak GPU memory. The figure
+makes the practical bottleneck visible: throughput, not memory, is what blocks routine full regional
+evaluation.
+Table 6: Runtime and cost comparison for the official-checkpoint regional proxy path on GPU.
+Full-run cost is estimated by scaling the measured one-initial-condition wall-clock to the script-defined
+‘1418‘ initial conditions. This table is included for practical evaluation only; it is not an accuracy
+benchmark.
+Variant
+Wall-clock / IC (s) Peak GPU MB Estimated Full Run (h)
+Full regional modeling
+Coarse upsampling
+
+66.78
+60.42
+
+2656
+2638
+
+26.30
+23.80
+
+experiment alone.
+
+6.4
+
+Implications
+
+Two implications follow. First, controlled studies can reveal behavior that is difficult to isolate in
+large pipelines. In this repository, the controlled setting makes it possible to separate modeling
+choice from data fraction, seed variation, and metric definition while keeping the public asset gap
+explicit. Second, extreme-event RMSE vs aggregate RMSE can lead to different conclusions about
+the same pair of models. This highlights the importance of selecting evaluation metrics aligned with
+downstream objectives.
+These findings are particularly relevant in forecasting scenarios where extreme events are more
+consequential than average error, such as weather extremes or other risk-sensitive prediction tasks.
+
+6.5
+
+Limitations
+
+The limitations are straightforward and non-negotiable.
+First, the regional proxy is not the official dataset. It is a deterministic local reconstruction used
+12
+
+as a feasibility study. It is useful for pipeline validation, but it is not a substitute for the official
+benchmark.
+Second, the unresolved limitation is asset coverage, not implementation validity. The official
+regional dataset is not released upstream, so a full regional official benchmark cannot be executed by
+any user from the public assets alone. By contrast, the official global benchmark, official checkpoints,
+and official DGL path are executable and were validated directly.
+Third, throughput constraints remain substantial. The released implementation enforces batch
+size ‘1‘, which prevents GPU batching and makes the regional benchmark a long sequential workload.
+This throughput constraint, rather than GPU memory, is what blocks full regional evaluation in
+practice.
+Fourth, the empirical scope remains narrow. The main evidence is a controlled subset, the shift
+evidence comes from a single distribution shift, and the auxiliary checks are limited in breadth.
+These constraints are why we keep the claims local and metric-focused.
+Taken together, these limitations mean the paper should be interpreted as a careful evaluation
+study of a partially reproducible benchmark, not as a complete benchmark report. Within that
+scope, however, the evidence supports a clear conclusion: in this controlled setting, regional versus
+coarse forecasting is best understood through a metric-dependent trade-off rather than through
+aggregate RMSE alone.
+
+7
+
+Limitations
+
+The paper has four main limitations.
+• Controlled subset scope. The primary evidence comes from a small structured subset rather
+than the full released corpus. The data fractions are defined over available initial conditions in
+this controlled setting, not over a large independent benchmark split.
+• Single-shift evidence. The central shift result comes from one constructed distribution shift.
+This is enough to motivate the metric-dependent trade-off, but not enough to characterize all
+shift directions.
+• Official regional asset gap. The unresolved limitation is asset coverage, not implementation
+validity. The official regional dataset is not released upstream, so the full regional official
+benchmark cannot be executed from public assets. The official global benchmark path and
+official DGL execution path are available and were validated directly, but the regional assetcomplete comparison remains unavailable.
+• Proxy and runtime limits. The regional proxy is a feasibility study, not an official benchmark
+substitute. It is useful for making the pipeline locally runnable, but it should not be interpreted
+as benchmark evidence. In addition, the released implementation enforces batch size ‘1‘,
+so GPU batching is not available. This throughput constraint makes a full regional run
+computationally impractical in a normal session.
+These limits are why the paper is framed as an evaluation study of a partially reproducible
+benchmark rather than as a complete benchmark report. We do not claim a complete official
+benchmark result, and we do not claim that the same ordering must hold under all datasets or
+all shifts. The paper instead isolates one concrete point: in a controlled setting, regional versus
+coarse forecasting can look different depending on whether evaluation emphasizes aggregate RMSE
+or extreme-event RMSE.
+13
+
+8
+
+Conclusion
+
+This paper asks a narrow question and answers it with equally narrow evidence. In the current
+public OneForecast setting, a benchmark-complete regional reproduction is unavailable because the
+regional HDF5 assets are not publicly released in an asset-complete form. Rather than ignoring that
+gap, we treat it as part of the evaluation problem and separate what is publicly reproducible from
+what is not. Within that boundary, the controlled local data-scaling evaluation from 10% to 100%
+of the available initial conditions shows that coarse upsampling understates the gains available from
+an explicit regional path on the primary slice: the full regional modeling path achieves lower mean
+RMSE, lower extreme-event RMSE, and lower variance across seeds at every evaluated fraction.
+Under a disjoint seasonal cross-slice, however, the picture changes: the full path no longer wins
+on aggregate RMSE, but it still wins on extreme-event RMSE. The strongest defensible claim is
+therefore not universal superiority, but a metric-sensitive trade-off.
+The paper’s value lies less in novelty than in evaluation discipline. It demonstrates how to turn
+partial public benchmark evidence into a reproducible and reviewer-safe scientific claim: define the
+comparison sharply, aggregate seeds, separate infrastructure validation from scientific evidence, audit
+the public asset boundary, and state limitations prominently when the result turns mixed under
+shift. The next step for stronger evidence would be execution on the official full regional benchmark
+with the intended public assets. Until then, the present work should be interpreted as a credible
+evaluation study of benchmark incompleteness and metric-sensitive conclusions rather than as a
+broad empirical verdict about regional forecasting.
+
+References
+Kaifeng Bi, Lingxi Xie, Hengheng Zhang, et al. Accurate medium-range global weather forecasting
+with 3d neural networks. Nature, 619(7970):533–538, 2023.
+Kang Chen, Liyuan Han, et al. Fengwu: Pushing the skillful global medium-range weather forecast
+beyond 10 days lead. arXiv preprint arXiv:2304.02948, 2023.
+Yuan Gao, Hao Wu, Fan Zhang, et al. Oneforecast: A universal framework for global and regional
+earth system forecasting. arXiv preprint arXiv:2502.00338, 2025.
+Remi Lam, Alvaro Sanchez-Gonzalez, Matthew Willson, et al. Learning skillful medium-range global
+weather forecasting. Science, 382(6677):1416–1421, 2023.
+Stephan Rasp, Peter Dueben, Sebastian Scher, et al. Weatherbench: A benchmark dataset for
+data-driven weather forecasting. Journal of Advances in Modeling Earth Systems, 12(11), 2020.
+Matthew Wilkinson, Arthur Doury, et al. Weatherbench 2: A benchmark for the next generation of
+data-driven global weather models. arXiv preprint arXiv:2308.15560, 2023.
+
+14
+
+

@@ -1,0 +1,51 @@
+{
+  "experiment": "chaosbench_official_log_metric_sensitivity",
+  "models": [
+    "persistence",
+    "ecmwf",
+    "graphcast",
+    "panguweather",
+    "fourcastnetv2"
+  ],
+  "metrics": [
+    "rmse",
+    "sdiv",
+    "sres"
+  ],
+  "num_leads": 44,
+  "reference_model": "climatology",
+  "win_counts": {
+    "rmse": {
+      "persistence": 0,
+      "ecmwf": 0,
+      "graphcast": 44,
+      "panguweather": 0,
+      "fourcastnetv2": 0
+    },
+    "sdiv": {
+      "persistence": 19,
+      "ecmwf": 25,
+      "graphcast": 0,
+      "panguweather": 0,
+      "fourcastnetv2": 0
+    },
+    "sres": {
+      "persistence": 44,
+      "ecmwf": 0,
+      "graphcast": 0,
+      "panguweather": 0,
+      "fourcastnetv2": 0
+    }
+  },
+  "divergence_counts": {
+    "rmse_vs_sdiv": 44,
+    "rmse_vs_sres": 44,
+    "sdiv_vs_sres": 25
+  },
+  "divergence_rates": {
+    "rmse_vs_sdiv": 1.0,
+    "rmse_vs_sres": 1.0,
+    "sdiv_vs_sres": 0.5681818181818182
+  },
+  "notes": "Scores are based on per-lead means over variables. For lower-is-better metrics (RMSE, SpecDiv, SpecRes), each model is scored by relative improvement over climatology."
+}

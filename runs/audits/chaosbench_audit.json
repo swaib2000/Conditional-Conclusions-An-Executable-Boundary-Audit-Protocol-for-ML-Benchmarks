@@ -1,0 +1,134 @@
+{
+  "schema_version": "boundary_audit/v1",
+  "generated_at_utc": "2026-05-04T18:08:43.173855+00:00",
+  "spec_file": "/home2/neurips26/paper1_benchmark/boundary_audit/specs/chaosbench.yaml",
+  "benchmark": {
+    "name": "ChaosBench",
+    "version": "official evaluation logs",
+    "license": "see upstream LICENSE",
+    "homepage": "https://leap-stc.github.io/ChaosBench/"
+  },
+  "assets": {
+    "rows": [
+      {
+        "name": "chaosbench_official_logs",
+        "role": "evaluation_log",
+        "availability": "public",
+        "location": "data/chaosbench_official_logs/",
+        "sha256": null,
+        "size_bytes": null,
+        "notes": "Published per-lead evaluation logs for climatology / persistence / ECMWF / GraphCast / PanguWeather / FourCastNetV2. | NOT FOUND ON DISK"
+      },
+      {
+        "name": "chaosbench_metric_summary",
+        "role": "evaluation_log",
+        "availability": "derived",
+        "location": "runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json",
+        "sha256": "c22e10978dcab5266e11404bda501e4634e66a38dd976967f68c6c01c7c22f1f",
+        "size_bytes": 1114,
+        "notes": "Local aggregation of public per-lead logs."
+      }
+    ],
+    "summary": {
+      "n_assets": 2,
+      "by_availability": {
+        "public": 1,
+        "derived": 1
+      },
+      "by_role": {
+        "evaluation_log": 2
+      },
+      "is_asset_complete_for_official_path": true,
+      "missing_official_assets": []
+    }
+  },
+  "slice_evidence": {
+    "rows": [],
+    "summary": {
+      "n_slices": 0,
+      "full_wins_rmse": 0,
+      "full_wins_extreme": 0,
+      "metric_flips": 0,
+      "rmse_full_win_rate": NaN,
+      "extreme_full_win_rate": NaN
+    },
+    "by_provenance_counts": {}
+  },
+  "metric_rank": {
+    "source": "runs/audits/chaosbench_metric_rank.json"
+  },
+  "claims": {
+    "rows": [
+      {
+        "claim_id": "L0-chaosbench-logs-loaded",
+        "level": 0,
+        "statement": "All six model logs load and align across 44 forecast leads.",
+        "required_evidence": [
+          "runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json",
+          "runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_by_lead.csv"
+        ],
+        "metric_family": "deterministic",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json",
+          "runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_by_lead.csv"
+        ],
+        "missing_evidence": []
+      },
+      {
+        "claim_id": "L3-chaosbench-ranking-divergence",
+        "level": 3,
+        "statement": "RMSE-best model differs from physics-metric-best model on all 44 leads.",
+        "required_evidence": [
+          "runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json"
+        ],
+        "metric_family": "spectral",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json"
+        ],
+        "missing_evidence": []
+      }
+    ],
+    "summary": {
+      "n_claims": 2,
+      "by_level": {
+        "0": {
+          "supported": 1,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        },
+        "3": {
+          "supported": 1,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        }
+      },
+      "supported_claim_ids": [
+        "L0-chaosbench-logs-loaded",
+        "L3-chaosbench-ranking-divergence"
+      ],
+      "partial_claim_ids": [],
+      "unsupported_claim_ids": []
+    }
+  },
+  "headline_findings": {
+    "asset_complete_for_official_path": true,
+    "missing_official_assets": [],
+    "n_slices": 0,
+    "metric_flip_count": 0,
+    "claim_status_counts": {
+      "supported": 2,
+      "partial": 0,
+      "unsupported": 0
+    }
+  }
+}

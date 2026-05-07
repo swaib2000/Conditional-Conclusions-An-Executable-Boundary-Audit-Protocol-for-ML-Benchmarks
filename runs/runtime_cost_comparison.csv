@@ -1,0 +1,3 @@
+mode,source_label,num_initial_conditions,avg_step_time_sec,wall_clock_sec,wall_clock_hours,peak_gpu_memory_mb,status,notes
+full,official_regional_ckpt_long_run,1420,0.6702916847558993,43937.93,12.204980555555556,2653.607421875,completed_official_dgl_proxy_long_run,"Derived from completed checkpoint-wired official-DGL regional proxy long runs; used for runtime/cost comparison, not benchmark accuracy claims."
+coarse_upsample,official_regional_ckpt_long_run,1420,0.5573094722628593,37378.41,10.382891666666668,2636.5625,completed_official_dgl_proxy_long_run,"Derived from completed checkpoint-wired official-DGL regional proxy long runs; used for runtime/cost comparison, not benchmark accuracy claims."

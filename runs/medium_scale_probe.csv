@@ -1,0 +1,7 @@
+timestamp,multiplier,sample_count,available_ics,pilot_fraction,pilot_seed,pilot_max_ics,wall_clock_sec,peak_gpu_memory_mb,peak_cpu_rss_mb,completed,status,log_path
+2026-04-21T23:12:26Z,10,240,237,25,0,60,13.014,0.0,2672.383,True,safe_preferred,/home2/neurips26/paper1_benchmark/runs/logs/medium_scale/probe_x10_full_25_seed0.log
+2026-04-21T23:12:49Z,20,480,477,25,0,120,23.78,0.0,4553.469,True,safe_preferred,/home2/neurips26/paper1_benchmark/runs/logs/medium_scale/probe_x20_full_25_seed0.log
+2026-04-21T23:13:34Z,40,960,957,25,0,240,44.277,0.0,8306.008,True,safe_preferred,/home2/neurips26/paper1_benchmark/runs/logs/medium_scale/probe_x40_full_25_seed0.log
+2026-04-21T23:14:39Z,60,1440,1437,25,0,360,64.907,0.0,12052.312,True,safe_preferred,/home2/neurips26/paper1_benchmark/runs/logs/medium_scale/probe_x60_full_25_seed0.log
+2026-04-21T23:15:50Z,80,1920,1917,25,0,480,71.211,0.0,12206.305,True,safe_preferred,/home2/neurips26/paper1_benchmark/runs/logs/medium_scale/probe_x80_full_25_seed0.log
+2026-04-21T23:17:09Z,100,2400,2397,25,0,600,78.692,0.0,12190.309,True,safe_preferred,/home2/neurips26/paper1_benchmark/runs/logs/medium_scale/probe_x100_full_25_seed0.log

@@ -1,0 +1,54 @@
+{
+  "experiment": "weatherbench2_aux_metric_sensitivity",
+  "input_h5": "data/wb2_aux/test/wb2_aux_u10_msl_2020-01-01_2020-01-15.h5",
+  "channels": {
+    "65": "u10",
+    "68": "msl"
+  },
+  "horizon_steps": 1,
+  "tail_quantile": 0.9,
+  "blur_kernel": 3,
+  "blur_passes": 1,
+  "num_forecasts": 59,
+  "grid_shape": [
+    121,
+    240
+  ],
+  "tail_fraction_observed": 0.1,
+  "models": [
+    {
+      "name": "persistence",
+      "aggregate_rmse": 185.61240421254521,
+      "extreme_event_rmse": 299.32590483317284,
+      "per_channel_rmse": {
+        "u10": 2.0386706889949684,
+        "msl": 262.4876625994914
+      },
+      "per_channel_extreme_event_rmse": {
+        "u10": 3.5780915774573314,
+        "msl": 423.2956317623165
+      }
+    },
+    {
+      "name": "blurred_persistence",
+      "aggregate_rmse": 184.44006238557648,
+      "extreme_event_rmse": 295.3878119458876,
+      "per_channel_rmse": {
+        "u10": 1.967712421688484,
+        "msl": 260.83021552998076
+      },
+      "per_channel_extreme_event_rmse": {
+        "u10": 3.4315518336160538,
+        "msl": 417.7273552741924
+      }
+    }
+  ],
+  "comparison": {
+    "aggregate_rmse_delta_persistence_minus_blurred": 1.172341826968733,
+    "extreme_event_rmse_delta_persistence_minus_blurred": 3.9380928872852223,
+    "aggregate_winner": "blurred_persistence",
+    "extreme_event_winner": "blurred_persistence",
+    "metric_sensitive_divergence": false
+  },
+  "notes": "Auxiliary WeatherBench 2 global-only check. This output is intended to test metric sensitivity in a benchmark-complete public setting, not to reproduce the OneForecast regional benchmark."
+}

@@ -1,0 +1,24 @@
+{
+  "comparison": {
+    "delta_avg_step_time_sec": 0.11298221249303997,
+    "delta_extreme_rmse_vs_baseline": 7.48910103359168,
+    "delta_max_memory_mb": 17.044921875,
+    "delta_rmse_vs_baseline": 3.9088704214136385
+  },
+  "metrics": {
+    "coarse_upsample": {
+      "avg_step_time_sec": 0.5573094722628593,
+      "extreme_event_rmse": 381.62708355327317,
+      "max_memory_mb": 2636.5625,
+      "num_initial_conditions": 1420,
+      "rmse": 127.34307253516133
+    },
+    "full": {
+      "avg_step_time_sec": 0.6702916847558993,
+      "extreme_event_rmse": 389.11618458686485,
+      "max_memory_mb": 2653.607421875,
+      "num_initial_conditions": 1420,
+      "rmse": 131.25194295657496
+    }
+  }
+}

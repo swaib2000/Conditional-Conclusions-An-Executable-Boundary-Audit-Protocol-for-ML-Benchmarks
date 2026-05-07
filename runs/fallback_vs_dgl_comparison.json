@@ -1,0 +1,29 @@
+{
+  "fallback": {
+    "full_rmse": 3.160897049919316,
+    "coarse_rmse": 4.702074766089525,
+    "rmse_abs_gain": 1.5411777161702087,
+    "full_extreme_rmse": 7.456182807964574,
+    "coarse_extreme_rmse": 9.331635477398812,
+    "extreme_abs_gain": 1.875452669434238,
+    "ordering_preserved": true
+  },
+  "dgl": {
+    "full_rmse": 3.568340290901407,
+    "coarse_rmse": 4.307264692081067,
+    "rmse_abs_gain": 0.7389244011796601,
+    "full_extreme_rmse": 7.118636117602498,
+    "coarse_extreme_rmse": 8.806151972550767,
+    "extreme_abs_gain": 1.687515854948269,
+    "ordering_preserved": true
+  },
+  "comparison": {
+    "rmse_abs_gain_delta_dgl_minus_fallback": -0.8022533149905486,
+    "extreme_abs_gain_delta_dgl_minus_fallback": -0.187936814485969,
+    "relative_ordering_preserved_across_stacks": true,
+    "notes": [
+      "Both stacks ran with randomly initialized models because pretrained checkpoints were not present locally.",
+      "The DGL validation used the DGL model path on CPU because the installed DGL wheel is CPU-enabled."
+    ]
+  }
+}

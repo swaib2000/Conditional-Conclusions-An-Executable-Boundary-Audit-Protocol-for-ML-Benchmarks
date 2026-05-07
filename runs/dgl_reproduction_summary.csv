@@ -1,0 +1,5 @@
+stack,variant,data_fraction,seed,rmse,extreme_event_rmse,rmse_gain_abs,rmse_gain_pct,extreme_gain_abs,extreme_gain_pct,ordering_preserved,runtime_sec_per_step,notes
+fallback,full,10,0,3.1609,7.4562,1.5412,32.78,1.8755,20.11,yes,0.0032,"PyTorch-only fallback implementation"
+fallback,coarse_upsample,10,0,4.7021,9.3316,—,—,—,—,yes,0.0027,"PyTorch-only fallback implementation"
+dgl,full,10,0,3.5683,7.1186,0.7389,17.15,1.6875,19.15,yes,15.1121,"DGL 2.4.0 with PyTorch 2.4"
+dgl,coarse_upsample,10,0,4.3073,8.8062,—,—,—,—,yes,12.9831,"DGL 2.4.0 with PyTorch 2.4"

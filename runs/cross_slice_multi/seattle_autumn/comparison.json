@@ -1,0 +1,127 @@
+{
+  "baseline": {
+    "compute": {
+      "ablation_mode": "coarse_upsample",
+      "avg_step_time_sec": 0.6048511266708374,
+      "checkpoint_path": "/home2/neurips26/paper1_benchmark/runs/official_global_assets/best_ckpt.tar",
+      "checkpoint_path2": null,
+      "device": "cuda:0",
+      "max_memory_mb": 2638.359375,
+      "num_initial_conditions": 6,
+      "num_initial_conditions_processed_this_run": 6,
+      "num_timed_steps": 6,
+      "prediction_length": 2,
+      "resume_inference": false,
+      "resumed_from_initial_condition": 0,
+      "seed": 0,
+      "test_data_path": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/seattle_autumn/global",
+      "test_data_path2": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/seattle_autumn/regional"
+    },
+    "label": "coarse_upsample",
+    "metrics": {
+      "extreme_fraction": 0.1,
+      "extreme_mae": 98477.61433523496,
+      "extreme_mse": 9697854445.78299,
+      "extreme_rmse": 98477.68501433708,
+      "extreme_threshold": 98359.63215332032,
+      "mse": 2418043014.2039495,
+      "per_channel_mse": [
+        35.21689455819519,
+        4836085993.191004
+      ],
+      "per_horizon_mse": [
+        0.0,
+        4836086028.407899
+      ],
+      "per_init_mse": [
+        2421297826.0878353,
+        2417792462.5227027,
+        2417557004.4800234,
+        2417320188.6160994,
+        2417210055.8964915,
+        2417080547.620541
+      ],
+      "rmse": 49173.600785420924
+    },
+    "results_path": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/cross_slice_multi/seattle_autumn/NNG/1_steps_finetune/results_nng_coarse_upsample.h5"
+  },
+  "comparison": {
+    "best_horizons": [
+      0,
+      1
+    ],
+    "delta_extreme_rmse_vs_baseline": 925.6118060779409,
+    "delta_mse_vs_baseline": 47950716.594382286,
+    "delta_rmse_vs_baseline": 485.17216355891287,
+    "horizon_delta_mse": [
+      0.0,
+      95901433.18876362
+    ],
+    "init_delta_mse": [
+      44960207.73434067,
+      48205702.48452711,
+      48404682.07182646,
+      48614027.71694708,
+      48707973.78768349,
+      48811705.77097416
+    ],
+    "win_rate_vs_baseline_by_horizon": 0.0,
+    "win_rate_vs_baseline_by_init": 0.0,
+    "worst_horizons": [
+      1,
+      0
+    ]
+  },
+  "compute": {
+    "ablation_mode": "full",
+    "avg_step_time_sec": 0.7317215204238892,
+    "checkpoint_path": "/home2/neurips26/paper1_benchmark/runs/official_global_assets/best_ckpt.tar",
+    "checkpoint_path2": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/NNG/1_steps_finetune/training_checkpoints/best_ckpt.tar",
+    "device": "cuda:0",
+    "max_memory_mb": 2656.212890625,
+    "num_initial_conditions": 6,
+    "num_initial_conditions_processed_this_run": 6,
+    "num_timed_steps": 6,
+    "prediction_length": 2,
+    "resume_inference": false,
+    "resumed_from_initial_condition": 0,
+    "seed": 0,
+    "test_data_path": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/seattle_autumn/global",
+    "test_data_path2": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/seattle_autumn/regional"
+  },
+  "extreme_quantile": 0.9,
+  "extreme_source": "error",
+  "label": "full",
+  "metrics": {
+    "extreme_fraction": 0.1,
+    "extreme_mae": 99403.28498573657,
+    "extreme_mse": 9881015418.76753,
+    "extreme_rmse": 99403.29682041502,
+    "extreme_threshold": 99343.14330444337,
+    "mse": 2465993730.7983317,
+    "per_channel_mse": [
+      5.408413969837278,
+      4931987456.188251
+    ],
+    "per_horizon_mse": [
+      0.0,
+      4931987461.5966625
+    ],
+    "per_init_mse": [
+      2466258033.822176,
+      2465998165.00723,
+      2465961686.55185,
+      2465934216.3330464,
+      2465918029.684175,
+      2465892253.3915153
+    ],
+    "rmse": 49658.77294897984
+  },
+  "results_path": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/cross_slice_multi/seattle_autumn/NNG/1_steps_finetune/results_nng.h5",
+  "slice": {
+    "horizon_end": null,
+    "horizon_start": 0,
+    "init_end": null,
+    "init_start": 0
+  }
+}

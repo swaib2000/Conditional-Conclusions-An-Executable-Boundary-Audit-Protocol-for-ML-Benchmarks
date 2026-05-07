@@ -1,0 +1,17 @@
+{
+  "ablation_mode": "full",
+  "avg_step_time_sec": 0.6702916847558993,
+  "checkpoint_path": "runs/official_global_assets/best_ckpt.tar",
+  "checkpoint_path2": "exp/OneForecast/20241008-171138/NNG/1_steps_finetune/training_checkpoints/best_ckpt.tar",
+  "device": "cuda:0",
+  "max_memory_mb": 2653.607421875,
+  "num_initial_conditions": 1420,
+  "num_initial_conditions_processed_this_run": 1419,
+  "num_timed_steps": 56760,
+  "prediction_length": 41,
+  "resume_inference": true,
+  "resumed_from_initial_condition": 1,
+  "seed": 0,
+  "test_data_path": "runs/official_global_assets",
+  "test_data_path2": "data/regional/test"
+}

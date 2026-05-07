@@ -1,0 +1,36 @@
+{
+  "assets": {
+    "global_checkpoint_exists": false,
+    "global_h5_count": 1,
+    "regional_checkpoint_exists": false,
+    "regional_h5_count": 1
+  },
+  "best_summary": "Smoke run completed for full at 100% temporal data with rmse=0.010003 and extreme_error=0.016369.",
+  "blocker": "",
+  "compute": {
+    "avg_step_time_sec": 0.0,
+    "max_memory_mb": 0.0
+  },
+  "data_frac": 100,
+  "dependency_status": {
+    "dgl": false,
+    "h5py": true,
+    "numpy": true,
+    "ruamel.yaml": true,
+    "torch": true
+  },
+  "exp_id": "Q0017",
+  "log_path": "/home2/neurips26/paper1_benchmark/runs/logs/Q0017.log",
+  "metrics": {
+    "extreme_error": 0.01636924408376217,
+    "mse": 0.00010005502554122359,
+    "rmse": 0.010002750898689
+  },
+  "run_mode": "smoke_smallest",
+  "seed": 0,
+  "smoke_mode": true,
+  "split_type": "temporal",
+  "status": "done",
+  "updated_at": "2026-04-21T21:43:29Z",
+  "variant": "full"
+}

@@ -1,0 +1,21 @@
+{
+  "axis": "per_variable_rmse",
+  "data_frac": 10,
+  "seed": 0,
+  "rows": [
+    {
+      "variable": "u10",
+      "full_rmse": 2.6648033739675627,
+      "coarse_upsample_rmse": 5.504472906670255,
+      "abs_gain": 2.8396695327026924,
+      "rel_gain_pct": 51.588400576222554
+    },
+    {
+      "variable": "msl",
+      "full_rmse": 3.5890616180930026,
+      "coarse_upsample_rmse": 3.730923777233304,
+      "abs_gain": 0.14186215914030154,
+      "rel_gain_pct": 3.802333352559149
+    }
+  ]
+}

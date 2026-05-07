@@ -1,0 +1,6 @@
+{
+  "ablation_mode": "coarse_upsample",
+  "avg_step_time_sec": 0.002435489134355025,
+  "max_memory_mb": 0.0,
+  "num_timed_steps": 11
+}

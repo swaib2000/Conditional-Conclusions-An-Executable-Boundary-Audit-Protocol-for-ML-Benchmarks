@@ -1,0 +1,127 @@
+{
+  "baseline": {
+    "compute": {
+      "ablation_mode": "coarse_upsample",
+      "avg_step_time_sec": 0.599912961324056,
+      "checkpoint_path": "/home2/neurips26/paper1_benchmark/runs/official_global_assets/best_ckpt.tar",
+      "checkpoint_path2": null,
+      "device": "cuda:0",
+      "max_memory_mb": 2638.359375,
+      "num_initial_conditions": 6,
+      "num_initial_conditions_processed_this_run": 6,
+      "num_timed_steps": 6,
+      "prediction_length": 2,
+      "resume_inference": false,
+      "resumed_from_initial_condition": 0,
+      "seed": 0,
+      "test_data_path": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/nyc_winter/global",
+      "test_data_path2": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/nyc_winter/regional"
+    },
+    "label": "coarse_upsample",
+    "metrics": {
+      "extreme_fraction": 0.1,
+      "extreme_mae": 99692.68477172498,
+      "extreme_mse": 9938640839.591013,
+      "extreme_rmse": 99692.73213023612,
+      "extreme_threshold": 99599.03376464844,
+      "mse": 2456472720.387535,
+      "per_channel_mse": [
+        69.45863059035534,
+        4912945371.31644
+      ],
+      "per_horizon_mse": [
+        0.0,
+        4912945440.775071
+      ],
+      "per_init_mse": [
+        2479684032.7275147,
+        2482334248.3618364,
+        2483253675.6273317,
+        2457053056.7705874,
+        2418624564.7670116,
+        2417886744.0709276
+      ],
+      "rmse": 49562.815904542134
+    },
+    "results_path": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/cross_slice_multi/nyc_winter/NNG/1_steps_finetune/results_nng_coarse_upsample.h5"
+  },
+  "comparison": {
+    "best_horizons": [
+      0,
+      1
+    ],
+    "delta_extreme_rmse_vs_baseline": -228.25404991769756,
+    "delta_mse_vs_baseline": 12144408.075767517,
+    "delta_rmse_vs_baseline": 122.36426483334799,
+    "horizon_delta_mse": [
+      0.0,
+      24288816.15153408
+    ],
+    "init_delta_mse": [
+      -9422397.727301598,
+      -11906466.260712147,
+      -12795451.383861065,
+      11562565.86131382,
+      47394522.31473446,
+      48033675.6504302
+    ],
+    "win_rate_vs_baseline_by_horizon": 0.0,
+    "win_rate_vs_baseline_by_init": 0.5,
+    "worst_horizons": [
+      1,
+      0
+    ]
+  },
+  "compute": {
+    "ablation_mode": "full",
+    "avg_step_time_sec": 0.7263972759246826,
+    "checkpoint_path": "/home2/neurips26/paper1_benchmark/runs/official_global_assets/best_ckpt.tar",
+    "checkpoint_path2": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/NNG/1_steps_finetune/training_checkpoints/best_ckpt.tar",
+    "device": "cuda:0",
+    "max_memory_mb": 2656.212890625,
+    "num_initial_conditions": 6,
+    "num_initial_conditions_processed_this_run": 6,
+    "num_timed_steps": 6,
+    "prediction_length": 2,
+    "resume_inference": false,
+    "resumed_from_initial_condition": 0,
+    "seed": 0,
+    "test_data_path": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/nyc_winter/global",
+    "test_data_path2": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/nyc_winter/regional"
+  },
+  "extreme_quantile": 0.9,
+  "extreme_source": "error",
+  "label": "full",
+  "metrics": {
+    "extreme_fraction": 0.1,
+    "extreme_mae": 99464.46499633524,
+    "extreme_mse": 9893182399.790144,
+    "extreme_rmse": 99464.47808031843,
+    "extreme_threshold": 99398.80279541016,
+    "mse": 2468617128.4633026,
+    "per_channel_mse": [
+      102.14886509635002,
+      4937234154.77774
+    ],
+    "per_horizon_mse": [
+      0.0,
+      4937234256.926605
+    ],
+    "per_init_mse": [
+      2470261635.000213,
+      2470427782.1011243,
+      2470458224.2434707,
+      2468615622.6319013,
+      2466019087.081746,
+      2465920419.721358
+    ],
+    "rmse": 49685.18016937548
+  },
+  "results_path": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/cross_slice_multi/nyc_winter/NNG/1_steps_finetune/results_nng.h5",
+  "slice": {
+    "horizon_end": null,
+    "horizon_start": 0,
+    "init_end": null,
+    "init_start": 0
+  }
+}

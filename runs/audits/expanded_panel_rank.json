@@ -1,0 +1,53 @@
+{
+  "schema": "expanded_panel_rank/v1",
+  "metric_names": [
+    "aggregate_rmse",
+    "tail_rmse"
+  ],
+  "per_window": {
+    "wb2_2020_01": {
+      "metrics": [
+        "aggregate_rmse",
+        "tail_rmse"
+      ],
+      "matrix": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "winners": {
+        "aggregate_rmse": "graphcast",
+        "tail_rmse": "graphcast"
+      },
+      "ranking_divergences": [],
+      "n_models": 6
+    },
+    "wb2_2020_07": {
+      "metrics": [
+        "aggregate_rmse",
+        "tail_rmse"
+      ],
+      "matrix": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "winners": {
+        "aggregate_rmse": "graphcast",
+        "tail_rmse": "graphcast"
+      },
+      "ranking_divergences": [],
+      "n_models": 6
+    }
+  }
+}

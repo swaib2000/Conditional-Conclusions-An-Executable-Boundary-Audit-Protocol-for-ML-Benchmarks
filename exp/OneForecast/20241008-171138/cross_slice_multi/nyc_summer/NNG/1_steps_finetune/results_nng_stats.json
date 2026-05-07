@@ -1,0 +1,17 @@
+{
+  "ablation_mode": "full",
+  "avg_step_time_sec": 0.7310187419255575,
+  "checkpoint_path": "/home2/neurips26/paper1_benchmark/runs/official_global_assets/best_ckpt.tar",
+  "checkpoint_path2": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/NNG/1_steps_finetune/training_checkpoints/best_ckpt.tar",
+  "device": "cuda:0",
+  "max_memory_mb": 2656.212890625,
+  "num_initial_conditions": 6,
+  "num_initial_conditions_processed_this_run": 6,
+  "num_timed_steps": 6,
+  "prediction_length": 2,
+  "resume_inference": false,
+  "resumed_from_initial_condition": 0,
+  "seed": 0,
+  "test_data_path": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/nyc_summer/global",
+  "test_data_path2": "/home2/neurips26/paper1_benchmark/runs/cross_slice_multi/nyc_summer/regional"
+}

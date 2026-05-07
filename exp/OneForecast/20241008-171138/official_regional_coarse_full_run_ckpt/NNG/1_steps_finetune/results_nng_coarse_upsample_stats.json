@@ -1,0 +1,17 @@
+{
+  "ablation_mode": "coarse_upsample",
+  "avg_step_time_sec": 0.5573094722628593,
+  "checkpoint_path": "runs/official_global_assets/best_ckpt.tar",
+  "checkpoint_path2": null,
+  "device": "cuda:0",
+  "max_memory_mb": 2636.5625,
+  "num_initial_conditions": 1420,
+  "num_initial_conditions_processed_this_run": 1420,
+  "num_timed_steps": 56800,
+  "prediction_length": 41,
+  "resume_inference": true,
+  "resumed_from_initial_condition": 0,
+  "seed": 0,
+  "test_data_path": "runs/official_global_assets",
+  "test_data_path2": "data/regional/test"
+}

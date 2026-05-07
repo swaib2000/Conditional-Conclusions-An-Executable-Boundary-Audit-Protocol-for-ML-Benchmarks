@@ -1,0 +1,172 @@
+benchmark:
+  name: OneForecast
+  version: "release-20241008-171138"
+  homepage: "https://github.com/YuanGao-YG/OneForecast"
+  license: "see upstream LICENSE"
+
+repo_root: "."
+
+# ---------------------------------------------------------------------------- #
+# Public asset boundary                                                        #
+# ---------------------------------------------------------------------------- #
+assets:
+  - name: official_global_test_split
+    role: test_data
+    availability: public
+    location: data/global/test/2020.h5
+    notes: "Released global benchmark split."
+  - name: official_global_checkpoint
+    role: checkpoint
+    availability: public
+    location: runs/official_global_assets/best_ckpt.tar
+    notes: "Released global checkpoint."
+  - name: official_global_normalization
+    role: normalization
+    availability: public
+    location: runs/official_global_assets/mean.npy
+  - name: official_regional_test_split
+    role: test_data
+    availability: private
+    location: null
+    notes: "Documented regional HDF5 split is not released; central audit gap."
+  - name: official_regional_checkpoint
+    role: checkpoint
+    availability: public
+    location: exp/OneForecast/20241008-171138/NNG/1_steps_finetune/training_checkpoints/best_ckpt.tar
+  - name: regional_proxy_constructed
+    role: test_data
+    availability: derived
+    location: data/regional/test/real_subset.h5
+    notes: "Deterministic local proxy built from official global 2020.h5; NOT a benchmark substitute."
+  - name: controlled_real_subset
+    role: test_data
+    availability: derived
+    location: data/global/test/real_subset.h5
+    notes: "24-sample local subset used for the controlled fraction sweep."
+
+# ---------------------------------------------------------------------------- #
+# Slice evidence (deltas already computed in cross_slice_multi_validation)     #
+# ---------------------------------------------------------------------------- #
+slice_evidence:
+  - slice_id: nyc_winter
+    location: New York City
+    season: winter
+    provenance: constructed_proxy
+    delta_rmse_full_minus_coarse: 122.364
+    delta_extreme_rmse_full_minus_coarse: -228.254
+  - slice_id: nyc_spring
+    location: New York City
+    season: spring
+    provenance: constructed_proxy
+    delta_rmse_full_minus_coarse: -60.714
+    delta_extreme_rmse_full_minus_coarse: -48.017
+  - slice_id: nyc_summer
+    location: New York City
+    season: summer
+    provenance: constructed_proxy
+    delta_rmse_full_minus_coarse: -81.965
+    delta_extreme_rmse_full_minus_coarse: -103.272
+  - slice_id: nyc_autumn
+    location: New York City
+    season: autumn
+    provenance: constructed_proxy
+    delta_rmse_full_minus_coarse: -67.252
+    delta_extreme_rmse_full_minus_coarse: -64.455
+  - slice_id: miami_summer
+    location: Miami
+    season: summer
+    provenance: constructed_proxy
+    delta_rmse_full_minus_coarse: 492.916
+    delta_extreme_rmse_full_minus_coarse: 952.097
+  - slice_id: denver_winter
+    location: Denver
+    season: winter
+    provenance: constructed_proxy
+    delta_rmse_full_minus_coarse: 495.146
+    delta_extreme_rmse_full_minus_coarse: 957.169
+  - slice_id: seattle_autumn
+    location: Seattle
+    season: autumn
+    provenance: constructed_proxy
+    delta_rmse_full_minus_coarse: 485.172
+    delta_extreme_rmse_full_minus_coarse: 925.612
+
+# ---------------------------------------------------------------------------- #
+# Claim ladder                                                                 #
+# ---------------------------------------------------------------------------- #
+claims:
+  - claim_id: L0-official-global-runs
+    level: 0
+    statement: "The official global stack is executable end-to-end on GPU."
+    required_evidence:
+      - runs/official_global_eval_32.json
+      - runs/official_global_eval_8.json
+    metric_family: deterministic
+    slice_provenance: [official_split]
+
+  - claim_id: L1-controlled-full-better-on-primary-slice
+    level: 1
+    statement: "On the controlled local subset, full regional modeling has lower RMSE and lower extreme-RMSE than coarse upsampling."
+    required_evidence:
+      - runs/real_data_scaling_summary.json
+      - runs/real_validation_seed0.json
+      - runs/real_validation_seed1.json
+      - runs/real_validation_seed2.json
+    metric_family: deterministic
+    slice_provenance: [constructed_proxy]
+
+  - claim_id: L1-DGL-validation
+    level: 1
+    statement: "Primary-slice ordering reproduces under the official DGL implementation."
+    required_evidence:
+      - runs/fallback_vs_dgl_comparison.json
+    metric_family: deterministic
+    slice_provenance: [constructed_proxy]
+
+  - claim_id: L2-multi-slice-boundary
+    level: 2
+    statement: "Same-location seasonal slices preserve the full-path advantage; out-of-location proxy slices reverse it."
+    required_evidence:
+      - runs/cross_slice_multi_validation.json
+    metric_family: tail
+    slice_provenance: [constructed_proxy]
+
+  - claim_id: L2-regional-proxy-long-run
+    level: 2
+    statement: "On the checkpoint-wired official-DGL proxy long run, full regional modeling is worse than coarse upsampling on both metrics."
+    required_evidence:
+      - runs/official_regional_ckpt_long_run_comparison.json
+    metric_family: deterministic
+    slice_provenance: [constructed_proxy]
+
+  - claim_id: L3-real-ERA5-shift-evidence
+    level: 3
+    statement: "On real ERA5 windows pulled from WB2 ARCO at the same locations as the proxy slices, the metric-sensitivity finding is reproduced."
+    required_evidence:
+      - runs/era5_real_slices/era5_real_slices_summary.json
+    metric_family: tail
+    slice_provenance: [real_external]
+
+  - claim_id: L3-cross-benchmark-WB2
+    level: 3
+    statement: "On WB2 windows, average-case and tail-focused improvements differ in magnitude even in a benchmark-complete public global setting."
+    required_evidence:
+      - runs/wb2_auxiliary/weatherbench2_aux_2020-01-01_2020-01-15.json
+      - runs/wb2_auxiliary/weatherbench2_aux_2020-07-01_2020-07-15.json
+    metric_family: tail
+    slice_provenance: [official_split]
+
+  - claim_id: L3-cross-benchmark-ChaosBench
+    level: 3
+    statement: "On ChaosBench, the model preferred by RMSE differs from the model preferred by physics-based metrics across all 44 leads."
+    required_evidence:
+      - runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json
+    metric_family: spectral
+    slice_provenance: [official_split]
+
+# ---------------------------------------------------------------------------- #
+# Metric-rank evidence (filled in by build_audit_artifacts.py)                  #
+# ---------------------------------------------------------------------------- #
+metric_rank_evidence:
+  source: runs/audits/oneforecast_metric_rank.json
+  note: "Populated post-hoc by scripts/build_audit_artifacts.py."

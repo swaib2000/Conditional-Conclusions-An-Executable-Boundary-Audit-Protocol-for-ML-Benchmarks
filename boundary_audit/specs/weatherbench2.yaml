@@ -1,0 +1,51 @@
+benchmark:
+  name: WeatherBench 2
+  version: "1959-2023_01_10-wb13-6h-1440x721"
+  homepage: "https://sites.research.google/weatherbench/"
+  license: "ECMWF Open Data terms; WB2 code Apache-2.0"
+
+repo_root: "."
+
+assets:
+  - name: era5_arco_zarr
+    role: test_data
+    availability: public
+    location: gs://weatherbench2/datasets/era5/1959-2023_01_10-wb13-6h-1440x721.zarr
+    notes: "Public ARCO ERA5 mirror used by WB2."
+  - name: wb2_jan_window
+    role: test_data
+    availability: derived
+    location: data/wb2_aux/test/wb2_aux_u10_msl_2020-01-01_2020-01-15.h5
+    notes: "Local conversion of public ERA5 to repo HDF5 format."
+  - name: wb2_jul_window
+    role: test_data
+    availability: derived
+    location: data/wb2_aux/test/wb2_aux_u10_msl_2020-07-01_2020-07-15.h5
+  - name: wb2_normalization
+    role: normalization
+    availability: derived
+    location: data/wb2_aux/mean.npy
+
+slice_evidence: []
+
+claims:
+  - claim_id: L0-wb2-runnable
+    level: 0
+    statement: "The auxiliary WB2 evaluation pipeline is runnable end-to-end."
+    required_evidence:
+      - runs/wb2_auxiliary/weatherbench2_aux_2020-01-01_2020-01-15.json
+      - runs/wb2_auxiliary/weatherbench2_aux_2020-07-01_2020-07-15.json
+    metric_family: deterministic
+    slice_provenance: [official_split]
+
+  - claim_id: L3-wb2-metric-sensitive
+    level: 3
+    statement: "Aggregate RMSE and tail-focused RMSE differ in magnitude across windows on real public ERA5 data."
+    required_evidence:
+      - runs/wb2_auxiliary/weatherbench2_aux_2020-01-01_2020-01-15.json
+      - runs/wb2_auxiliary/weatherbench2_aux_2020-07-01_2020-07-15.json
+    metric_family: tail
+    slice_provenance: [official_split]
+
+metric_rank_evidence:
+  source: runs/audits/wb2_metric_rank.json

@@ -1,0 +1,374 @@
+{
+  "schema_version": "boundary_audit/v1",
+  "generated_at_utc": "2026-05-04T18:08:43.150142+00:00",
+  "spec_file": "/home2/neurips26/paper1_benchmark/boundary_audit/specs/oneforecast.yaml",
+  "benchmark": {
+    "name": "OneForecast",
+    "version": "release-20241008-171138",
+    "license": "see upstream LICENSE",
+    "homepage": "https://github.com/YuanGao-YG/OneForecast"
+  },
+  "assets": {
+    "rows": [
+      {
+        "name": "official_global_test_split",
+        "role": "test_data",
+        "availability": "public",
+        "location": "data/global/test/2020.h5",
+        "sha256": null,
+        "size_bytes": null,
+        "notes": "Released global benchmark split. | NOT FOUND ON DISK"
+      },
+      {
+        "name": "official_global_checkpoint",
+        "role": "checkpoint",
+        "availability": "public",
+        "location": "runs/official_global_assets/best_ckpt.tar",
+        "sha256": "cb94ee483750345aea106470e39366e77bd92014c62344e9dad1837138e0ead7",
+        "size_bytes": 600426467,
+        "notes": "Released global checkpoint."
+      },
+      {
+        "name": "official_global_normalization",
+        "role": "normalization",
+        "availability": "public",
+        "location": "runs/official_global_assets/mean.npy",
+        "sha256": "c63bee140bfa4d229da38cc86939eed1ad9fcf79e68d63c66daf245e0aeab4b1",
+        "size_bytes": 680,
+        "notes": ""
+      },
+      {
+        "name": "official_regional_test_split",
+        "role": "test_data",
+        "availability": "private",
+        "location": null,
+        "sha256": null,
+        "size_bytes": null,
+        "notes": "Documented regional HDF5 split is not released; central audit gap."
+      },
+      {
+        "name": "official_regional_checkpoint",
+        "role": "checkpoint",
+        "availability": "public",
+        "location": "exp/OneForecast/20241008-171138/NNG/1_steps_finetune/training_checkpoints/best_ckpt.tar",
+        "sha256": "14d72b2495448701dc256cdc84125ccc66488202f6c41ea584075b2559bf1c2e",
+        "size_bytes": 38236131,
+        "notes": ""
+      },
+      {
+        "name": "regional_proxy_constructed",
+        "role": "test_data",
+        "availability": "derived",
+        "location": "data/regional/test/real_subset.h5",
+        "sha256": "22cab2bd2fea7c6a19a62bb7d1fad1c1d9dae2844cf9a021e3d2b2695095378f",
+        "size_bytes": 110658798,
+        "notes": "Deterministic local proxy built from official global 2020.h5; NOT a benchmark substitute."
+      },
+      {
+        "name": "controlled_real_subset",
+        "role": "test_data",
+        "availability": "derived",
+        "location": "data/global/test/real_subset.h5",
+        "sha256": "bae5fa5f2f4a61a268631feb4f3a2c22d688ae631cf3ac1ff8f9d5a46446f313",
+        "size_bytes": 87841773,
+        "notes": "24-sample local subset used for the controlled fraction sweep."
+      }
+    ],
+    "summary": {
+      "n_assets": 7,
+      "by_availability": {
+        "public": 4,
+        "private": 1,
+        "derived": 2
+      },
+      "by_role": {
+        "test_data": 4,
+        "checkpoint": 2,
+        "normalization": 1
+      },
+      "is_asset_complete_for_official_path": false,
+      "missing_official_assets": [
+        "official_regional_test_split"
+      ]
+    }
+  },
+  "slice_evidence": {
+    "rows": [
+      {
+        "slice_id": "nyc_winter",
+        "location": "New York City",
+        "season": "winter",
+        "provenance": "constructed_proxy",
+        "delta_rmse_full_minus_coarse": 122.364,
+        "delta_extreme_rmse_full_minus_coarse": -228.254
+      },
+      {
+        "slice_id": "nyc_spring",
+        "location": "New York City",
+        "season": "spring",
+        "provenance": "constructed_proxy",
+        "delta_rmse_full_minus_coarse": -60.714,
+        "delta_extreme_rmse_full_minus_coarse": -48.017
+      },
+      {
+        "slice_id": "nyc_summer",
+        "location": "New York City",
+        "season": "summer",
+        "provenance": "constructed_proxy",
+        "delta_rmse_full_minus_coarse": -81.965,
+        "delta_extreme_rmse_full_minus_coarse": -103.272
+      },
+      {
+        "slice_id": "nyc_autumn",
+        "location": "New York City",
+        "season": "autumn",
+        "provenance": "constructed_proxy",
+        "delta_rmse_full_minus_coarse": -67.252,
+        "delta_extreme_rmse_full_minus_coarse": -64.455
+      },
+      {
+        "slice_id": "miami_summer",
+        "location": "Miami",
+        "season": "summer",
+        "provenance": "constructed_proxy",
+        "delta_rmse_full_minus_coarse": 492.916,
+        "delta_extreme_rmse_full_minus_coarse": 952.097
+      },
+      {
+        "slice_id": "denver_winter",
+        "location": "Denver",
+        "season": "winter",
+        "provenance": "constructed_proxy",
+        "delta_rmse_full_minus_coarse": 495.146,
+        "delta_extreme_rmse_full_minus_coarse": 957.169
+      },
+      {
+        "slice_id": "seattle_autumn",
+        "location": "Seattle",
+        "season": "autumn",
+        "provenance": "constructed_proxy",
+        "delta_rmse_full_minus_coarse": 485.172,
+        "delta_extreme_rmse_full_minus_coarse": 925.612
+      }
+    ],
+    "summary": {
+      "n_slices": 7,
+      "full_wins_rmse": 3,
+      "full_wins_extreme": 4,
+      "metric_flips": 1,
+      "rmse_full_win_rate": 0.42857142857142855,
+      "extreme_full_win_rate": 0.5714285714285714
+    },
+    "by_provenance_counts": {
+      "constructed_proxy": 7
+    }
+  },
+  "metric_rank": {
+    "source": "runs/audits/oneforecast_metric_rank.json",
+    "note": "Populated post-hoc by scripts/build_audit_artifacts.py."
+  },
+  "claims": {
+    "rows": [
+      {
+        "claim_id": "L0-official-global-runs",
+        "level": 0,
+        "statement": "The official global stack is executable end-to-end on GPU.",
+        "required_evidence": [
+          "runs/official_global_eval_32.json",
+          "runs/official_global_eval_8.json"
+        ],
+        "metric_family": "deterministic",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/official_global_eval_32.json",
+          "runs/official_global_eval_8.json"
+        ],
+        "missing_evidence": []
+      },
+      {
+        "claim_id": "L1-controlled-full-better-on-primary-slice",
+        "level": 1,
+        "statement": "On the controlled local subset, full regional modeling has lower RMSE and lower extreme-RMSE than coarse upsampling.",
+        "required_evidence": [
+          "runs/real_data_scaling_summary.json",
+          "runs/real_validation_seed0.json",
+          "runs/real_validation_seed1.json",
+          "runs/real_validation_seed2.json"
+        ],
+        "metric_family": "deterministic",
+        "slice_provenance": [
+          "constructed_proxy"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/real_data_scaling_summary.json",
+          "runs/real_validation_seed0.json",
+          "runs/real_validation_seed1.json",
+          "runs/real_validation_seed2.json"
+        ],
+        "missing_evidence": []
+      },
+      {
+        "claim_id": "L1-DGL-validation",
+        "level": 1,
+        "statement": "Primary-slice ordering reproduces under the official DGL implementation.",
+        "required_evidence": [
+          "runs/fallback_vs_dgl_comparison.json"
+        ],
+        "metric_family": "deterministic",
+        "slice_provenance": [
+          "constructed_proxy"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/fallback_vs_dgl_comparison.json"
+        ],
+        "missing_evidence": []
+      },
+      {
+        "claim_id": "L2-multi-slice-boundary",
+        "level": 2,
+        "statement": "Same-location seasonal slices preserve the full-path advantage; out-of-location proxy slices reverse it.",
+        "required_evidence": [
+          "runs/cross_slice_multi_validation.json"
+        ],
+        "metric_family": "tail",
+        "slice_provenance": [
+          "constructed_proxy"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/cross_slice_multi_validation.json"
+        ],
+        "missing_evidence": []
+      },
+      {
+        "claim_id": "L2-regional-proxy-long-run",
+        "level": 2,
+        "statement": "On the checkpoint-wired official-DGL proxy long run, full regional modeling is worse than coarse upsampling on both metrics.",
+        "required_evidence": [
+          "runs/official_regional_ckpt_long_run_comparison.json"
+        ],
+        "metric_family": "deterministic",
+        "slice_provenance": [
+          "constructed_proxy"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/official_regional_ckpt_long_run_comparison.json"
+        ],
+        "missing_evidence": []
+      },
+      {
+        "claim_id": "L3-real-ERA5-shift-evidence",
+        "level": 3,
+        "statement": "On real ERA5 windows pulled from WB2 ARCO at the same locations as the proxy slices, the metric-sensitivity finding is reproduced.",
+        "required_evidence": [
+          "runs/era5_real_slices/era5_real_slices_summary.json"
+        ],
+        "metric_family": "tail",
+        "slice_provenance": [
+          "real_external"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/era5_real_slices/era5_real_slices_summary.json"
+        ],
+        "missing_evidence": []
+      },
+      {
+        "claim_id": "L3-cross-benchmark-WB2",
+        "level": 3,
+        "statement": "On WB2 windows, average-case and tail-focused improvements differ in magnitude even in a benchmark-complete public global setting.",
+        "required_evidence": [
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-01-01_2020-01-15.json",
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-07-01_2020-07-15.json"
+        ],
+        "metric_family": "tail",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-01-01_2020-01-15.json",
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-07-01_2020-07-15.json"
+        ],
+        "missing_evidence": []
+      },
+      {
+        "claim_id": "L3-cross-benchmark-ChaosBench",
+        "level": 3,
+        "statement": "On ChaosBench, the model preferred by RMSE differs from the model preferred by physics-based metrics across all 44 leads.",
+        "required_evidence": [
+          "runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json"
+        ],
+        "metric_family": "spectral",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json"
+        ],
+        "missing_evidence": []
+      }
+    ],
+    "summary": {
+      "n_claims": 8,
+      "by_level": {
+        "0": {
+          "supported": 1,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        },
+        "1": {
+          "supported": 2,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        },
+        "2": {
+          "supported": 2,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        },
+        "3": {
+          "supported": 3,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        }
+      },
+      "supported_claim_ids": [
+        "L0-official-global-runs",
+        "L1-controlled-full-better-on-primary-slice",
+        "L1-DGL-validation",
+        "L2-multi-slice-boundary",
+        "L2-regional-proxy-long-run",
+        "L3-real-ERA5-shift-evidence",
+        "L3-cross-benchmark-WB2",
+        "L3-cross-benchmark-ChaosBench"
+      ],
+      "partial_claim_ids": [],
+      "unsupported_claim_ids": []
+    }
+  },
+  "headline_findings": {
+    "asset_complete_for_official_path": false,
+    "missing_official_assets": [
+      "official_regional_test_split"
+    ],
+    "n_slices": 7,
+    "metric_flip_count": 1,
+    "claim_status_counts": {
+      "supported": 8,
+      "partial": 0,
+      "unsupported": 0
+    }
+  }
+}

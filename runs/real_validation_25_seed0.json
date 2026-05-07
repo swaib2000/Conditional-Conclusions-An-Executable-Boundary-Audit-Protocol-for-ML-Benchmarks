@@ -1,0 +1,105 @@
+{
+  "baseline": {
+    "compute": {
+      "ablation_mode": "coarse_upsample",
+      "avg_step_time_sec": 0.0024950106938680014,
+      "max_memory_mb": 0.0,
+      "num_timed_steps": 6
+    },
+    "label": "coarse_upsample",
+    "metrics": {
+      "extreme_fraction": 0.1,
+      "extreme_mae": 9.783156633373626,
+      "extreme_mse": 96.50389233717888,
+      "extreme_rmse": 9.823639464942659,
+      "extreme_threshold": 8.592529177665709,
+      "mse": 22.93122107703671,
+      "per_channel_mse": [
+        32.338027843974594,
+        13.524414310098821
+      ],
+      "per_horizon_mse": [
+        0.0,
+        45.86244215407341
+      ],
+      "per_init_mse": [
+        20.204981064322176,
+        23.517502511457646,
+        22.606037741907745,
+        17.21161548466544,
+        21.92276783286508,
+        32.124421827002145
+      ],
+      "rmse": 4.7886554560791605
+    },
+    "results_path": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/NNG/1_steps_finetune/results_nng_coarse_upsample.h5"
+  },
+  "comparison": {
+    "best_horizons": [
+      1,
+      0
+    ],
+    "delta_extreme_rmse_vs_baseline": -1.8640343012849439,
+    "delta_mse_vs_baseline": -11.36551543131282,
+    "delta_rmse_vs_baseline": -1.3878164940399564,
+    "horizon_delta_mse": [
+      0.0,
+      -22.731030862625634
+    ],
+    "init_delta_mse": [
+      -11.506631001752504,
+      -12.818950613023349,
+      -12.029129222345812,
+      -8.365762475965829,
+      -10.26878413411787,
+      -13.203835140671526
+    ],
+    "win_rate_vs_baseline_by_horizon": 0.5,
+    "win_rate_vs_baseline_by_init": 1.0,
+    "worst_horizons": [
+      0,
+      1
+    ]
+  },
+  "compute": {
+    "ablation_mode": "full",
+    "avg_step_time_sec": 0.003505547841389974,
+    "max_memory_mb": 0.0,
+    "num_timed_steps": 6
+  },
+  "extreme_quantile": 0.9,
+  "extreme_source": "error",
+  "label": "full",
+  "metrics": {
+    "extreme_fraction": 0.1,
+    "extreme_mae": 7.884115526196484,
+    "extreme_mse": 63.35531436132655,
+    "extreme_rmse": 7.959605163657715,
+    "extreme_threshold": 6.328561449050901,
+    "mse": 11.56570564572389,
+    "per_channel_mse": [
+      10.275421767016955,
+      12.855989524430823
+    ],
+    "per_horizon_mse": [
+      0.0,
+      23.13141129144778
+    ],
+    "per_init_mse": [
+      8.698350062569672,
+      10.698551898434298,
+      10.576908519561933,
+      8.845853008699612,
+      11.65398369874721,
+      18.92058668633062
+    ],
+    "rmse": 3.400838962039204
+  },
+  "results_path": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/NNG/1_steps_finetune/results_nng.h5",
+  "slice": {
+    "horizon_end": null,
+    "horizon_start": 0,
+    "init_end": null,
+    "init_start": 0
+  }
+}

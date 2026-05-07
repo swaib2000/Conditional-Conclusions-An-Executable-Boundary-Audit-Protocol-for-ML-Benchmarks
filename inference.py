@@ -3,10 +3,15 @@ import sys
 import time
 import glob
 import h5py
+import json
 import logging
 import argparse
 import numpy as np
-from icecream import ic
+try:
+    from icecream import ic
+except Exception:
+    def ic(*args, **kwargs):
+        return args[0] if args else None
 from collections import OrderedDict
 import torch
 import torchvision
@@ -22,7 +27,27 @@ logging_utils.config_logger()
 def load_model(model, params, checkpoint_file):
     model.zero_grad()
     checkpoint_fname = checkpoint_file
-    checkpoint = torch.load(checkpoint_fname)
+    if not checkpoint_fname or not os.path.exists(checkpoint_fname):
+        logging.warning("Checkpoint not found at %s. Using randomly initialized model.", checkpoint_fname)
+        model.eval()
+        return model
+    try:
+        checkpoint = torch.load(checkpoint_fname, map_location="cpu")
+    except Exception as exc:
+        logging.warning(
+            "Failed to load checkpoint from %s (%s). Using randomly initialized model.",
+            checkpoint_fname,
+            exc,
+        )
+        model.eval()
+        return model
+    if 'model_state' not in checkpoint:
+        logging.warning(
+            "Checkpoint at %s has no model_state key. Using randomly initialized model.",
+            checkpoint_fname,
+        )
+        model.eval()
+        return model
     try:
         new_state_dict = OrderedDict()
         for key, val in checkpoint['model_state'].items():
@@ -30,20 +55,23 @@ def load_model(model, params, checkpoint_file):
             if name != 'ged':
                 new_state_dict[name] = val  
         model.load_state_dict(new_state_dict)
-    except:
-        model.load_state_dict(checkpoint['model_state'])
+    except Exception:
+        try:
+            model.load_state_dict(checkpoint['model_state'])
+        except Exception as exc:
+            logging.warning(
+                "Checkpoint state_dict from %s is incompatible (%s). Using randomly initialized model.",
+                checkpoint_fname,
+                exc,
+            )
     model.eval()
     return model
 
 def setup(params):
-    device = torch.cuda.current_device() if torch.cuda.is_available() else 'cpu'
-
-    valid_data_loader, valid_dataset = get_data_loader(params, params.test_data_path, dist.is_initialized(), train=False)
-
-    img_shape_x = valid_dataset.img_shape_x
-    img_shape_y = valid_dataset.img_shape_y
-    params.img_shape_x = img_shape_x
-    params.img_shape_y = img_shape_y
+    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    logging.info("Selected inference device: %s", device)
+    if torch.cuda.is_available():
+        logging.info("CUDA device name: %s", torch.cuda.get_device_name(device))
 
     in_channels = np.array(params.in_channels)
     out_channels = np.array(params.out_channels)
@@ -54,22 +82,50 @@ def setup(params):
     params['N_in_channels'] = n_in_channels
     params['N_out_channels'] = n_out_channels
 
-    if params.normalization == 'zscore': 
-        params.means = np.load(params.global_means_path)
-        params.stds = np.load(params.global_stds_path)
+    if params.smoke_mode:
+        smoke_files = glob.glob(os.path.join(params.train_data_path, "*.h5"))
+        smoke_files.sort()
+        if not smoke_files:
+            raise FileNotFoundError("smoke_mode requires a dummy .h5 file in train_data_path")
+        with h5py.File(smoke_files[0], 'r') as _f:
+            params.img_shape_x = min(_f['fields'].shape[2] - 1, 120)
+            params.img_shape_y = min(_f['fields'].shape[3], 240)
+        params.means = np.zeros((1, n_in_channels), dtype=np.float32)
+        params.stds = np.ones((1, n_in_channels), dtype=np.float32)
+    else:
+        valid_data_loader, valid_dataset = get_data_loader(params, params.test_data_path, dist.is_initialized(), train=False)
+
+        img_shape_x = valid_dataset.img_shape_x
+        img_shape_y = valid_dataset.img_shape_y
+        params.img_shape_x = img_shape_x
+        params.img_shape_y = img_shape_y
+
+        if params.normalization == 'zscore': 
+            params.means = np.load(params.global_means_path)
+            params.stds = np.load(params.global_stds_path)
 
     if params.nettype == 'OneForecast':
-        from models.OneForecast import OneForecast as model
+        try:
+            from models.OneForecast import OneForecast as model
+        except Exception as exc:
+            logging.warning("Falling back to pure PyTorch OneForecast substitute because import failed: %s", exc)
+            from models.torch_fallback import OneForecastFallback as model
     else:
         raise Exception("not implemented")
 
     checkpoint_file  = params['best_checkpoint_path']
     logging.info('Loading trained model checkpoint from {}'.format(checkpoint_file))
-    model = model(params).to(device) 
+    model = model(params).to(device)
     model = load_model(model, params, checkpoint_file)
     model = model.to(device)
+    try:
+        first_param = next(model.parameters())
+        logging.info("Model parameter device after load: %s", first_param.device)
+    except StopIteration:
+        logging.info("Model has no trainable parameters to inspect for device placement.")
 
-    files_paths = glob.glob(params.test_data_path + "/*.h5")
+    source_path = params.train_data_path if params.smoke_mode else params.test_data_path
+    files_paths = glob.glob(source_path + "/*.h5")
     files_paths.sort()
 
     yr = 0
@@ -83,7 +139,7 @@ def setup(params):
 def autoregressive_inference(params, init_condition, valid_data_full, model): 
     icd = int(init_condition) 
     
-    device = torch.cuda.current_device() if torch.cuda.is_available() else 'cpu'
+    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     exp_dir = params['experiment_dir'] 
     dt                = int(params.dt)
     prediction_length = int(params.prediction_length/dt)
@@ -99,9 +155,6 @@ def autoregressive_inference(params, init_condition, valid_data_full, model):
 
     seq_real        = torch.zeros((prediction_length, n_out_channels, 120, 240))
     seq_pred        = torch.zeros((prediction_length, n_out_channels, 120, 240))
-    print('seq_real.shape', seq_real.shape, 'seq_pred.shape', seq_pred)
-
-
     valid_data = valid_data_full[icd:(icd+prediction_length*dt+n_history*dt):dt][:, params.in_channels][:, :, :120, :]
     valid_data = np.nan_to_num(valid_data, nan=0)
     logging.info(f'valid_data_full: {valid_data_full.shape}')
@@ -110,6 +163,7 @@ def autoregressive_inference(params, init_condition, valid_data_full, model):
     if params.normalization == 'zscore': 
         valid_data = (valid_data - params.means[:,params.in_channels])/params.stds[:,params.in_channels]
     valid_data = torch.as_tensor(valid_data, dtype=torch.float64)
+    step_times = []
 
     logging.info('Begin autoregressive inference')
     
@@ -126,6 +180,7 @@ def autoregressive_inference(params, init_condition, valid_data_full, model):
                     seq_pred[h] = seq_real[h]
                 
                 first = first.to(device, dtype=torch.float)
+                logging.info("Initial condition %s input device: %s", icd, first.device)
                 future_pred = model(first)
                 
             else:
@@ -133,16 +188,19 @@ def autoregressive_inference(params, init_condition, valid_data_full, model):
                     future = valid_data[n_history+i+1]
 
                 inf_one_step_start = time.time()
-              
+                if device.type == "cuda":
+                    torch.cuda.synchronize(device)
                 future_pred = model(future_pred.to(device, dtype=torch.float))
+                if device.type == "cuda":
+                    torch.cuda.synchronize(device)
                 inf_one_step_time = time.time() - inf_one_step_start
+                step_times.append(float(inf_one_step_time))
 
                 logging.info(f'inference one step time: {inf_one_step_time}')
 
             if i < prediction_length - 1:
                 seq_pred[n_history+i+1] = future_pred
                 seq_real[n_history+i+1] = future[:]
-                print('mse', (future_pred.to(device, dtype=torch.float) - future[:].to(device, dtype=torch.float)) ** 2)
                 history_stack = seq_pred[i+1:i+2+n_history]
 
             future_pred = history_stack
@@ -155,9 +213,11 @@ def autoregressive_inference(params, init_condition, valid_data_full, model):
     seq_pred = seq_pred * params.stds[:,params.out_channels] + params.means[:,params.out_channels]
     seq_pred = seq_pred.numpy()
     
-    return (np.expand_dims(seq_real[n_history:], 0),
-            np.expand_dims(seq_pred[n_history:], 0),
-            )
+    return (
+        np.expand_dims(seq_real[n_history:], 0),
+        np.expand_dims(seq_pred[n_history:], 0),
+        step_times,
+    )
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
@@ -166,6 +226,13 @@ if __name__ == '__main__':
     parser.add_argument("--run_num", default='00', type=str)
     parser.add_argument("--prediction_length", default=41, type=int)
     parser.add_argument("--finetune_dir", default='', type=str)
+    parser.add_argument("--smoke_mode", action="store_true")
+    parser.add_argument("--test_data_path_override", default="", type=str)
+    parser.add_argument("--global_means_path_override", default="", type=str)
+    parser.add_argument("--global_stds_path_override", default="", type=str)
+    parser.add_argument("--checkpoint_path_override", default="", type=str)
+    parser.add_argument("--seed", default=0, type=int)
+    parser.add_argument("--max_ics", default=None, type=int)
 
     parser.add_argument("--ics_type", default='default', type=str)
     parser.add_argument("--year", default=2012, type=int)
@@ -178,13 +245,31 @@ if __name__ == '__main__':
     params['interp']             = 0 
     params['world_size']         = 1
     params['local_rank']         = 0
-    params['prediction_length']  = args.prediction_length
+    params['prediction_length']  = 1 if args.smoke_mode else args.prediction_length
     params['year']         = args.year
     params['ics_type']     = args.ics_type
     params['multi_steps_finetune'] = 1
+    params['smoke_mode'] = args.smoke_mode
+    params['batch_size'] = 1 if args.smoke_mode else getattr(params, 'batch_size', 1)
+    params['seed'] = args.seed
 
-    torch.cuda.set_device(0)
-    torch.backends.cudnn.benchmark = True
+    if args.test_data_path_override:
+        params['test_data_path'] = args.test_data_path_override
+    if args.global_means_path_override:
+        params['global_means_path'] = args.global_means_path_override
+    if args.global_stds_path_override:
+        params['global_stds_path'] = args.global_stds_path_override
+
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+
+    if torch.cuda.is_available():
+        torch.cuda.set_device(0)
+        torch.backends.cudnn.benchmark = True
+        torch.cuda.reset_peak_memory_stats()
+        logging.info("CUDA is available and peak memory stats were reset.")
+    else:
+        logging.info("CUDA is not available; inference will run on CPU.")
 
     # Set up directory
     if args.finetune_dir == '':
@@ -198,27 +283,37 @@ if __name__ == '__main__':
     logging.info(f'expDir: {expDir}')
     params['experiment_dir']       = expDir 
     params['best_checkpoint_path'] = os.path.join(expDir, 'training_checkpoints/best_ckpt.tar')
+    if args.checkpoint_path_override:
+        params['best_checkpoint_path'] = args.checkpoint_path_override
 
     # set up logging
     logging_utils.log_to_file(logger_name=None, log_filename=os.path.join(expDir, 'inference.log'))
     logging_utils.log_versions()
     params.log()
 
+    valid_data_full, model = setup(params)
+
     if params["ics_type"] == 'default':
-        ics = np.arange(0, 1300, 1)
+        max_start = max(1, valid_data_full.shape[0] - params.prediction_length - params.n_history - 1)
+        ics = np.arange(0, max_start, 1)
+        if args.max_ics is not None:
+            ics = ics[: args.max_ics]
         n_ics = len(ics)
         print('init_condition:', ics)
+    if args.smoke_mode:
+        ics = np.array([0])
+        n_ics = 1
 
     logging.info("Inference for {} initial conditions".format(n_ics))
 
-    valid_data_full, model = setup(params)
-
     seq_pred = []
     seq_real = []
+    all_step_times = []
 
     for i, ic_ in enumerate(ics):
         logging.info("Initial condition {} of {}".format(i+1, n_ics))
-        seq_real, seq_pred = autoregressive_inference(params, ic_, valid_data_full, model)
+        seq_real, seq_pred, step_times = autoregressive_inference(params, ic_, valid_data_full, model)
+        all_step_times.extend(step_times)
 
         prediction_length = seq_real[0].shape[0]
         n_out_channels = seq_real[0].shape[1]
@@ -251,3 +346,19 @@ if __name__ == '__main__':
             f["predicted"][-1:] = seq_pred 
 
             f.close()
+
+    stats = {
+        "avg_step_time_sec": float(np.mean(all_step_times)) if all_step_times else None,
+        "num_timed_steps": len(all_step_times),
+        "max_memory_mb": float(torch.cuda.max_memory_allocated() / (1024 ** 2)) if torch.cuda.is_available() else 0.0,
+        "device": "cuda:0" if torch.cuda.is_available() else "cpu",
+        "seed": args.seed,
+        "prediction_length": params.prediction_length,
+        "num_initial_conditions": int(n_ics),
+        "checkpoint_path": params['best_checkpoint_path'],
+        "test_data_path": params['test_data_path'],
+    }
+    stats_path = os.path.join(params['experiment_dir'], 'results_stats.json')
+    with open(stats_path, 'w', encoding='utf-8') as handle:
+        json.dump(stats, handle, indent=2, sort_keys=True)
+    logging.info("Saved benchmark stats to %s", stats_path)

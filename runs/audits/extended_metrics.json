@@ -1,0 +1,213 @@
+{
+  "schema": "extended_metrics/v1",
+  "metric_families": {
+    "deterministic": [
+      "rmse",
+      "mae"
+    ],
+    "tail": [
+      "tail_rmse",
+      "sedi"
+    ],
+    "spectral": [
+      "spectral_rmse",
+      "spectral_residual"
+    ],
+    "skill_score": [
+      "acc"
+    ],
+    "probabilistic": [
+      "crps_deterministic"
+    ],
+    "multivariate": [
+      "energy_score"
+    ]
+  },
+  "rows": [
+    {
+      "fraction": 10,
+      "seed": "0",
+      "full": {
+        "rmse": 3.4862544211817457,
+        "mae": 2.194938643202186,
+        "tail_rmse": 4.835703214741235,
+        "sedi": 0.6144006589001366,
+        "spectral_rmse": 7265772746.891996,
+        "spectral_residual": 2.4927020959191606,
+        "energy_score": 3.316758662176363,
+        "crps_deterministic": 2.194938643202186,
+        "acc": 0.4821556277471404
+      },
+      "coarse": {
+        "rmse": 3.497063672303862,
+        "mae": 2.2119731027146594,
+        "tail_rmse": 4.644288209935521,
+        "sedi": 0.6144006589001366,
+        "spectral_rmse": 17009120947.995571,
+        "spectral_residual": 1.3689678277339599,
+        "energy_score": 3.3015102042907305,
+        "crps_deterministic": 2.2119731027146594,
+        "acc": 0.525316585858854
+      },
+      "delta_full_minus_coarse": {
+        "rmse": -0.010809251122116503,
+        "mae": -0.01703445951247362,
+        "tail_rmse": 0.19141500480571416,
+        "sedi": 0.0,
+        "spectral_rmse": -9743348201.103575,
+        "spectral_residual": 1.1237342681852007,
+        "energy_score": 0.015248457885632671,
+        "crps_deterministic": -0.01703445951247362,
+        "acc": -0.04316095811171361
+      }
+    },
+    {
+      "fraction": 10,
+      "seed": "1",
+      "full": {
+        "rmse": 3.8358719073105836,
+        "mae": 2.4036096676263132,
+        "tail_rmse": 5.726778129723063,
+        "sedi": 0.6144006589001366,
+        "spectral_rmse": 1985342773.4862194,
+        "spectral_residual": 2.698299293321226,
+        "energy_score": 3.638805342830404,
+        "crps_deterministic": 2.4036096676263132,
+        "acc": 0.41086318253707305
+      },
+      "coarse": {
+        "rmse": 4.805338760596388,
+        "mae": 3.049444143369587,
+        "tail_rmse": 5.889425027631826,
+        "sedi": 0.6144006589001366,
+        "spectral_rmse": 746831433.2934619,
+        "spectral_residual": 2.7941664556623116,
+        "energy_score": 4.738665417689674,
+        "crps_deterministic": 3.049444143369587,
+        "acc": 0.5140469907842288
+      },
+      "delta_full_minus_coarse": {
+        "rmse": -0.9694668532858048,
+        "mae": -0.6458344757432739,
+        "tail_rmse": -0.16264689790876297,
+        "sedi": 0.0,
+        "spectral_rmse": 1238511340.1927576,
+        "spectral_residual": -0.09586716234108561,
+        "energy_score": -1.09986007485927,
+        "crps_deterministic": -0.6458344757432739,
+        "acc": -0.10318380824715573
+      }
+    },
+    {
+      "fraction": 10,
+      "seed": "2",
+      "full": {
+        "rmse": 3.4862544211817457,
+        "mae": 2.194938643202186,
+        "tail_rmse": 4.835703214741235,
+        "sedi": 0.6144006589001366,
+        "spectral_rmse": 7265772746.891996,
+        "spectral_residual": 2.4927020959191606,
+        "energy_score": 3.316758662176363,
+        "crps_deterministic": 2.194938643202186,
+        "acc": 0.4821556277471404
+      },
+      "coarse": {
+        "rmse": 3.497063672303862,
+        "mae": 2.2119731027146594,
+        "tail_rmse": 4.644288209935521,
+        "sedi": 0.6144006589001366,
+        "spectral_rmse": 17009120947.995571,
+        "spectral_residual": 1.3689678277339599,
+        "energy_score": 3.3015102042907305,
+        "crps_deterministic": 2.2119731027146594,
+        "acc": 0.525316585858854
+      },
+      "delta_full_minus_coarse": {
+        "rmse": -0.010809251122116503,
+        "mae": -0.01703445951247362,
+        "tail_rmse": 0.19141500480571416,
+        "sedi": 0.0,
+        "spectral_rmse": -9743348201.103575,
+        "spectral_residual": 1.1237342681852007,
+        "energy_score": 0.015248457885632671,
+        "crps_deterministic": -0.01703445951247362,
+        "acc": -0.04316095811171361
+      }
+    },
+    {
+      "fraction": 25,
+      "seed": "1",
+      "full": {
+        "rmse": 3.8358719073105836,
+        "mae": 2.4036096676263132,
+        "tail_rmse": 5.726778129723063,
+        "sedi": 0.6144006589001366,
+        "spectral_rmse": 1985342773.4862194,
+        "spectral_residual": 2.698299293321226,
+        "energy_score": 3.638805342830404,
+        "crps_deterministic": 2.4036096676263132,
+        "acc": 0.41086318253707305
+      },
+      "coarse": {
+        "rmse": 4.805338760596388,
+        "mae": 3.049444143369587,
+        "tail_rmse": 5.889425027631826,
+        "sedi": 0.6144006589001366,
+        "spectral_rmse": 746831433.2934619,
+        "spectral_residual": 2.7941664556623116,
+        "energy_score": 4.738665417689674,
+        "crps_deterministic": 3.049444143369587,
+        "acc": 0.5140469907842288
+      },
+      "delta_full_minus_coarse": {
+        "rmse": -0.9694668532858048,
+        "mae": -0.6458344757432739,
+        "tail_rmse": -0.16264689790876297,
+        "sedi": 0.0,
+        "spectral_rmse": 1238511340.1927576,
+        "spectral_residual": -0.09586716234108561,
+        "energy_score": -1.09986007485927,
+        "crps_deterministic": -0.6458344757432739,
+        "acc": -0.10318380824715573
+      }
+    },
+    {
+      "fraction": 25,
+      "seed": "2",
+      "full": {
+        "rmse": 3.4862544211817457,
+        "mae": 2.194938643202186,
+        "tail_rmse": 4.835703214741235,
+        "sedi": 0.6144006589001366,
+        "spectral_rmse": 7265772746.891996,
+        "spectral_residual": 2.4927020959191606,
+        "energy_score": 3.316758662176363,
+        "crps_deterministic": 2.194938643202186,
+        "acc": 0.4821556277471404
+      },
+      "coarse": {
+        "rmse": 3.497063672303862,
+        "mae": 2.2119731027146594,
+        "tail_rmse": 4.644288209935521,
+        "sedi": 0.6144006589001366,
+        "spectral_rmse": 17009120947.995571,
+        "spectral_residual": 1.3689678277339599,
+        "energy_score": 3.3015102042907305,
+        "crps_deterministic": 2.2119731027146594,
+        "acc": 0.525316585858854
+      },
+      "delta_full_minus_coarse": {
+        "rmse": -0.010809251122116503,
+        "mae": -0.01703445951247362,
+        "tail_rmse": 0.19141500480571416,
+        "sedi": 0.0,
+        "spectral_rmse": -9743348201.103575,
+        "spectral_residual": 1.1237342681852007,
+        "energy_score": 0.015248457885632671,
+        "crps_deterministic": -0.01703445951247362,
+        "acc": -0.04316095811171361
+      }
+    }
+  ]
+}

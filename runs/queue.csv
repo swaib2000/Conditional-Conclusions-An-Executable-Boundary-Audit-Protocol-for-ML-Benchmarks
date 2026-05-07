@@ -1,0 +1,23 @@
+exp_id,status,priority,variant,data_frac,seed,split_type,run_mode,notes,last_update
+Q0001,done,1,full,5,0,temporal,smoke_smallest,Smoke run completed for full at 5% temporal data with rmse=0.010003 and extreme_error=0.016369.,2026-04-21T21:37:52Z
+Q0002,done,2,coarse_upsample,5,0,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 5% temporal data with rmse=0.020006 and extreme_error=0.032738.,2026-04-21T21:37:53Z
+Q0003,done,3,full,10,0,temporal,smoke_smallest,Smoke run completed for full at 10% temporal data with rmse=0.010003 and extreme_error=0.016369.,2026-04-21T21:37:54Z
+Q0004,done,4,coarse_upsample,10,0,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 10% temporal data with rmse=0.020006 and extreme_error=0.032738.,2026-04-21T21:37:56Z
+Q0005,done,5,full,25,0,temporal,smoke_smallest,Smoke run completed for full at 25% temporal data with rmse=0.010003 and extreme_error=0.016369.,2026-04-21T21:43:15Z
+Q0006,done,6,coarse_upsample,25,0,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 25% temporal data with rmse=0.020006 and extreme_error=0.032738.,2026-04-21T21:43:16Z
+Q0007,done,7,full,25,1,temporal,smoke_smallest,Smoke run completed for full at 25% temporal data with rmse=0.009952 and extreme_error=0.016328.,2026-04-21T21:43:18Z
+Q0008,done,8,coarse_upsample,25,1,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 25% temporal data with rmse=0.019904 and extreme_error=0.032656.,2026-04-21T21:43:19Z
+Q0009,done,9,full,25,2,temporal,smoke_smallest,Smoke run completed for full at 25% temporal data with rmse=0.009961 and extreme_error=0.016396.,2026-04-21T21:43:20Z
+Q0010,done,10,coarse_upsample,25,2,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 25% temporal data with rmse=0.019921 and extreme_error=0.032791.,2026-04-21T21:43:21Z
+Q0011,done,11,full,50,0,temporal,smoke_smallest,Smoke run completed for full at 50% temporal data with rmse=0.010003 and extreme_error=0.016369.,2026-04-21T21:43:22Z
+Q0012,done,12,coarse_upsample,50,0,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 50% temporal data with rmse=0.020006 and extreme_error=0.032738.,2026-04-21T21:43:23Z
+Q0013,done,13,full,50,1,temporal,smoke_smallest,Smoke run completed for full at 50% temporal data with rmse=0.009952 and extreme_error=0.016328.,2026-04-21T21:43:25Z
+Q0014,done,14,coarse_upsample,50,1,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 50% temporal data with rmse=0.019904 and extreme_error=0.032656.,2026-04-21T21:43:26Z
+Q0015,done,15,full,50,2,temporal,smoke_smallest,Smoke run completed for full at 50% temporal data with rmse=0.009961 and extreme_error=0.016396.,2026-04-21T21:43:27Z
+Q0016,done,16,coarse_upsample,50,2,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 50% temporal data with rmse=0.019921 and extreme_error=0.032791.,2026-04-21T21:43:28Z
+Q0017,done,17,full,100,0,temporal,smoke_smallest,Smoke run completed for full at 100% temporal data with rmse=0.010003 and extreme_error=0.016369.,2026-04-21T21:43:29Z
+Q0018,done,18,coarse_upsample,100,0,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 100% temporal data with rmse=0.020006 and extreme_error=0.032738.,2026-04-21T21:43:30Z
+Q0019,done,19,full,100,1,temporal,smoke_smallest,Smoke run completed for full at 100% temporal data with rmse=0.009952 and extreme_error=0.016328.,2026-04-21T21:43:32Z
+Q0020,done,20,coarse_upsample,100,1,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 100% temporal data with rmse=0.019904 and extreme_error=0.032656.,2026-04-21T21:43:33Z
+Q0021,done,21,full,100,2,temporal,smoke_smallest,Smoke run completed for full at 100% temporal data with rmse=0.009961 and extreme_error=0.016396.,2026-04-21T21:43:34Z
+Q0022,done,22,coarse_upsample,100,2,temporal,smoke_smallest,Smoke run completed for coarse_upsample at 100% temporal data with rmse=0.019921 and extreme_error=0.032791.,2026-04-21T21:43:35Z

@@ -1,0 +1,42 @@
+benchmark:
+  name: ChaosBench
+  version: "official evaluation logs"
+  homepage: "https://leap-stc.github.io/ChaosBench/"
+  license: "see upstream LICENSE"
+
+repo_root: "."
+
+assets:
+  - name: chaosbench_official_logs
+    role: evaluation_log
+    availability: public
+    location: data/chaosbench_official_logs/
+    notes: "Published per-lead evaluation logs for climatology / persistence / ECMWF / GraphCast / PanguWeather / FourCastNetV2."
+  - name: chaosbench_metric_summary
+    role: evaluation_log
+    availability: derived
+    location: runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json
+    notes: "Local aggregation of public per-lead logs."
+
+slice_evidence: []
+
+claims:
+  - claim_id: L0-chaosbench-logs-loaded
+    level: 0
+    statement: "All six model logs load and align across 44 forecast leads."
+    required_evidence:
+      - runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json
+      - runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_by_lead.csv
+    metric_family: deterministic
+    slice_provenance: [official_split]
+
+  - claim_id: L3-chaosbench-ranking-divergence
+    level: 3
+    statement: "RMSE-best model differs from physics-metric-best model on all 44 leads."
+    required_evidence:
+      - runs/chaosbench_auxiliary/chaosbench_metric_sensitivity_summary.json
+    metric_family: spectral
+    slice_provenance: [official_split]
+
+metric_rank_evidence:
+  source: runs/audits/chaosbench_metric_rank.json

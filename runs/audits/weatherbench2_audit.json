@@ -1,0 +1,155 @@
+{
+  "schema_version": "boundary_audit/v1",
+  "generated_at_utc": "2026-05-04T18:08:43.171222+00:00",
+  "spec_file": "/home2/neurips26/paper1_benchmark/boundary_audit/specs/weatherbench2.yaml",
+  "benchmark": {
+    "name": "WeatherBench 2",
+    "version": "1959-2023_01_10-wb13-6h-1440x721",
+    "license": "ECMWF Open Data terms; WB2 code Apache-2.0",
+    "homepage": "https://sites.research.google/weatherbench/"
+  },
+  "assets": {
+    "rows": [
+      {
+        "name": "era5_arco_zarr",
+        "role": "test_data",
+        "availability": "public",
+        "location": "gs://weatherbench2/datasets/era5/1959-2023_01_10-wb13-6h-1440x721.zarr",
+        "sha256": null,
+        "size_bytes": null,
+        "notes": "Public ARCO ERA5 mirror used by WB2."
+      },
+      {
+        "name": "wb2_jan_window",
+        "role": "test_data",
+        "availability": "derived",
+        "location": "data/wb2_aux/test/wb2_aux_u10_msl_2020-01-01_2020-01-15.h5",
+        "sha256": "a95ca6dea3c35da6e111ae7f59bc7d3301e44f9f2716ec073102a3f14ed2e27d",
+        "size_bytes": 13378366,
+        "notes": "Local conversion of public ERA5 to repo HDF5 format."
+      },
+      {
+        "name": "wb2_jul_window",
+        "role": "test_data",
+        "availability": "derived",
+        "location": "data/wb2_aux/test/wb2_aux_u10_msl_2020-07-01_2020-07-15.h5",
+        "sha256": "3236bab0980a3d980e59d90f1156046c8cbda38820fbf6eccb749a6b722794ba",
+        "size_bytes": 13391562,
+        "notes": ""
+      },
+      {
+        "name": "wb2_normalization",
+        "role": "normalization",
+        "availability": "derived",
+        "location": "data/wb2_aux/mean.npy",
+        "sha256": "dadf4938db07a4f404d6e1a30d23dd0d2e58e20322d9294d550debbb496910b9",
+        "size_bytes": 404,
+        "notes": ""
+      }
+    ],
+    "summary": {
+      "n_assets": 4,
+      "by_availability": {
+        "public": 1,
+        "derived": 3
+      },
+      "by_role": {
+        "test_data": 3,
+        "normalization": 1
+      },
+      "is_asset_complete_for_official_path": true,
+      "missing_official_assets": []
+    }
+  },
+  "slice_evidence": {
+    "rows": [],
+    "summary": {
+      "n_slices": 0,
+      "full_wins_rmse": 0,
+      "full_wins_extreme": 0,
+      "metric_flips": 0,
+      "rmse_full_win_rate": NaN,
+      "extreme_full_win_rate": NaN
+    },
+    "by_provenance_counts": {}
+  },
+  "metric_rank": {
+    "source": "runs/audits/wb2_metric_rank.json"
+  },
+  "claims": {
+    "rows": [
+      {
+        "claim_id": "L0-wb2-runnable",
+        "level": 0,
+        "statement": "The auxiliary WB2 evaluation pipeline is runnable end-to-end.",
+        "required_evidence": [
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-01-01_2020-01-15.json",
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-07-01_2020-07-15.json"
+        ],
+        "metric_family": "deterministic",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-01-01_2020-01-15.json",
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-07-01_2020-07-15.json"
+        ],
+        "missing_evidence": []
+      },
+      {
+        "claim_id": "L3-wb2-metric-sensitive",
+        "level": 3,
+        "statement": "Aggregate RMSE and tail-focused RMSE differ in magnitude across windows on real public ERA5 data.",
+        "required_evidence": [
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-01-01_2020-01-15.json",
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-07-01_2020-07-15.json"
+        ],
+        "metric_family": "tail",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-01-01_2020-01-15.json",
+          "runs/wb2_auxiliary/weatherbench2_aux_2020-07-01_2020-07-15.json"
+        ],
+        "missing_evidence": []
+      }
+    ],
+    "summary": {
+      "n_claims": 2,
+      "by_level": {
+        "0": {
+          "supported": 1,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        },
+        "3": {
+          "supported": 1,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        }
+      },
+      "supported_claim_ids": [
+        "L0-wb2-runnable",
+        "L3-wb2-metric-sensitive"
+      ],
+      "partial_claim_ids": [],
+      "unsupported_claim_ids": []
+    }
+  },
+  "headline_findings": {
+    "asset_complete_for_official_path": true,
+    "missing_official_assets": [],
+    "n_slices": 0,
+    "metric_flip_count": 0,
+    "claim_status_counts": {
+      "supported": 2,
+      "partial": 0,
+      "unsupported": 0
+    }
+  }
+}

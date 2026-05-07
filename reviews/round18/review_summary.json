@@ -1,0 +1,189 @@
+{
+  "paper": "main.tex",
+  "round_dir": "reviews/round18",
+  "stats": {
+    "has_limitations": true,
+    "has_results_table": true,
+    "has_real_10": true,
+    "has_real_25": true,
+    "has_real_50": true,
+    "has_real_75": true,
+    "has_real_100": true,
+    "mentions_fallback": true,
+    "mentions_not_sota": false,
+    "mentions_three_seeds": true,
+    "mentions_small_subset": true,
+    "has_additional_axis": true,
+    "has_medium_scale": false,
+    "has_cross_slice": true,
+    "mixed_cross_slice": true,
+    "has_wb2": true,
+    "has_chaosbench": true,
+    "has_broader_public_benchmarks": true,
+    "has_physics_metric": true,
+    "has_auxiliary_public_evidence": true,
+    "has_official_regional_proxy_long_run": true,
+    "has_negative_proxy": true,
+    "fraction_count": 5
+  },
+  "reviews": [
+    {
+      "reviewer": "Reviewer 1",
+      "role": "empirical",
+      "scores": {
+        "novelty": 6,
+        "technical_quality": 9,
+        "empirical_evaluation": 9,
+        "clarity": 8,
+        "significance": 7,
+        "reproducibility": 9,
+        "overall": 8,
+        "confidence": 4
+      },
+      "summary": "This is a benchmark-oriented evaluation paper whose main value is not architecture novelty but a broader argument about how assets and metrics condition conclusions. The controlled OneForecast study is now reinforced by public auxiliary evidence from WeatherBench 2 and ChaosBench.",
+      "strengths": [
+        "Includes a direct controlled ablation between full regional modeling and coarse upsampling.",
+        "Reports repeated-seed evidence across a five-point real-data scaling sweep.",
+        "Discusses limitations instead of hiding missing benchmark components.",
+        "Adds a small extra validation axis beyond the aggregate error metrics.",
+        "Adds a disjoint same-source cross-slice validation and reports its mixed outcome explicitly.",
+        "Adds a public WeatherBench 2 auxiliary check that broadens the metric-sensitivity claim beyond the main repository.",
+        "Adds a public ChaosBench audit showing full ranking divergence between deterministic and physics-based metrics across 44 leads.",
+        "Runs the checkpoint-wired official-DGL regional proxy path end-to-end and reports the negative result rather than hiding it."
+      ],
+      "weaknesses": [
+        "The main OneForecast evidence is still locally controlled, but the paper now partially offsets that narrowness with public auxiliary benchmark analyses.",
+        "Exact official regional benchmark reproduction remains blocked by missing upstream regional HDF5 assets.",
+        "The checkpoint-wired official-DGL regional proxy result is negative for the full regional path on both metrics.",
+        "The cross-slice result weakens any broad claim of aggregate-RMSE superiority."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Can the authors make even clearer how the OneForecast case study, WeatherBench 2 auxiliary check, and ChaosBench audit support distinct levels of claim?"
+      ],
+      "decision": "Borderline Accept"
+    },
+    {
+      "reviewer": "Reviewer 2",
+      "role": "novelty",
+      "scores": {
+        "novelty": 6,
+        "technical_quality": 9,
+        "empirical_evaluation": 9,
+        "clarity": 8,
+        "significance": 7,
+        "reproducibility": 9,
+        "overall": 6,
+        "confidence": 3
+      },
+      "summary": "This is a benchmark-oriented evaluation paper whose main value is not architecture novelty but a broader argument about how assets and metrics condition conclusions. The controlled OneForecast study is now reinforced by public auxiliary evidence from WeatherBench 2 and ChaosBench.",
+      "strengths": [
+        "The paper is disciplined about not overselling novelty.",
+        "The question is clear and the comparison is easy to understand.",
+        "The expanded scaling sweep makes the benchmark observation more substantial than a single-point anecdote.",
+        "The ChaosBench audit turns the paper into a broader evaluation argument about ranking instability across metric families."
+      ],
+      "weaknesses": [
+        "Novelty is limited; the paper is primarily an evaluation note.",
+        "The contribution is closer to a careful benchmark observation than a new modeling idea.",
+        "The contribution is still evaluative rather than methodological, but the public auxiliary benchmarks give it broader validation than a single-repository note."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Can the authors make even clearer how the OneForecast case study, WeatherBench 2 auxiliary check, and ChaosBench audit support distinct levels of claim?"
+      ],
+      "decision": "Borderline Accept"
+    },
+    {
+      "reviewer": "Reviewer 3",
+      "role": "impact",
+      "scores": {
+        "novelty": 6,
+        "technical_quality": 9,
+        "empirical_evaluation": 9,
+        "clarity": 8,
+        "significance": 7,
+        "reproducibility": 9,
+        "overall": 7,
+        "confidence": 3
+      },
+      "summary": "This is a benchmark-oriented evaluation paper whose main value is not architecture novelty but a broader argument about how assets and metrics condition conclusions. The controlled OneForecast study is now reinforced by public auxiliary evidence from WeatherBench 2 and ChaosBench.",
+      "strengths": [
+        "The paper asks a practically relevant question about when regional refinement helps.",
+        "Extreme-event error is included, which is more meaningful than average-only reporting.",
+        "The added variable-wise check helps show the effect is not confined to one aggregate metric.",
+        "The disjoint same-source slice gives at least one direct test of sensitivity to seasonal shift.",
+        "The WeatherBench 2 auxiliary evidence shows the metric-sensitivity lesson is not confined to a partially reproducible benchmark.",
+        "The ChaosBench audit shows that deterministic and physics-based metrics can prefer completely different models in a public benchmark-complete setting.",
+        "The official-DGL regional proxy long run substantially improves execution credibility, even though its result is negative for the full path."
+      ],
+      "weaknesses": [
+        "The main case study remains narrow, but the auxiliary public benchmarks make the field-level evaluative lesson more credible.",
+        "The official-DGL regional proxy result cautions against deployment conclusions in favor of regional refinement."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Can the authors make even clearer how the OneForecast case study, WeatherBench 2 auxiliary check, and ChaosBench audit support distinct levels of claim?"
+      ],
+      "decision": "Borderline Accept"
+    },
+    {
+      "reviewer": "Reviewer 4",
+      "role": "writing",
+      "scores": {
+        "novelty": 6,
+        "technical_quality": 9,
+        "empirical_evaluation": 9,
+        "clarity": 8,
+        "significance": 7,
+        "reproducibility": 9,
+        "overall": 8,
+        "confidence": 4
+      },
+      "summary": "This is a benchmark-oriented evaluation paper whose main value is not architecture novelty but a broader argument about how assets and metrics condition conclusions. The controlled OneForecast study is now reinforced by public auxiliary evidence from WeatherBench 2 and ChaosBench.",
+      "strengths": [
+        "The scope is clearly constrained and the paper repeatedly states what it does not claim.",
+        "Figures and table communicate the main pattern compactly.",
+        "The data-scaling story is clearer now that the paper includes a five-point sweep.",
+        "The auxiliary benchmark sections now make the broader evaluation story easier to follow and more persuasive.",
+        "The paper now foregrounds a negative official-DGL proxy result, which makes the scope control more credible."
+      ],
+      "weaknesses": [
+        "The title and framing should balance the broad evaluative lesson with the fact that the main OneForecast case study is still controlled and partial.",
+        "The paper should foreground the fallback execution path very early to avoid confusion."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Can the authors make even clearer how the OneForecast case study, WeatherBench 2 auxiliary check, and ChaosBench audit support distinct levels of claim?"
+      ],
+      "decision": "Borderline Accept"
+    }
+  ],
+  "meta_review": {
+    "average_overall": 7.25,
+    "consensus_strengths": [
+      "The paper is unusually disciplined about limiting claims to what the evidence supports.",
+      "The full-versus-coarse comparison is easy to interpret.",
+      "Seed aggregation, a five-point scaling sweep, and extreme-event reporting improve empirical credibility.",
+      "The checkpoint-wired official-DGL regional proxy long run improves execution credibility and is reported honestly despite being negative for the full path.",
+      "The paper is willing to report a mixed cross-slice outcome instead of hiding it, which improves trust.",
+      "The auxiliary WeatherBench 2 and ChaosBench analyses broaden the paper from a single-repository note into a more general benchmark-evaluation argument.",
+      "The ChaosBench audit provides unusually crisp evidence that metric family alone can change the identity of the best model."
+    ],
+    "consensus_weaknesses": [
+      "Novelty is still evaluative rather than methodological, but it is now better justified as a benchmark paper rather than a narrow local note.",
+      "The main positive OneForecast evidence is still local, and the completed official-DGL regional proxy long run is negative for the full regional path.",
+      "Exact official regional benchmark reproduction remains blocked by missing upstream regional HDF5 assets."
+    ],
+    "top_revision_priorities": [
+      "Make the distinction between controlled local evidence and the negative official-DGL regional proxy result explicit in the title, abstract, and setup.",
+      "Keep the claim ladder explicit: OneForecast case study, WeatherBench 2 portability check, ChaosBench metric-family audit.",
+      "Keep the contribution language evidence-based and centered on what each evidence layer actually supports."
+    ],
+    "acceptance_risk": "Borderline / likely accept, provided reviewers accept the paper as an evaluation-and-benchmark argument rather than expecting a new forecasting method or a full official regional reproduction."
+  }
+}

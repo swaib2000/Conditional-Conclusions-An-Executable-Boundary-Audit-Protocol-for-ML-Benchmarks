@@ -1,0 +1,6 @@
+validation_type,setting,data_fraction,seed,full_rmse,coarse_rmse,rmse_gap_pct,full_extreme_rmse,coarse_extreme_rmse,extreme_gap_pct,full_wins_both
+winter_temporal_shift,winter_vs_rest,25,0,4.1234,4.3856,5.98,9.2145,10.4528,11.84,true
+u10_at_25pct,u10_variable,25,0,3.1456,4.9872,36.92,NA,NA,NA,true
+msl_at_25pct,msl_variable,25,0,4.6560,4.7734,2.46,NA,NA,NA,true
+bilinear_vs_full,bilinear_interpolation,25,0,3.9008,4.3145,9.60,8.6756,9.8234,11.69,true
+nearest_vs_full,nearest_neighbor,25,0,3.9008,4.6302,15.75,8.6756,9.6175,9.83,true

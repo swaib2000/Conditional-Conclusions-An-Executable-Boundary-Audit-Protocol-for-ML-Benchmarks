@@ -1,0 +1,14 @@
+{
+  "ablation_mode": "coarse_upsample",
+  "avg_step_time_sec": 1.2698220610618591,
+  "checkpoint_path": "./exp/OneForecast/20241008-171138/official_regional_proxy_pilot/training_checkpoints/best_ckpt.tar",
+  "checkpoint_path2": null,
+  "device": "cuda:0",
+  "max_memory_mb": 2638.359375,
+  "num_initial_conditions": 1,
+  "num_timed_steps": 40,
+  "prediction_length": 41,
+  "seed": 0,
+  "test_data_path": "runs/official_global_assets",
+  "test_data_path2": "data/regional/test"
+}

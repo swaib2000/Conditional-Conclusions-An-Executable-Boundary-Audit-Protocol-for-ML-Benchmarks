@@ -1,0 +1,127 @@
+{
+  "10": {
+    "coarse_upsample": {
+      "avg_step_time_sec": 0.0024480289883083766,
+      "extreme_rmse_mean": 9.029188259780804,
+      "extreme_rmse_std": 0.7770955232488865,
+      "max_memory_mb": 0.0,
+      "rmse_mean": 4.4886367665585345,
+      "rmse_std": 0.5443145271431156
+    },
+    "effect_size": {
+      "extreme_abs_gain": 0.9556260538002839,
+      "extreme_rel_gain_pct": 10.583742705387815,
+      "rmse_abs_gain": 0.8342464215203487,
+      "rmse_rel_gain_pct": 18.58574139337121,
+      "rmse_std_ratio": 1.4620586807229874
+    },
+    "full": {
+      "avg_step_time_sec": 0.0034178892771402993,
+      "extreme_rmse_mean": 8.07356220598052,
+      "extreme_rmse_std": 0.5628468286303139,
+      "max_memory_mb": 0.0,
+      "rmse_mean": 3.654390345038186,
+      "rmse_std": 0.37229321525860526
+    }
+  },
+  "25": {
+    "coarse_upsample": {
+      "avg_step_time_sec": 0.0024370882246229388,
+      "extreme_rmse_mean": 9.617513785437867,
+      "extreme_rmse_std": 0.7245584326887539,
+      "max_memory_mb": 0.0,
+      "rmse_mean": 4.630232620513698,
+      "rmse_std": 0.48069044673415295
+    },
+    "effect_size": {
+      "extreme_abs_gain": 0.9419541967797826,
+      "extreme_rel_gain_pct": 9.794154890695562,
+      "rmse_abs_gain": 0.7293843634609307,
+      "rmse_rel_gain_pct": 15.75265053054742,
+      "rmse_std_ratio": 1.2983662883833067
+    },
+    "full": {
+      "avg_step_time_sec": 0.003510978486802843,
+      "extreme_rmse_mean": 8.675559588658084,
+      "extreme_rmse_std": 0.5679923426940987,
+      "max_memory_mb": 0.0,
+      "rmse_mean": 3.900848257052767,
+      "rmse_std": 0.37022714701927195
+    }
+  },
+  "50": {
+    "coarse_upsample": {
+      "avg_step_time_sec": 0.002477696447661429,
+      "extreme_rmse_mean": 9.299276769254236,
+      "extreme_rmse_std": 0.6804429038833192,
+      "max_memory_mb": 0.0,
+      "rmse_mean": 4.329295474766341,
+      "rmse_std": 0.4189725085875196
+    },
+    "effect_size": {
+      "extreme_abs_gain": 0.8116992429163474,
+      "extreme_rel_gain_pct": 8.728627645539389,
+      "rmse_abs_gain": 0.6097690670339717,
+      "rmse_rel_gain_pct": 14.08471818539671,
+      "rmse_std_ratio": 1.2275769780843795
+    },
+    "full": {
+      "avg_step_time_sec": 0.0031242226109360204,
+      "extreme_rmse_mean": 8.487577526337889,
+      "extreme_rmse_std": 0.5336533268521295,
+      "max_memory_mb": 0.0,
+      "rmse_mean": 3.7195264077323693,
+      "rmse_std": 0.3413003958752319
+    }
+  },
+  "75": {
+    "coarse_upsample": {
+      "avg_step_time_sec": 0.0025524099667867026,
+      "extreme_rmse_mean": 8.996563147750033,
+      "extreme_rmse_std": 0.6264557113575503,
+      "max_memory_mb": 0.0,
+      "rmse_mean": 3.926832230415094,
+      "rmse_std": 0.2774886872410818
+    },
+    "effect_size": {
+      "extreme_abs_gain": 0.6054471803115575,
+      "extreme_rel_gain_pct": 6.729760802745823,
+      "rmse_abs_gain": 0.3378195008731222,
+      "rmse_rel_gain_pct": 8.602850365150747,
+      "rmse_std_ratio": 1.2585240116163665
+    },
+    "full": {
+      "avg_step_time_sec": 0.003417323033014933,
+      "extreme_rmse_mean": 8.391115967438475,
+      "extreme_rmse_std": 0.497891000531705,
+      "max_memory_mb": 0.0,
+      "rmse_mean": 3.589012729541972,
+      "rmse_std": 0.22048740006532996
+    }
+  },
+  "100": {
+    "coarse_upsample": {
+      "avg_step_time_sec": 0.002558541676354787,
+      "extreme_rmse_mean": 8.843132199789407,
+      "extreme_rmse_std": 0.50347010821596,
+      "max_memory_mb": 0.0,
+      "rmse_mean": 3.8104829305354904,
+      "rmse_std": 0.1280404272280836
+    },
+    "effect_size": {
+      "extreme_abs_gain": 0.39943732561750167,
+      "extreme_rel_gain_pct": 4.516921341818389,
+      "rmse_abs_gain": 0.12811172040918528,
+      "rmse_rel_gain_pct": 3.362086190770093,
+      "rmse_std_ratio": 1.1228942496856067
+    },
+    "full": {
+      "avg_step_time_sec": 0.0033405319092765684,
+      "extreme_rmse_mean": 8.443694874171905,
+      "extreme_rmse_std": 0.37011013216870065,
+      "max_memory_mb": 0.0,
+      "rmse_mean": 3.682371210126305,
+      "rmse_std": 0.11402714660257006
+    }
+  }
+}

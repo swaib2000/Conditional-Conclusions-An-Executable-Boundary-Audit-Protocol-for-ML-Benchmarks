@@ -1,0 +1,116 @@
+# ---------------------------------------------------------------------------
+# Boundary-audit benchmark repo .gitignore
+#
+# Source code, paper sources, scripts, audit specs, and SMALL evidence JSONs
+# are tracked. Large model checkpoints, raw HDF5 forecasts, ARCO mirrors,
+# pickled climatologies, and per-run prediction tensors are intentionally
+# excluded -- they can be regenerated via ./reproduce_audit.sh and the data
+# fetch scripts. See DATA.md for provenance.
+# ---------------------------------------------------------------------------
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyc.*
+
+# --- Virtual envs / packaging ---
+.env
+.venv/
+env/
+venv/
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- LaTeX intermediates (keep main.pdf, drop everything else) ---
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.run.xml
+*.bcf
+*.nav
+*.snm
+*.vrb
+*.dvi
+*.idx
+*.ilg
+*.ind
+
+# --- Editor / OS / agent tooling ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+*.swp
+*.swo
+
+# --- Large derived data (regenerated, not source) ---
+# Raw HDF5 forecasts, prediction tensors, train/test splits.
+*.h5
+*.hdf5
+# Model checkpoints
+*.tar
+*.ckpt
+*.pt
+*.pth
+# Pickles / shelve
+*.pkl
+*.pickle
+*.dbm
+# Numpy archives that exceed sane git sizes (whitelist small ones below)
+data/**/*.npy
+exp/**/*.npy
+# WB2 / ARCO / GraphCast cached zarrs (if any are saved locally)
+*.zarr
+*.zarr/
+
+# --- Run / experiment outputs ---
+# Heavy experiment trees: keep only the small JSON / TeX evidence we
+# actually cite in the paper (whitelisted below).
+exp/**/*.h5
+exp/**/results*.h5
+exp/**/training_checkpoints/
+runs/**/*.h5
+runs/**/*.tar
+runs/QUARANTINED_SYNTHETIC/
+runs/quarantined_synthetic/
+
+# --- Misc ---
+*.tmp
+*.bak
+.ipynb_checkpoints/
+boundary_audit_review.md
+boundary_audit_review.json
+
+# --- Private / pre-publication material (do NOT publish) ---
+notes/
+reviews/
+paper_versions/
+references/neurips_ed_reference_papers/
+slides/
+
+# --- Whitelist: re-include small evidence files even if a broad rule above
+#     would otherwise exclude them. Keep these explicit so the audit
+#     reproducibility chain stays intact.
+!runs/qualitative_fields/qualitative_fields_2020_07_10d.npz
+!runs/audits/**/*.json
+!runs/audits/**/*.tex
+!runs/audits/**/*.csv
+!runs/**/*.json
+!runs/**/*.csv
+!runs/**/*.tex
+# Normalization stats (small, needed by inference scripts)
+!data/global/mean.npy
+!data/global/std.npy

@@ -1,0 +1,170 @@
+{
+  "paper": "main.tex",
+  "round_dir": "reviews/round11",
+  "stats": {
+    "has_limitations": true,
+    "has_results_table": true,
+    "has_real_10": true,
+    "has_real_25": true,
+    "has_real_50": true,
+    "has_real_75": true,
+    "has_real_100": true,
+    "mentions_fallback": true,
+    "mentions_not_sota": false,
+    "mentions_three_seeds": true,
+    "mentions_small_subset": true,
+    "has_additional_axis": true,
+    "has_medium_scale": false,
+    "has_cross_slice": true,
+    "mixed_cross_slice": false,
+    "fraction_count": 5
+  },
+  "reviews": [
+    {
+      "reviewer": "Reviewer 1",
+      "role": "empirical",
+      "scores": {
+        "novelty": 5,
+        "technical_quality": 6,
+        "empirical_evaluation": 8,
+        "clarity": 7,
+        "significance": 5,
+        "reproducibility": 7,
+        "overall": 7,
+        "confidence": 4
+      },
+      "summary": "This is a careful controlled evaluation paper with modest novelty and better empirical support than a single-point note. Its main value is disciplined evidence, clear ablations, and scope control rather than architectural invention.",
+      "strengths": [
+        "Includes a direct controlled ablation between full regional modeling and coarse upsampling.",
+        "Reports repeated-seed evidence across a five-point real-data scaling sweep.",
+        "Discusses limitations instead of hiding missing benchmark components.",
+        "Adds a small extra validation axis beyond the aggregate error metrics.",
+        "Adds a disjoint same-source cross-slice validation and reports its mixed outcome explicitly."
+      ],
+      "weaknesses": [
+        "The empirical scope is still narrow: a minimal real subset under local scaling rather than a full benchmark corpus.",
+        "No official pretrained checkpoint reproduction is available.",
+        "The executed path uses a fallback implementation rather than the original DGL stack."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Why should the local scaling behavior be considered informative beyond this constrained setup?"
+      ],
+      "decision": "Borderline Accept"
+    },
+    {
+      "reviewer": "Reviewer 2",
+      "role": "novelty",
+      "scores": {
+        "novelty": 5,
+        "technical_quality": 6,
+        "empirical_evaluation": 8,
+        "clarity": 7,
+        "significance": 5,
+        "reproducibility": 7,
+        "overall": 4,
+        "confidence": 3
+      },
+      "summary": "This is a careful controlled evaluation paper with modest novelty and better empirical support than a single-point note. Its main value is disciplined evidence, clear ablations, and scope control rather than architectural invention.",
+      "strengths": [
+        "The paper is disciplined about not overselling novelty.",
+        "The question is clear and the comparison is easy to understand.",
+        "The expanded scaling sweep makes the benchmark observation more substantial than a single-point anecdote."
+      ],
+      "weaknesses": [
+        "Novelty is limited; the paper is primarily an evaluation note.",
+        "The contribution is closer to a careful benchmark observation than a new modeling idea.",
+        "The evidence may be too narrow for a strong conference acceptance without broader validation."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Why should the local scaling behavior be considered informative beyond this constrained setup?"
+      ],
+      "decision": "Borderline Reject"
+    },
+    {
+      "reviewer": "Reviewer 3",
+      "role": "impact",
+      "scores": {
+        "novelty": 5,
+        "technical_quality": 6,
+        "empirical_evaluation": 8,
+        "clarity": 7,
+        "significance": 5,
+        "reproducibility": 7,
+        "overall": 6,
+        "confidence": 3
+      },
+      "summary": "This is a careful controlled evaluation paper with modest novelty and better empirical support than a single-point note. Its main value is disciplined evidence, clear ablations, and scope control rather than architectural invention.",
+      "strengths": [
+        "The paper asks a practically relevant question about when regional refinement helps.",
+        "Extreme-event error is included, which is more meaningful than average-only reporting.",
+        "The added variable-wise check helps show the effect is not confined to one aggregate metric.",
+        "The disjoint same-source slice gives at least one direct test of sensitivity to seasonal shift."
+      ],
+      "weaknesses": [
+        "The practical impact is hard to judge from a small local subset.",
+        "Because the execution path is fallback-based, the result may not transfer directly to deployment decisions."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Why should the local scaling behavior be considered informative beyond this constrained setup?"
+      ],
+      "decision": "Borderline Accept"
+    },
+    {
+      "reviewer": "Reviewer 4",
+      "role": "writing",
+      "scores": {
+        "novelty": 5,
+        "technical_quality": 6,
+        "empirical_evaluation": 8,
+        "clarity": 7,
+        "significance": 5,
+        "reproducibility": 7,
+        "overall": 7,
+        "confidence": 4
+      },
+      "summary": "This is a careful controlled evaluation paper with modest novelty and better empirical support than a single-point note. Its main value is disciplined evidence, clear ablations, and scope control rather than architectural invention.",
+      "strengths": [
+        "The scope is clearly constrained and the paper repeatedly states what it does not claim.",
+        "Figures and table communicate the main pattern compactly.",
+        "The data-scaling story is clearer now that the paper includes a five-point sweep."
+      ],
+      "weaknesses": [
+        "The title and framing must remain carefully limited to controlled local evaluation.",
+        "The paper should foreground the fallback execution path very early to avoid confusion."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Why should the local scaling behavior be considered informative beyond this constrained setup?"
+      ],
+      "decision": "Borderline Accept"
+    }
+  ],
+  "meta_review": {
+    "average_overall": 6.0,
+    "consensus_strengths": [
+      "The paper is unusually disciplined about limiting claims to what the evidence supports.",
+      "The full-versus-coarse comparison is easy to interpret.",
+      "Seed aggregation, a five-point scaling sweep, and extreme-event reporting improve empirical credibility.",
+      "The added runtime-aware medium-scale validation reduces the concern that the result only exists at tiny throughput.",
+      "The paper is willing to report a mixed cross-slice outcome instead of hiding it, which improves trust."
+    ],
+    "consensus_weaknesses": [
+      "Novelty is modest and closer to careful benchmarking than to a new method.",
+      "The empirical evidence is still narrow: a minimal real subset, local scaling fractions, a repeated-source medium-scale check, a single disjoint same-source slice, and a fallback execution path.",
+      "The missing official DGL-stack reproduction will likely worry reviewers."
+    ],
+    "top_revision_priorities": [
+      "Make the fallback execution path explicit in the title, abstract, and setup.",
+      "Emphasize that the paper is a local controlled evaluation note, not a full benchmark reproduction.",
+      "Keep the contribution language evidence-based and centered on what the scaling sweep actually shows."
+    ],
+    "acceptance_risk": "Borderline / weak accept, with improved odds if the narrow local-scaling scope is seen as a feature rather than a bug and the medium-scale plus cross-slice checks are viewed as meaningful robustness support."
+  }
+}

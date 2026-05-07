@@ -1,0 +1,460 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Boadilla}
+\useinnertheme{rectangles}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,shapes.misc,calc}
+
+\definecolor{DeckNavy}{HTML}{12304A}
+\definecolor{DeckBlue}{HTML}{1F5A7A}
+\definecolor{DeckTeal}{HTML}{2A7F83}
+\definecolor{DeckSlate}{HTML}{4F6272}
+\definecolor{DeckSoft}{HTML}{EEF4F7}
+\definecolor{DeckGreen}{HTML}{2E7D32}
+\definecolor{DeckAmber}{HTML}{B26A00}
+\definecolor{DeckRed}{HTML}{A63D40}
+
+\setbeamercolor{normal text}{fg=DeckNavy,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=DeckNavy}
+\setbeamercolor{title}{fg=white,bg=DeckNavy}
+\setbeamercolor{subtitle}{fg=DeckSoft}
+\setbeamercolor{author}{fg=DeckSoft}
+\setbeamercolor{date}{fg=DeckSoft}
+\setbeamercolor{structure}{fg=DeckBlue}
+\setbeamercolor{block title}{fg=white,bg=DeckBlue}
+\setbeamercolor{block body}{fg=DeckNavy,bg=DeckSoft}
+\setbeamercolor{block title alerted}{fg=white,bg=DeckTeal}
+\setbeamercolor{block body alerted}{fg=DeckNavy,bg=DeckSoft}
+\setbeamercolor{block title example}{fg=white,bg=DeckSlate}
+\setbeamercolor{block body example}{fg=DeckNavy,bg=DeckSoft}
+\setbeamercolor{section in toc}{fg=DeckNavy}
+\setbeamerfont{title}{series=\bfseries,size=\LARGE}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{block title}{series=\bfseries}
+
+\setbeamertemplate{frametitle}{
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.2ex,dp=1.2ex,leftskip=0.7cm,rightskip=0.3cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}
+}
+
+\setbeamertemplate{footline}{
+  \leavevmode
+  \hbox{
+    \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.8ex,dp=1.1ex,leftskip=0.7cm]{author in head/foot}
+      \color{DeckSlate}\scriptsize OneForecast evaluation update
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.8ex,dp=1.1ex,rightskip=0.7cm plus 1fil]{date in head/foot}
+      \color{DeckSlate}\scriptsize \insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}
+  }
+}
+
+\title{A Controlled Study of Metric-Dependent Behavior in Regional vs.\ Coarse Forecasting under Distribution Shift}
+\subtitle{Paper overview, executed evidence, benchmark feasibility, and next steps}
+\author{Research Progress Presentation}
+\date{April 2026}
+
+\newcommand{\good}[1]{\textcolor{DeckGreen}{#1}}
+\newcommand{\caution}[1]{\textcolor{DeckAmber}{#1}}
+\newcommand{\risk}[1]{\textcolor{DeckRed}{#1}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0.25em}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[DeckNavy] (current page.south west) rectangle (current page.north east);
+    \fill[DeckTeal] ([xshift=-1.6cm,yshift=1.0cm]current page.south east) circle [radius=2.8cm];
+    \fill[DeckBlue] ([xshift=-1.2cm,yshift=-0.6cm]current page.north east) circle [radius=2.4cm];
+  \end{tikzpicture}
+  \vspace{1.0cm}
+  {\usebeamerfont{title}\color{white}\inserttitle\par}
+  \vspace{0.5cm}
+  {\large\color{DeckSoft}\insertsubtitle\par}
+  \vspace{1.1cm}
+  {\normalsize\color{DeckSoft}\insertauthor\par}
+  \vspace{0.15cm}
+  {\normalsize\color{DeckSoft}\insertdate\par}
+  \vfill
+  {\small\color{DeckSoft}Prepared for supervisor update}
+\end{frame}
+
+\begin{frame}{Evaluation Question}
+\begin{columns}[T,onlytextwidth]
+\column{0.58\textwidth}
+\begin{block}{What we are testing}
+\begin{itemize}\tightlist
+\item OneForecast couples a global forecast with an optional regional refinement path.
+\item The comparison of interest is \textbf{full regional refinement} versus \textbf{coarse upsampling}.
+\item The paper asks whether gains appear in \textbf{aggregate RMSE}, \textbf{extreme-event RMSE}, or both.
+\item The framing is an \textbf{evaluation study}, not a new-method paper.
+\end{itemize}
+\end{block}
+
+\column{0.38\textwidth}
+\begin{exampleblock}{Compared modes}
+\begin{itemize}\tightlist
+\item \textbf{Full}: global forecast + NNG refinement
+\item \textbf{Coarse}: global forecast + direct upsampling
+\item Matched across fractions, seeds, metrics, and shift settings
+\end{itemize}
+\end{exampleblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}{System View}
+\centering
+\begin{tikzpicture}[
+  node distance=0.75cm and 0.9cm,
+  io/.style={draw=DeckBlue, rounded corners=3pt, fill=DeckSoft, minimum width=2.8cm, minimum height=0.95cm, align=center},
+  proc/.style={draw=DeckNavy, rounded corners=3pt, fill=white, minimum width=3.0cm, minimum height=1.0cm, align=center},
+  branch/.style={draw=DeckTeal, diamond, aspect=2.2, fill=DeckSoft, align=center, inner sep=1.2pt},
+  outputbox/.style={draw=DeckSlate, rounded corners=3pt, fill=DeckSoft, minimum width=2.8cm, minimum height=0.95cm, align=center},
+  line/.style={-Latex, thick, draw=DeckSlate}
+]
+\node[io] (globalin) {Global input\\$(T,69,121,240)$};
+\node[io, below=of globalin] (regionalin) {Regional input\\$(T,69,336,1416)$};
+\node[proc, right=1.3cm of globalin] (globalmodel) {OneForecast global model\\autoregressive rollout};
+\node[branch, right=1.6cm of globalmodel] (branch) {Regional\\path?};
+\node[proc, above right=0.7cm and 0.9cm of branch] (full) {Full mode\\NNG refinement};
+\node[proc, below right=0.7cm and 0.9cm of branch] (coarse) {Coarse mode\\bilinear upsample};
+\node[outputbox, right=1.2cm of full] (fullout) {Regional prediction\\full path};
+\node[outputbox, right=1.2cm of coarse] (coarseout) {Regional prediction\\coarse path};
+\node[outputbox, below=1.1cm of branch, minimum width=4.1cm] (metrics) {Outputs: aggregate RMSE, extreme-event RMSE, runtime, peak memory};
+
+\draw[line] (globalin) -- (globalmodel);
+\draw[line] (regionalin.east) -| ($(branch.south)+(0,-0.18)$);
+\draw[line] (globalmodel) -- (branch);
+\draw[line] (branch) -- (full);
+\draw[line] (branch) -- (coarse);
+\draw[line] (full) -- (fullout);
+\draw[line] (coarse) -- (coarseout);
+\draw[line] (fullout.south) |- (metrics.east);
+\draw[line] (coarseout.south) |- (metrics.east);
+\end{tikzpicture}
+
+\vspace{0.35cm}
+{\small The comparison is controlled so that only the regional treatment changes.}
+\end{frame}
+
+\begin{frame}{Evidence Ladder}
+\begin{block}{How the claim is de-risked}
+\begin{enumerate}\tightlist
+\item \textbf{Controlled subset}: primary scientific comparison across five fractions and three seeds.
+\item \textbf{DGL validation}: checks whether the ordering survives the official implementation path.
+\item \textbf{Official global GPU benchmark}: verifies that the released checkpoint and global assets run correctly on this machine.
+\item \textbf{Regional proxy feasibility}: makes the regional path locally runnable end to end.
+\item \textbf{Long regional runs}: intended to replace runtime estimates with exact measured cost.
+\end{enumerate}
+\end{block}
+
+\begin{alertblock}{Message}
+The study is strongest when presented as disciplined evidence accumulation rather than a single benchmark claim.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Protocol and Scope}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{block}{Primary controlled subset}
+\begin{itemize}\tightlist
+\item Global tensor: $(24,69,121,240)$
+\item Regional tensor: $(24,69,336,1416)$
+\item Fractions: 10\%, 25\%, 50\%, 75\%, 100\%
+\item Seeds: 0, 1, 2
+\end{itemize}
+\end{block}
+
+\begin{exampleblock}{Metrics}
+\begin{itemize}\tightlist
+\item Aggregate RMSE
+\item Extreme-event RMSE
+\item Runtime and peak GPU memory
+\end{itemize}
+\end{exampleblock}
+
+\column{0.48\textwidth}
+\begin{block}{Executed supporting checks}
+\begin{itemize}\tightlist
+\item Cross-slice seasonal shift
+\item Per-variable RMSE slice
+\item Official DGL validation at 10\%, seed 0
+\item Official global GPU benchmark
+\item Regional proxy feasibility run
+\end{itemize}
+\end{block}
+
+\begin{exampleblock}{Framing boundaries}
+\begin{itemize}\tightlist
+\item Controlled local evaluation
+\item Metric-dependent behavior under shift
+\item No claim of official regional benchmark completion
+\item Proxy evidence used for feasibility and runtime only
+\end{itemize}
+\end{exampleblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}[shrink=4]{Main Controlled Results}
+\small
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Fraction / mode} & \textbf{Aggregate RMSE} & \textbf{Extreme-event RMSE} \\
+\midrule
+10\% Full   & $3.654 \pm 0.372$ & $8.074 \pm 0.563$ \\
+10\% Coarse & $4.489 \pm 0.544$ & $9.029 \pm 0.777$ \\
+25\% Full   & $3.901 \pm 0.370$ & $8.676 \pm 0.568$ \\
+25\% Coarse & $4.630 \pm 0.481$ & $9.618 \pm 0.725$ \\
+50\% Full   & $3.720 \pm 0.341$ & $8.488 \pm 0.534$ \\
+50\% Coarse & $4.329 \pm 0.419$ & $9.299 \pm 0.680$ \\
+75\% Full   & $3.589 \pm 0.221$ & $8.391 \pm 0.498$ \\
+75\% Coarse & $3.927 \pm 0.278$ & $8.997 \pm 0.626$ \\
+100\% Full  & $3.682 \pm 0.114$ & $8.444 \pm 0.370$ \\
+100\% Coarse& $3.811 \pm 0.128$ & $8.843 \pm 0.504$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.35cm}
+\begin{alertblock}{Core finding}
+\textbf{Full beats coarse at every fraction} on the controlled subset, and the advantage is larger for extreme-event error than for aggregate error.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[shrink=3]{Scaling Behavior and Stability}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.29\textheight,keepaspectratio]{figs/rmse_vs_data_fraction.pdf}
+
+\column{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.29\textheight,keepaspectratio]{figs/extreme_error_vs_data_fraction.pdf}
+\end{columns}
+
+\vspace{0.25cm}
+\begin{columns}[T,onlytextwidth]
+\column{0.59\textwidth}
+\begin{itemize}\tightlist
+\item Relative RMSE gain narrows from \textbf{18.59\%} at 10\% to \textbf{3.36\%} at 100\%.
+\item Relative extreme-event gain narrows from \textbf{10.58\%} to \textbf{4.52\%}.
+\item The signal is strongest in the low-data regime.
+\item Full is also more stable across seeds at every fraction.
+\end{itemize}
+
+\column{0.37\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.21\textheight,keepaspectratio]{figs/stability_rmse_std.pdf}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Distribution Shift Result}
+\begin{columns}[T,onlytextwidth]
+\column{0.50\textwidth}
+\begin{block}{Cross-slice seasonal shift}
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Mode} & \textbf{Aggregate RMSE} & \textbf{Extreme-event RMSE} \\
+\midrule
+Full   & 5.149 & \good{10.699} \\
+Coarse & \good{4.906} & 13.002 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+\raggedright
+Setup: 25\% data fraction, seed 0.
+\end{block}
+
+\column{0.46\textwidth}
+\begin{alertblock}{Interpretation}
+Under shift, \textbf{coarse is better on average error} but \textbf{full is better on extreme-event error}. The ranking depends on which metric matters.
+\end{alertblock}
+
+\begin{exampleblock}{Why this matters}
+\begin{itemize}\tightlist
+\item Coarse upsampling preserves smooth large-scale averages.
+\item Regional refinement helps more on localized difficult cases.
+\item Aggregate and tail-oriented metrics can legitimately disagree.
+\end{itemize}
+\end{exampleblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Implementation Check: Official DGL Stack}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{0.58\textwidth}
+\centering
+\begin{tabular}{llcc}
+\toprule
+\textbf{Stack} & \textbf{Mode} & \textbf{Agg. RMSE} & \textbf{Ext. RMSE} \\
+\midrule
+Fallback & Full   & 3.161 & 7.456 \\
+Fallback & Coarse & 4.702 & 9.332 \\
+DGL      & Full   & 3.568 & 7.119 \\
+DGL      & Coarse & 4.307 & 8.806 \\
+\bottomrule
+\end{tabular}
+
+\column{0.38\textwidth}
+\begin{block}{Takeaway}
+The exact effect size changes, but the ordering is preserved under the official stack. The main local result is therefore \textbf{not just a fallback artifact}.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Official Global Benchmark on GPU}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{block}{Executed official path}
+\begin{itemize}\tightlist
+\item Official global checkpoint
+\item Official global `2020.h5` split
+\item Official normalization statistics
+\item GPU execution on RTX A6000
+\end{itemize}
+\end{block}
+
+\begin{exampleblock}{Why this matters}
+\begin{itemize}\tightlist
+\item Confirms official assets load correctly
+\item Validates the DGL GPU path on this machine
+\item Anchors the study in a realistic benchmark environment
+\end{itemize}
+\end{exampleblock}
+
+\column{0.48\textwidth}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Max ICs} & \textbf{Agg.} & \textbf{Ext.} & \textbf{Runtime (s)} & \textbf{Peak MB} \\
+\midrule
+8  & 232.76 & 733.49 & 227.79 & 2638 \\
+32 & 213.32 & 671.99 & 866.77 & 2638 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.35cm}
+\begin{alertblock}{Boundary}
+This validates the official global path, but by itself it does \textbf{not} answer the regional full-vs-coarse comparison.
+\end{alertblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Regional Proxy Feasibility and Runtime}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{block}{Proxy benchmark behavior}
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Mode} & \textbf{Aggregate RMSE} & \textbf{Extreme-event RMSE} \\
+\midrule
+Full   & 150.869 & \good{421.321} \\
+Coarse & \good{148.558} & 433.787 \\
+\bottomrule
+\end{tabular}
+\end{block}
+
+\begin{alertblock}{Interpretation}
+The proxy shows the same metric split: coarse is slightly better on aggregate error, while full is better on extreme-event error.
+\end{alertblock}
+
+\column{0.48\textwidth}
+\begin{block}{Runtime / cost}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Mode} & \textbf{Wall / IC (s)} & \textbf{Peak MB} & \textbf{Est. full run (h)} \\
+\midrule
+Full   & 66.78 & 2656 & 26.30 \\
+Coarse & 60.42 & 2638 & 23.80 \\
+\bottomrule
+\end{tabular}
+\end{block}
+
+\begin{exampleblock}{Current bottleneck}
+The released implementation enforces \texttt{batch size = 1}, so the limiting factor is \textbf{sequential throughput}, not GPU memory.
+\end{exampleblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Status and Next Steps}
+\begin{columns}[T,onlytextwidth]
+\column{0.50\textwidth}
+\begin{block}{Completed}
+\begin{itemize}\tightlist
+\item Controlled subset pipeline
+\item Scaling sweep and seed robustness
+\item Cross-slice shift analysis
+\item DGL preservation check
+\item Official global GPU benchmark
+\item Regional proxy feasibility study
+\end{itemize}
+\end{block}
+
+\begin{exampleblock}{Ongoing}
+Resume-enabled long regional runs are intended to replace runtime estimates with exact full-length measurements.
+\end{exampleblock}
+
+\column{0.46\textwidth}
+\begin{block}{Next decisions}
+\begin{enumerate}\tightlist
+\item Finish the full long-run path
+\item Run the coarse long-run path
+\item Update paper tables with exact runtime evidence
+\item Reassess reviewer-facing claims
+\item Replace proxy path only if official regional assets become available
+\end{enumerate}
+\end{block}
+
+\begin{alertblock}{Important limitation}
+Long runs improve runtime evidence, but they do \textbf{not} solve the missing official regional asset gap.
+\end{alertblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Takeaways}
+\begin{block}{What the deck should leave the audience with}
+\begin{itemize}\tightlist
+\item The strongest claim is \textbf{metric-dependent behavior}, not ``full is always better.''
+\item On the controlled subset, full regional modeling consistently outperforms coarse upsampling.
+\item Under distribution shift, aggregate RMSE and extreme-event RMSE can disagree.
+\item The official DGL and official global GPU paths are now validated.
+\item The regional benchmark is locally runnable, but the practical bottleneck is throughput and missing official regional assets.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Key References}
+\small
+\begin{itemize}\tightlist
+\item Gao et al., \emph{OneForecast: A Universal Framework for Global and Regional Earth System Forecasting}, 2025.
+\item Lam et al., \emph{GraphCast}, \emph{Science}, 2023.
+\item Bi et al., \emph{Pangu-Weather}, \emph{Nature}, 2023.
+\item Rasp et al., \emph{WeatherBench}, \emph{JAMES}, 2020.
+\item Wilkinson et al., \emph{WeatherBench 2}, 2023.
+\end{itemize}
+\end{frame}
+
+\end{document}

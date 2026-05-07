@@ -1,0 +1,54 @@
+{
+  "experiment": "weatherbench2_aux_metric_sensitivity",
+  "input_h5": "/home2/neurips26/paper1_benchmark/data/era5_real_slices/denver_winter_real.h5",
+  "channels": {
+    "65": "u10",
+    "68": "msl"
+  },
+  "horizon_steps": 1,
+  "tail_quantile": 0.9,
+  "blur_kernel": 3,
+  "blur_passes": 1,
+  "num_forecasts": 59,
+  "grid_shape": [
+    121,
+    240
+  ],
+  "tail_fraction_observed": 0.1,
+  "models": [
+    {
+      "name": "persistence",
+      "aggregate_rmse": 227.37669008555582,
+      "extreme_event_rmse": 294.3080883646289,
+      "per_channel_rmse": {
+        "u10": 2.3046897337897168,
+        "msl": 321.5509396561556
+      },
+      "per_channel_extreme_event_rmse": {
+        "u10": 4.391027428172549,
+        "msl": 416.19132695409377
+      }
+    },
+    {
+      "name": "blurred_persistence",
+      "aggregate_rmse": 226.98590568675016,
+      "extreme_event_rmse": 294.2663950408175,
+      "per_channel_rmse": {
+        "u10": 2.2764952308631066,
+        "msl": 320.9984740311585
+      },
+      "per_channel_extreme_event_rmse": {
+        "u10": 4.360356363445849,
+        "msl": 416.13268291858634
+      }
+    }
+  ],
+  "comparison": {
+    "aggregate_rmse_delta_persistence_minus_blurred": 0.39078439880566407,
+    "extreme_event_rmse_delta_persistence_minus_blurred": 0.04169332381138702,
+    "aggregate_winner": "blurred_persistence",
+    "extreme_event_winner": "blurred_persistence",
+    "metric_sensitive_divergence": false
+  },
+  "notes": "Auxiliary WeatherBench 2 global-only check. This output is intended to test metric sensitivity in a benchmark-complete public setting, not to reproduce the OneForecast regional benchmark."
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "metric_rank/v1",
+  "models": [
+    "persistence",
+    "ecmwf",
+    "graphcast",
+    "panguweather",
+    "fourcastnetv2"
+  ],
+  "metric_names": [
+    "rmse",
+    "sdiv",
+    "sres"
+  ],
+  "rows": [
+    {
+      "model": "persistence",
+      "rmse": 13983707.245427577,
+      "sdiv": 0.020352579402393947,
+      "sres": 0.010898008245760805
+    },
+    {
+      "model": "ecmwf",
+      "rmse": 25.303607650185317,
+      "sdiv": 0.021313548666975227,
+      "sres": 0.022771655585531667
+    },
+    {
+      "model": "graphcast",
+      "rmse": 19.57973669377533,
+      "sdiv": 0.07767125990099305,
+      "sres": 0.04215849137283014
+    },
+    {
+      "model": "panguweather",
+      "rmse": 23.74333033234408,
+      "sdiv": 0.08548184517175551,
+      "sres": 0.05288504007192636
+    },
+    {
+      "model": "fourcastnetv2",
+      "rmse": 28.33340721932747,
+      "sdiv": 0.08321043239905546,
+      "sres": 0.057021408224114924
+    }
+  ],
+  "rank_matrix": {
+    "metrics": [
+      "rmse",
+      "sdiv",
+      "sres"
+    ],
+    "matrix": [
+      [
+        1.0,
+        -0.5,
+        -0.3
+      ],
+      [
+        -0.5,
+        1.0,
+        0.9
+      ],
+      [
+        -0.3,
+        0.9,
+        1.0
+      ]
+    ],
+    "winners": {
+      "rmse": "graphcast",
+      "sdiv": "persistence",
+      "sres": "persistence"
+    },
+    "ranking_divergences": [
+      {
+        "metric_a": "rmse",
+        "winner_a": "graphcast",
+        "metric_b": "sdiv",
+        "winner_b": "persistence",
+        "spearman": -0.5
+      },
+      {
+        "metric_a": "rmse",
+        "winner_a": "graphcast",
+        "metric_b": "sres",
+        "winner_b": "persistence",
+        "spearman": -0.3
+      }
+    ],
+    "n_models": 5
+  }
+}

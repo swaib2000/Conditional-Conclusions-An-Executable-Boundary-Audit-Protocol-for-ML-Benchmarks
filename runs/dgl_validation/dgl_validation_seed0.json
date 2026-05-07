@@ -1,0 +1,96 @@
+{
+  "baseline": {
+    "compute": {
+      "ablation_mode": "coarse_upsample",
+      "avg_step_time_sec": 12.983113765716553,
+      "max_memory_mb": 0.0,
+      "num_timed_steps": 3
+    },
+    "label": "coarse_upsample_dgl",
+    "metrics": {
+      "extreme_fraction": 0.1,
+      "extreme_mae": 8.724855769880945,
+      "extreme_mse": 77.54831256365976,
+      "extreme_rmse": 8.806151972550767,
+      "extreme_threshold": 7.49743824005127,
+      "mse": 18.552529127648214,
+      "per_channel_mse": [
+        22.60942272357619,
+        14.495635531720236
+      ],
+      "per_horizon_mse": [
+        0.0,
+        37.10505825529643
+      ],
+      "per_init_mse": [
+        16.35727472029919,
+        19.700522233324016,
+        19.59979042932143
+      ],
+      "rmse": 4.307264692081067
+    },
+    "results_path": "exp/OneForecast/20241008-171138/NNG/1_steps_finetune/results_nng_coarse_upsample.h5"
+  },
+  "comparison": {
+    "best_horizons": [
+      1,
+      0
+    ],
+    "delta_extreme_rmse_vs_baseline": -1.687515854948269,
+    "delta_mse_vs_baseline": -5.819476695977874,
+    "delta_rmse_vs_baseline": -0.7389244011796601,
+    "horizon_delta_mse": [
+      0.0,
+      -11.638953391955749
+    ],
+    "init_delta_mse": [
+      -5.71513412424949,
+      -5.75393869950692,
+      -5.989357264177206
+    ],
+    "win_rate_vs_baseline_by_horizon": 0.5,
+    "win_rate_vs_baseline_by_init": 1.0,
+    "worst_horizons": [
+      0,
+      1
+    ]
+  },
+  "compute": {
+    "ablation_mode": "full",
+    "avg_step_time_sec": 15.112284580866495,
+    "max_memory_mb": 0.0,
+    "num_timed_steps": 3
+  },
+  "extreme_quantile": 0.9,
+  "extreme_source": "error",
+  "label": "full_dgl",
+  "metrics": {
+    "extreme_fraction": 0.1,
+    "extreme_mae": 7.081052510392059,
+    "extreme_mse": 50.674980174834765,
+    "extreme_rmse": 7.118636117602498,
+    "extreme_threshold": 6.355987834930421,
+    "mse": 12.73305243167034,
+    "per_channel_mse": [
+      16.723220249805053,
+      8.74288461353563
+    ],
+    "per_horizon_mse": [
+      0.0,
+      25.46610486334068
+    ],
+    "per_init_mse": [
+      10.642140596049702,
+      13.946583533817096,
+      13.610433165144224
+    ],
+    "rmse": 3.568340290901407
+  },
+  "results_path": "exp/OneForecast/20241008-171138/NNG/1_steps_finetune/results_nng.h5",
+  "slice": {
+    "horizon_end": null,
+    "horizon_start": 0,
+    "init_end": null,
+    "init_start": 0
+  }
+}

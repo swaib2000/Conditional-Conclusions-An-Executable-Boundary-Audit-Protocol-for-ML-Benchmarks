@@ -1,0 +1,55 @@
+benchmark:
+  name: NeuralGCM (deterministic, 240x121 conservative)
+  version: "2020-240x121_equiangular_with_poles_conservative"
+  homepage: "https://google-research.github.io/neuralgcm/"
+  license: "Apache-2.0 (model code); ECMWF Open Data terms (ERA5 truth)"
+
+repo_root: "."
+
+# ---------------------------------------------------------------------------- #
+# Public asset boundary -- all assets fully public.                             #
+# ---------------------------------------------------------------------------- #
+assets:
+  - name: era5_truth_240x121
+    role: test_data
+    availability: public
+    location: "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    notes: "Public WB2 ARCO ERA5 mirror at 240x121 conservative grid."
+  - name: neuralgcm_deterministic_2020
+    role: forecast_outputs
+    availability: public
+    location: "gs://weatherbench2/datasets/neuralgcm_deterministic/2020-240x121_equiangular_with_poles_conservative.zarr"
+    notes: "Public NeuralGCM 2020 deterministic forecasts on the 240x121 conservative grid."
+  - name: era5_climatology
+    role: normalization
+    availability: public
+    location: "gs://weatherbench2/datasets/era5-hourly-climatology/1990-2019_6h_240x121_equiangular_with_poles_conservative.zarr"
+
+slice_evidence: []
+
+# ---------------------------------------------------------------------------- #
+# Claim ladder.                                                                #
+# ---------------------------------------------------------------------------- #
+claims:
+  - claim_id: L0-neuralgcm-public-runnable
+    level: 0
+    statement: "NeuralGCM deterministic forecasts at 240x121 are publicly readable from the WB2 GCS bucket."
+    required_evidence:
+      - boundary_audit/specs/neuralgcm.yaml
+    metric_family: deterministic
+    slice_provenance: [official_split]
+
+  - claim_id: L3-neuralgcm-metric-sensitive
+    level: 3
+    statement: "On NeuralGCM-deterministic forecasts at lead = 6h, aggregate and tail RMSE rank similarly relative to a foundation-model panel; the metric flip emerges at longer leads."
+    required_evidence:
+      - runs/expanded_model_panel/expanded_model_panel_summary.json
+    metric_family: tail
+    slice_provenance: [official_split]
+
+# ---------------------------------------------------------------------------- #
+# Metric-rank evidence (filled by build_audit_artifacts.py)                    #
+# ---------------------------------------------------------------------------- #
+metric_rank_evidence:
+  source: runs/audits/neuralgcm_metric_rank.json
+  note: "Populated post-hoc when the panel pull is run with NeuralGCM included."

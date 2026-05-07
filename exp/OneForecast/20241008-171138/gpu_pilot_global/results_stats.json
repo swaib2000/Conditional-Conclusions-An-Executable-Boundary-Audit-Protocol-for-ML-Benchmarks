@@ -1,0 +1,11 @@
+{
+  "avg_step_time_sec": 0.5972425699234009,
+  "checkpoint_path": "runs/official_global_assets/best_ckpt.tar",
+  "device": "cuda:0",
+  "max_memory_mb": 2638.1396484375,
+  "num_initial_conditions": 1,
+  "num_timed_steps": 40,
+  "prediction_length": 41,
+  "seed": 0,
+  "test_data_path": "runs/official_global_assets"
+}

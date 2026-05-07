@@ -1,0 +1,154 @@
+{
+  "paper": "main.tex",
+  "round_dir": "reviews/round1",
+  "stats": {
+    "has_limitations": true,
+    "has_results_table": true,
+    "has_real_10": true,
+    "has_real_25": true,
+    "mentions_fallback": true,
+    "mentions_not_sota": true,
+    "mentions_three_seeds": true,
+    "mentions_small_subset": true
+  },
+  "reviews": [
+    {
+      "reviewer": "Reviewer 1",
+      "role": "empirical",
+      "scores": {
+        "novelty": 3,
+        "technical_quality": 6,
+        "empirical_evaluation": 5,
+        "clarity": 6,
+        "significance": 4,
+        "reproducibility": 7,
+        "overall": 6,
+        "confidence": 4
+      },
+      "summary": "This is a careful controlled evaluation paper with narrow empirical scope. Its main value is clarity and scope discipline rather than novelty.",
+      "strengths": [
+        "Includes a direct controlled ablation between full regional modeling and coarse upsampling.",
+        "Reports repeated-seed evidence for the real-data 10% and 25% settings.",
+        "Discusses limitations instead of hiding missing benchmark components."
+      ],
+      "weaknesses": [
+        "The empirical scope is narrow: only a minimal real subset and two real-data fractions.",
+        "No official pretrained checkpoint reproduction is available.",
+        "The executed path uses a fallback implementation rather than the original DGL stack."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Why should the 10% and 25% subset behavior be considered informative beyond this local setup?"
+      ],
+      "decision": "Borderline Accept"
+    },
+    {
+      "reviewer": "Reviewer 2",
+      "role": "novelty",
+      "scores": {
+        "novelty": 3,
+        "technical_quality": 6,
+        "empirical_evaluation": 5,
+        "clarity": 6,
+        "significance": 4,
+        "reproducibility": 7,
+        "overall": 4,
+        "confidence": 3
+      },
+      "summary": "This is a careful controlled evaluation paper with narrow empirical scope. Its main value is clarity and scope discipline rather than novelty.",
+      "strengths": [
+        "The paper is disciplined about not overselling novelty.",
+        "The question is clear and the comparison is easy to understand."
+      ],
+      "weaknesses": [
+        "Novelty is limited; the paper is primarily an evaluation note.",
+        "The contribution is closer to a careful benchmark observation than a new modeling idea.",
+        "The evidence may be too narrow for a strong conference acceptance without broader validation."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Why should the 10% and 25% subset behavior be considered informative beyond this local setup?"
+      ],
+      "decision": "Borderline Reject"
+    },
+    {
+      "reviewer": "Reviewer 3",
+      "role": "impact",
+      "scores": {
+        "novelty": 3,
+        "technical_quality": 6,
+        "empirical_evaluation": 5,
+        "clarity": 6,
+        "significance": 4,
+        "reproducibility": 7,
+        "overall": 5,
+        "confidence": 3
+      },
+      "summary": "This is a careful controlled evaluation paper with narrow empirical scope. Its main value is clarity and scope discipline rather than novelty.",
+      "strengths": [
+        "The paper asks a practically relevant question about when regional refinement helps.",
+        "Extreme-event error is included, which is more meaningful than average-only reporting."
+      ],
+      "weaknesses": [
+        "The practical impact is hard to judge from a small local subset.",
+        "Because the execution path is fallback-based, the result may not transfer directly to deployment decisions."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Why should the 10% and 25% subset behavior be considered informative beyond this local setup?"
+      ],
+      "decision": "Borderline Reject"
+    },
+    {
+      "reviewer": "Reviewer 4",
+      "role": "writing",
+      "scores": {
+        "novelty": 3,
+        "technical_quality": 6,
+        "empirical_evaluation": 5,
+        "clarity": 6,
+        "significance": 4,
+        "reproducibility": 7,
+        "overall": 6,
+        "confidence": 4
+      },
+      "summary": "This is a careful controlled evaluation paper with narrow empirical scope. Its main value is clarity and scope discipline rather than novelty.",
+      "strengths": [
+        "The scope is clearly constrained and the paper repeatedly states what it does not claim.",
+        "Figures and table communicate the main pattern compactly."
+      ],
+      "weaknesses": [
+        "The title and framing must remain carefully limited to controlled local evaluation.",
+        "The paper should foreground the fallback execution path very early to avoid confusion."
+      ],
+      "questions": [
+        "How much should readers expect these results to transfer to the official DGL-based model stack?",
+        "Can the authors clarify which claims depend only on the real subset and which are infrastructure observations from smoke mode?",
+        "Why should the 10% and 25% subset behavior be considered informative beyond this local setup?"
+      ],
+      "decision": "Borderline Accept"
+    }
+  ],
+  "meta_review": {
+    "average_overall": 5.25,
+    "consensus_strengths": [
+      "The paper is unusually disciplined about limiting claims to what the evidence supports.",
+      "The full-versus-coarse comparison is easy to interpret.",
+      "Seed aggregation and extreme-event reporting improve empirical credibility."
+    ],
+    "consensus_weaknesses": [
+      "Novelty is modest and closer to careful benchmarking than to a new method.",
+      "The empirical evidence is narrow: a minimal real subset, two real-data fractions, and a fallback execution path.",
+      "The missing official DGL-stack reproduction will likely worry reviewers."
+    ],
+    "top_revision_priorities": [
+      "Make the fallback execution path explicit in the title, abstract, and setup.",
+      "Emphasize that the paper is a local controlled evaluation note, not a full benchmark reproduction.",
+      "Tighten the contribution language so the result reads as evidence-based rather than aspirational."
+    ],
+    "acceptance_risk": "Borderline / weak accept if the limitations are made impossible to miss; otherwise borderline reject."
+  }
+}

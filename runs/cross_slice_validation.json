@@ -1,0 +1,117 @@
+{
+  "baseline": {
+    "compute": {
+      "ablation_mode": "coarse_upsample",
+      "avg_step_time_sec": 0.0028084119160970054,
+      "max_memory_mb": 0.0,
+      "num_timed_steps": 6
+    },
+    "label": "coarse_upsample",
+    "metrics": {
+      "extreme_fraction": 0.1,
+      "extreme_mae": 12.737507706959905,
+      "extreme_mse": 169.0495793435769,
+      "extreme_rmse": 13.001906757994265,
+      "extreme_threshold": 9.115607213973998,
+      "mse": 24.069040909230434,
+      "per_channel_mse": [
+        5.717688840586053,
+        42.42039297787481
+      ],
+      "per_horizon_mse": [
+        0.0,
+        48.13808181846086
+      ],
+      "per_init_mse": [
+        46.807866946858155,
+        21.59190714393854,
+        21.40077921078522,
+        19.09438991523819,
+        17.56197723578453,
+        17.957325002777964
+      ],
+      "rmse": 4.906020883489025
+    },
+    "results_path": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/NNG/1_steps_finetune/results_nng_coarse_upsample.h5"
+  },
+  "comparison": {
+    "best_horizons": [
+      0,
+      1
+    ],
+    "delta_extreme_rmse_vs_baseline": -2.303226765274781,
+    "delta_mse_vs_baseline": 2.4436594444685973,
+    "delta_rmse_vs_baseline": 0.24302760663990686,
+    "horizon_delta_mse": [
+      0.0,
+      4.887318888937195
+    ],
+    "init_delta_mse": [
+      -29.618353588737463,
+      11.848336641401058,
+      6.061626748686649,
+      10.629544467666232,
+      9.357820101801675,
+      6.382982295993422
+    ],
+    "win_rate_vs_baseline_by_horizon": 0.0,
+    "win_rate_vs_baseline_by_init": 0.16666666666666666,
+    "worst_horizons": [
+      1,
+      0
+    ]
+  },
+  "compute": {
+    "ablation_mode": "full",
+    "avg_step_time_sec": 0.004036704699198405,
+    "max_memory_mb": 0.0,
+    "num_timed_steps": 6
+  },
+  "cross_slice_meta": {
+    "cross_abs_extreme_gain": 2.303226765274781,
+    "cross_abs_rmse_gain": -0.24302760663990686,
+    "cross_slice_window": "2024-07-01T00:00 to 2024-07-01T23:00",
+    "disjoint": true,
+    "original_window": "2024-01-01 to 2024-01-02",
+    "same_pipeline": true,
+    "shift_type": "seasonal_window",
+    "small_abs_extreme_gain": 1.8640343012849439,
+    "small_abs_rmse_gain": 1.3878164940399564,
+    "source": "Open-Meteo archive API, New York City"
+  },
+  "extreme_quantile": 0.9,
+  "extreme_source": "error",
+  "label": "full",
+  "metrics": {
+    "extreme_fraction": 0.1,
+    "extreme_mae": 10.595607118967893,
+    "extreme_mse": 114.46175358661617,
+    "extreme_rmse": 10.698679992719484,
+    "extreme_threshold": 9.220749209821223,
+    "mse": 26.51270035369903,
+    "per_channel_mse": [
+      31.73955969239538,
+      21.285841015002667
+    ],
+    "per_horizon_mse": [
+      0.0,
+      53.025400707398056
+    ],
+    "per_init_mse": [
+      17.189513358120692,
+      33.4402437853396,
+      27.46240595947187,
+      29.72393438290442,
+      26.919797337586203,
+      24.340307298771386
+    ],
+    "rmse": 5.149048490128932
+  },
+  "results_path": "/home2/neurips26/paper1_benchmark/exp/OneForecast/20241008-171138/NNG/1_steps_finetune/results_nng.h5",
+  "slice": {
+    "horizon_end": null,
+    "horizon_start": 0,
+    "init_end": null,
+    "init_start": 0
+  }
+}

@@ -477,29 +477,38 @@ logger = logging.getLogger(__name__)
 try:
     import nvfuser
     from nvfuser import DataType, FusionDefinition
+    HAS_NVFUSER = True
 except ImportError:
-    logger.error(
+    nvfuser = None
+    DataType = None
+    FusionDefinition = None
+    HAS_NVFUSER = False
+    logger.warning(
         "An error occured. Either nvfuser is not installed or the version is "
         "incompatible. Please retry after installing correct version of nvfuser. "
         "The new version of nvfuser should be available in PyTorch container version "
         ">= 23.10. "
         "https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/index.html. "
         "If using a source install method, please refer nvFuser repo for installation "
-        "guidelines https://github.com/NVIDIA/Fuser.",
+        "guidelines https://github.com/NVIDIA/Fuser. Continuing without nvfuser; "
+        "the DGL model path remains available for inference.",
     )
-    raise
 
-_torch_dtype_to_nvfuser = {
-    torch.double: DataType.Double,
-    torch.float: DataType.Float,
-    torch.half: DataType.Half,
-    torch.int: DataType.Int,
-    torch.int32: DataType.Int32,
-    torch.bool: DataType.Bool,
-    torch.bfloat16: DataType.BFloat16,
-    torch.cfloat: DataType.ComplexFloat,
-    torch.cdouble: DataType.ComplexDouble,
-}
+_torch_dtype_to_nvfuser = (
+    {
+        torch.double: DataType.Double,
+        torch.float: DataType.Float,
+        torch.half: DataType.Half,
+        torch.int: DataType.Int,
+        torch.int32: DataType.Int32,
+        torch.bool: DataType.Bool,
+        torch.bfloat16: DataType.BFloat16,
+        torch.cfloat: DataType.ComplexFloat,
+        torch.cdouble: DataType.ComplexDouble,
+    }
+    if HAS_NVFUSER
+    else {}
+)
 
 
 @functools.lru_cache(maxsize=None)

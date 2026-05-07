@@ -1,0 +1,4 @@
+avg_step_time_sec,extreme_mae,extreme_rmse,label,max_memory_mb,mse,rmse,win_rate_vs_baseline_by_horizon,win_rate_vs_baseline_by_init
+1.4219967544078826,371.19222643514206,421.3213225786962,official_regional_proxy_full_pilot,2656.212890625,22761.57377335548,150.86939309666317,,
+1.2698220610618591,373.7862183762041,433.7866127503895,official_regional_proxy_coarse_pilot,2638.359375,22069.36601964618,148.5576185176855,,
+,,-12.465290171693312,official_regional_proxy_full_pilot_minus_official_regional_proxy_coarse_pilot,,692.2077537093028,2.311774578977662,0.3170731707317073,0.0

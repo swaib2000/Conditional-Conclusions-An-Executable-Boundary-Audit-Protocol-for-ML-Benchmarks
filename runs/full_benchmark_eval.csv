@@ -1,0 +1,10 @@
+avg_step_time_sec,checkpoint,extreme_event_rmse,label,max_ics,mode,num_initial_conditions,peak_gpu_memory_mb,prediction_length,rmse,run_id,scope,seed,split,status,wall_clock_sec
+0.6372849829494953,official_global_best_ckpt,733.4856683863044,official_global_gpu_eval_8,8,,8,2638.1396484375,41,232.75743867417324,,,0,official_global_test_2020,done,227.79
+0.6158908706158399,official_global_best_ckpt,671.9880868342168,official_global_gpu_eval_32,32,,32,2638.1396484375,41,213.31707854106824,,,0,official_global_test_2020,done,866.77
+0.6158908706158399,official_global_best_ckpt,,official_global_full_run_estimate,1422,,1422,2638.1396484375,41,,,,0,official_global_test_2020,estimated_not_run,38517.091875
+1.4219967544078826,official_global_plus_official_regional_ckpt,421.3213225786962,regional_proxy_full_pilot,1,,1,2656.212890625,41,150.86939309666317,,,0,regional_proxy_from_official_global_2020,proxy_pilot_done,66.78
+1.2698220610618591,official_global_ckpt,433.7866127503895,regional_proxy_coarse_pilot,1,,1,2638.359375,41,148.5576185176855,,,0,regional_proxy_from_official_global_2020,proxy_pilot_done,60.42
+,official_global_plus_official_regional_ckpt,,regional_proxy_combined_full_run_estimate,1418,,1418,~2656,41,,,,0,regional_proxy_from_official_global_2020,proxy_estimated_not_run,180369.6
+0.670292,,389.116185,,,full,1420,2653.607422,,131.251943,official_regional_ckpt_long_run,regional_proxy_ckpt,0,,,
+0.557309,,381.627084,,,coarse_upsample,1420,2636.562500,,127.343073,official_regional_ckpt_long_run,regional_proxy_ckpt,0,,,
+0.112982,,7.489101,,,full_minus_coarse_upsample,1420,17.044922,,3.908870,official_regional_ckpt_long_run,regional_proxy_ckpt,0,,,

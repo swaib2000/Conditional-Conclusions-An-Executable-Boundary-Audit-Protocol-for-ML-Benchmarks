@@ -1,0 +1,2 @@
+label,mse,rmse,extreme_rmse,extreme_mae,avg_step_time_sec,max_memory_mb,num_initial_conditions
+official_global_gpu_eval_32,45504.175997296275,213.31707854106824,671.9880868342168,480.5987867487653,0.6158908706158399,2638.1396484375,32

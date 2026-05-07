@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""Audit-pipeline flowchart.
+"""Audit-pipeline flowchart (engine view).
 
-A single box-and-arrow diagram showing the runtime contract of the
-boundary audit driver: a YAML spec is consumed, on-disk evidence is
-checked at audit time, and a machine-readable claim-status JSON is
-emitted. The three downgrade triggers (missing file, hash mismatch,
-unparseable JSON) are drawn as labelled feedback edges from the
-"required evidence" check back into the claim-status output.
+The audit driver is drawn as a large container box; the three downgrade
+rules (missing file, hash mismatch, unparseable JSON) live INSIDE the
+driver as sub-components. This makes explicit that the rules are part
+of the driver's decision logic, not a separate stage. The diagram reads
+as a clean left-to-right pipeline:
 
-This figure exists to make the conceptual delta over static documentation
-artifacts (datasheets, model cards, REFORMS, Croissant) visible at a
-glance, in answer to R1's "what does this catch that a datasheet
-doesn't" question.
+    Spec  ->  Audit driver (with internal rules)  ->  Claim-status JSON
 
 Output: figs/audit_pipeline.{pdf,png}
 """
@@ -22,207 +18,253 @@ from pathlib import Path
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figs" / "audit_pipeline.pdf"
 
 # Okabe-Ito CVD-safe palette
-C_BLUE = "#0072b2"
-C_GREEN = "#2e8b57"
+C_BLUE       = "#0072b2"
+C_BLUE_FILL  = "#dae9f4"
+C_GREEN      = "#2e8b57"
 C_GREEN_FILL = "#d6efe1"
-C_AMBER = "#e69f00"
+C_AMBER      = "#e69f00"
 C_AMBER_FILL = "#fdebcc"
-C_RED = "#d55e00"
-C_RED_FILL = "#fbe1d2"
-C_GRAY = "#444444"
-C_GRAY_FILL = "#eeeeee"
-C_INK = "#1a1a1a"
-C_BLUE_FILL = "#dae9f4"
+C_RED        = "#d55e00"
+C_RED_FILL   = "#fbe1d2"
+C_DRV        = "#444444"
+C_DRV_FILL   = "#f3f3f3"
+C_INK        = "#1a1a1a"
+C_GRAY       = "#666666"
+C_ARROW      = "#222222"
 
 
 def configure_style() -> None:
     mpl.rcParams.update({
         "font.family": "serif",
         "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
-        "font.size": 9.5,
+        "font.size": 10,
         "pdf.fonttype": 42,
         "savefig.facecolor": "white",
         "figure.facecolor": "white",
     })
 
 
-def rounded_box(ax, *, x, y, w, h, fill, edge, text=None, subtext=None,
-                lw=1.2, radius=0.04, text_size=10, text_weight="bold",
-                subtext_size=8.5, text_color=None, mono=False, zorder=2):
+def rounded_box(ax, *, x, y, w, h, fill, edge,
+                lw=1.4, radius=0.012, zorder=2):
     box = FancyBboxPatch(
         (x, y), w, h,
         boxstyle=f"round,pad=0,rounding_size={radius}",
         linewidth=lw, edgecolor=edge, facecolor=fill, zorder=zorder,
     )
     ax.add_patch(box)
-    if text is not None:
+
+
+def text_block(ax, *, cx, cy, lines, sizes, weights, colors,
+               styles=None, families=None, line_gap=0.030, zorder=4):
+    """Render a vertical stack of text lines centred at (cx, cy).
+
+    `lines`/`sizes`/`weights`/`colors` are parallel lists. The total
+    block is centred on cy.
+    """
+    n = len(lines)
+    total_h = (n - 1) * line_gap if n > 1 else 0
+    top = cy + total_h / 2
+    styles = styles or [None] * n
+    families = families or ["serif"] * n
+    for i, (txt, sz, w, c) in enumerate(zip(lines, sizes, weights, colors)):
         ax.text(
-            x + w / 2, y + h * (0.66 if subtext else 0.5), text,
-            ha="center", va="center", fontsize=text_size,
-            fontweight=text_weight, color=text_color or C_INK,
-            family=("monospace" if mono else "serif"), zorder=zorder + 1,
+            cx, top - i * line_gap, txt,
+            ha="center", va="center",
+            fontsize=sz, fontweight=w, color=c,
+            style=styles[i] or "normal",
+            family=families[i],
+            zorder=zorder,
         )
-    if subtext is not None:
-        ax.text(
-            x + w / 2, y + h * 0.30, subtext,
-            ha="center", va="center", fontsize=subtext_size,
-            color=text_color or C_INK, style="italic",
-            family=("monospace" if mono else "serif"), zorder=zorder + 1,
-        )
+
+
+def arrow(ax, x0, y0, x1, y1, *, color=C_ARROW, lw=2.6, ls="-",
+          mutation_scale=24, zorder=3):
+    ax.annotate(
+        "", xy=(x1, y1), xytext=(x0, y0),
+        arrowprops=dict(
+            arrowstyle="-|>",
+            color=color, lw=lw, linestyle=ls,
+            mutation_scale=mutation_scale,
+            shrinkA=0, shrinkB=0,
+        ),
+        zorder=zorder,
+    )
 
 
 def render() -> None:
     configure_style()
-    fig, ax = plt.subplots(figsize=(11.0, 4.8))
+    fig, ax = plt.subplots(figsize=(13.2, 5.6))
     ax.set_xlim(0, 1.0); ax.set_ylim(0, 1.0)
     ax.set_xticks([]); ax.set_yticks([])
     for sp in ("top", "right", "left", "bottom"):
         ax.spines[sp].set_visible(False)
 
-    # Layout coordinates ----------------------------------------------------
-    # 3 main stages along the x-axis. Vertical strip with the 3 downgrade
-    # triggers is rendered between stage 2 (driver) and stage 3 (output).
-    spec_x, spec_y, spec_w, spec_h = 0.02, 0.48, 0.20, 0.30
-    drv_x,  drv_y,  drv_w,  drv_h  = 0.30, 0.48, 0.22, 0.30
-    out_x,  out_y,  out_w,  out_h  = 0.78, 0.48, 0.20, 0.30
+    # ------------------------------------------------------------------
+    # Layout
+    # ------------------------------------------------------------------
+    # Outer pipeline: Spec -- Driver (container) -- JSON
+    spec_x, spec_w, spec_y, spec_h = 0.020, 0.150, 0.36, 0.22
+    drv_x,  drv_w,  drv_y,  drv_h  = 0.215, 0.570, 0.10, 0.74
+    out_x,  out_w,  out_y,  out_h  = 0.820, 0.160, 0.36, 0.22
 
-    # Spec
-    rounded_box(
-        ax, x=spec_x, y=spec_y, w=spec_w, h=spec_h,
-        fill=C_BLUE_FILL, edge=C_BLUE,
-        text="Spec (YAML)",
-        subtext="declared assets, claims,\nrequired-evidence paths",
-        text_size=11.5,
+    # ------------------------------------------------------------------
+    # Spec box (left)
+    # ------------------------------------------------------------------
+    rounded_box(ax, x=spec_x, y=spec_y, w=spec_w, h=spec_h,
+                fill=C_BLUE_FILL, edge=C_BLUE, lw=1.6)
+    text_block(
+        ax,
+        cx=spec_x + spec_w / 2, cy=spec_y + spec_h / 2,
+        lines=[
+            "Spec  (YAML)",
+            "declared assets,",
+            "claims, and",
+            "required-evidence paths",
+        ],
+        sizes=[13.0, 9.4, 9.4, 9.4],
+        weights=["bold", "normal", "normal", "normal"],
+        colors=[C_BLUE, C_INK, C_INK, C_INK],
+        styles=[None, "italic", "italic", "italic"],
+        line_gap=0.034,
     )
 
-    # Audit driver
-    rounded_box(
-        ax, x=drv_x, y=drv_y, w=drv_w, h=drv_h,
-        fill=C_GRAY_FILL, edge=C_GRAY,
-        text="Audit driver",
-        subtext="recomputes verdict\nfrom on-disk evidence\nat audit time",
-        text_size=11.5,
+    # ------------------------------------------------------------------
+    # JSON box (right)
+    # ------------------------------------------------------------------
+    rounded_box(ax, x=out_x, y=out_y, w=out_w, h=out_h,
+                fill=C_GREEN_FILL, edge=C_GREEN, lw=1.6)
+    text_block(
+        ax,
+        cx=out_x + out_w / 2, cy=out_y + out_h / 2,
+        lines=[
+            "Claim-status  JSON",
+            "per-claim:",
+            "supported / partial /",
+            "unsupported  +  failure_reason",
+        ],
+        sizes=[13.0, 9.4, 9.4, 9.4],
+        weights=["bold", "normal", "normal", "normal"],
+        colors=[C_GREEN, C_INK, C_INK, C_INK],
+        styles=[None, "italic", "italic", "italic"],
+        line_gap=0.034,
     )
 
-    # Claim-status JSON
-    rounded_box(
-        ax, x=out_x, y=out_y, w=out_w, h=out_h,
-        fill=C_GREEN_FILL, edge=C_GREEN,
-        text="Claim-status JSON",
-        subtext="per-claim: supported /\npartial / unsupported\n+ failure_reason",
-        text_size=11.5,
+    # ------------------------------------------------------------------
+    # Audit driver container (centre, large)
+    # ------------------------------------------------------------------
+    rounded_box(ax, x=drv_x, y=drv_y, w=drv_w, h=drv_h,
+                fill=C_DRV_FILL, edge=C_DRV, lw=1.8, radius=0.022)
+
+    # Driver title + subtitle stacked at the top of the container
+    drv_title_cy = drv_y + drv_h - 0.075
+    ax.text(
+        drv_x + drv_w / 2, drv_title_cy,
+        "Audit driver",
+        ha="center", va="center",
+        fontsize=14, fontweight="bold", color=C_DRV,
+    )
+    ax.text(
+        drv_x + drv_w / 2, drv_title_cy - 0.045,
+        "opens each required-evidence file at audit time and "
+        "recomputes the verdict from on-disk evidence",
+        ha="center", va="center",
+        fontsize=9.6, color=C_GRAY, style="italic",
+    )
+    # Sub-section banner inside the driver
+    ax.text(
+        drv_x + drv_w / 2, drv_title_cy - 0.110,
+        "Internal downgrade rules  ---  applied to every required-evidence path",
+        ha="center", va="center",
+        fontsize=9.8, fontweight="bold", color=C_INK,
     )
 
-    # Forward arrows: spec -> driver -> output
-    for (x0, x1, y) in [
-        (spec_x + spec_w, drv_x, spec_y + spec_h / 2),
-        (drv_x + drv_w, out_x, drv_y + drv_h / 2),
-    ]:
-        ax.annotate(
-            "", xy=(x1, y), xytext=(x0, y),
-            arrowprops=dict(arrowstyle="-|>,head_width=0.32,head_length=0.35",
-                            color="#555555", lw=2.0, mutation_scale=10,
-                            shrinkA=2, shrinkB=2),
-            zorder=1,
-        )
-
-    # ---- Three downgrade triggers (below the main flow) -----------------
-    trig_y = 0.10
-    trig_h = 0.22
-    trig_w = 0.20
-    trig_xs = [0.05, 0.40, 0.74]
-    triggers = [
-        ("Missing file",
-         "required-evidence path\nnot found on disk",
-         "status = unsupported\n(missing_evidence)",
-         C_RED, C_RED_FILL),
-        ("Hash mismatch",
-         "asset declared sha256\ndoes not match on-disk file",
-         "row note +=\nINTEGRITY MISMATCH",
-         C_AMBER, C_AMBER_FILL),
-        ("Unparseable JSON",
-         "JSON fails to parse,\nor empty file, or\nCSV with only a header",
-         "status = unsupported\n(evidence_invalid)",
-         C_RED, C_RED_FILL),
+    # --- Three rule sub-boxes inside the driver, evenly spaced --------
+    rule_y = drv_y + 0.045
+    rule_h = 0.34
+    inner_pad = 0.018
+    inner_w = drv_w - 2 * inner_pad
+    rule_w = (inner_w - 2 * 0.020) / 3   # 2 inter-rule gaps of 0.020
+    rule_xs = [
+        drv_x + inner_pad + i * (rule_w + 0.020)
+        for i in range(3)
     ]
-    for (tx, (title, cond, action, edge, fill)) in zip(trig_xs, triggers):
-        # Box only (no built-in text)
-        rounded_box(
-            ax, x=tx, y=trig_y, w=trig_w, h=trig_h,
-            fill=fill, edge=edge, lw=1.2,
-        )
-        # Three stacked rows: title (top), condition (middle), action (bottom)
+
+    rules = [
+        {
+            "title":    "Missing file",
+            "subtitle": "required-evidence path\nnot found on disk",
+            "action":   "status = unsupported\n(missing_evidence)",
+            "edge": C_RED,   "fill": C_RED_FILL,
+        },
+        {
+            "title":    "Hash mismatch",
+            "subtitle": "asset declared sha256\ndoes not match on-disk file",
+            "action":   "row note +=\nINTEGRITY MISMATCH",
+            "edge": C_AMBER, "fill": C_AMBER_FILL,
+        },
+        {
+            "title":    "Unparseable JSON",
+            "subtitle": "JSON fails to parse, or empty\nfile, or CSV with only header",
+            "action":   "status = unsupported\n(evidence_invalid)",
+            "edge": C_RED,   "fill": C_RED_FILL,
+        },
+    ]
+    for x, t in zip(rule_xs, rules):
+        rounded_box(ax, x=x, y=rule_y, w=rule_w, h=rule_h,
+                    fill=t["fill"], edge=t["edge"], lw=1.3, radius=0.014)
+        # 3-row text stack inside each rule box
+        cx_inside = x + rule_w / 2
         ax.text(
-            tx + trig_w / 2, trig_y + trig_h * 0.83, title,
-            ha="center", va="center", fontsize=10.5, fontweight="bold",
-            color=edge,
+            cx_inside, rule_y + rule_h * 0.83, t["title"],
+            ha="center", va="center",
+            fontsize=11.5, fontweight="bold", color=t["edge"],
         )
         ax.text(
-            tx + trig_w / 2, trig_y + trig_h * 0.50, cond,
-            ha="center", va="center", fontsize=8.5, color=C_INK,
-            style="italic",
+            cx_inside, rule_y + rule_h * 0.50, t["subtitle"],
+            ha="center", va="center",
+            fontsize=9.0, color=C_INK, style="italic",
         )
         ax.text(
-            tx + trig_w / 2, trig_y + trig_h * 0.16, action,
-            ha="center", va="center", fontsize=8.5, color=edge,
-            family="monospace",
+            cx_inside, rule_y + rule_h * 0.18, t["action"],
+            ha="center", va="center",
+            fontsize=8.7, color=t["edge"], family="monospace",
         )
 
-    # Dotted feedback edges from "Audit driver" down to triggers,
-    # and from triggers up to the "Claim-status JSON".
-    drv_bottom = (drv_x + drv_w / 2, drv_y)
-    out_bottom = (out_x + out_w / 2, out_y)
-    for tx in trig_xs:
-        # Driver -> trigger (downward)
-        ax.annotate(
-            "", xy=(tx + trig_w / 2, trig_y + trig_h),
-            xytext=drv_bottom,
-            arrowprops=dict(
-                arrowstyle="-|>,head_width=0.22,head_length=0.26",
-                color="#999999", lw=1.0, ls=(0, (3, 2)), mutation_scale=8,
-                shrinkA=4, shrinkB=4,
-                connectionstyle="arc3,rad=-0.05",
-            ),
-            zorder=0,
-        )
-        # Trigger -> output (upward)
-        ax.annotate(
-            "", xy=out_bottom,
-            xytext=(tx + trig_w / 2, trig_y + trig_h),
-            arrowprops=dict(
-                arrowstyle="-|>,head_width=0.22,head_length=0.26",
-                color="#999999", lw=1.0, ls=(0, (3, 2)), mutation_scale=8,
-                shrinkA=4, shrinkB=4,
-                connectionstyle="arc3,rad=0.10",
-            ),
-            zorder=0,
-        )
+    # ------------------------------------------------------------------
+    # Pipeline arrows: Spec -> Driver, Driver -> JSON
+    # ------------------------------------------------------------------
+    pipe_y = spec_y + spec_h / 2  # = out_y + out_h / 2 = 0.47
+    arrow(ax,
+          spec_x + spec_w + 0.005, pipe_y,
+          drv_x - 0.005, pipe_y,
+          lw=3.0, mutation_scale=26)
+    arrow(ax,
+          drv_x + drv_w + 0.005, pipe_y,
+          out_x - 0.005, pipe_y,
+          lw=3.0, mutation_scale=26)
 
-    # Section labels
+    # ------------------------------------------------------------------
+    # Top-of-figure section label
+    # ------------------------------------------------------------------
     ax.text(
-        0.02, 0.93, "Runtime contract",
-        ha="left", va="center", fontsize=11.5, fontweight="bold",
-        color=C_INK,
+        0.5, 0.955, "Runtime contract",
+        ha="center", va="center", fontsize=13, fontweight="bold", color=C_INK,
     )
     ax.text(
-        0.02, 0.88,
-        "Each declared claim names its required evidence. The driver opens those files at audit time, "
-        "verifies asset integrity, and downgrades the claim if any of the three triggers below fire.",
-        ha="left", va="center", fontsize=9.5, color=C_GRAY, style="italic",
-    )
-    ax.text(
-        0.02, 0.40, "Downgrade triggers (each fires automatically; reported in the failure_reason field of the audit JSON)",
-        ha="left", va="center", fontsize=9.5, fontweight="bold", color=C_INK,
+        0.5, 0.910,
+        "each declared claim names its required evidence; if any rule "
+        "fires, the driver downgrades the claim and records the reason",
+        ha="center", va="center",
+        fontsize=9.6, color=C_GRAY, style="italic",
     )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.tight_layout()
     fig.savefig(OUT, dpi=300, bbox_inches="tight")
     fig.savefig(OUT.with_suffix(".png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
