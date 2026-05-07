@@ -139,6 +139,96 @@ def main() -> None:
         if pooled:
             pooled_by_fraction[str(frac)] = pooled
 
+    # ---- Shared fraction ordering (used by Stouffer + Holm-5 below) ------ #
+    fractions_sorted = sorted(pooled_by_fraction.keys(), key=int)
+
+    # ---- Stouffer combination of per-seed p-values per fraction --------- #
+    # Pooling across seeds (the existing pooled_by_fraction pathway) gives one
+    # p-value per fraction by concatenating per-IC arrays before bootstrapping.
+    # Stouffer instead combines the *per-seed* p-values via the standard
+    # Z-transform: Z = sum(Phi^{-1}(1 - p_s)) / sqrt(n_s), then a one-sided
+    # tail probability. The two summaries answer slightly different questions
+    # (pooling assumes seeds share a common population of ICs; Stouffer treats
+    # seeds as independent replications). Reporting both is a defensible
+    # cross-check; we expect them to disagree mildly because the per-seed
+    # subsets overlap heavily but the bootstrap variance differs across seeds.
+    from math import erf, sqrt
+
+    def _ppf_norm(p: float) -> float:
+        # Acklam approximation, accurate to ~1e-9 across (0, 1).
+        a = [-3.969683028665376e+01,  2.209460984245205e+02,
+             -2.759285104469687e+02,  1.383577518672690e+02,
+             -3.066479806614716e+01,  2.506628277459239e+00]
+        b = [-5.447609879822406e+01,  1.615858368580409e+02,
+             -1.556989798598866e+02,  6.680131188771972e+01,
+             -1.328068155288572e+01]
+        c = [-7.784894002430293e-03, -3.223964580411365e-01,
+             -2.400758277161838e+00, -2.549732539343734e+00,
+              4.374664141464968e+00,  2.938163982698783e+00]
+        d = [ 7.784695709041462e-03,  3.224671290700398e-01,
+              2.445134137142996e+00,  3.754408661907416e+00]
+        plow, phigh = 0.02425, 1 - 0.02425
+        if p < plow:
+            q = (-2 * np.log(p)) ** 0.5
+            return (((((c[0]*q + c[1])*q + c[2])*q + c[3])*q + c[4])*q + c[5]) / \
+                   ((((d[0]*q + d[1])*q + d[2])*q + d[3])*q + 1)
+        if p > phigh:
+            q = (-2 * np.log(1 - p)) ** 0.5
+            return -(((((c[0]*q + c[1])*q + c[2])*q + c[3])*q + c[4])*q + c[5]) / \
+                    ((((d[0]*q + d[1])*q + d[2])*q + d[3])*q + 1)
+        q = p - 0.5
+        r = q * q
+        return (((((a[0]*r + a[1])*r + a[2])*r + a[3])*r + a[4])*r + a[5]) * q / \
+               (((((b[0]*r + b[1])*r + b[2])*r + b[3])*r + b[4])*r + 1)
+
+    def _norm_cdf(z: float) -> float:
+        return 0.5 * (1 + erf(z / sqrt(2)))
+
+    stouffer_table = {}
+    eps = 1.0 / (2.0 * args.n_perm)  # clip per-seed p to avoid +/- inf
+    for frac in fractions_sorted:
+        seed_rows = [r for r in all_rows if str(r["fraction"]) == frac]
+        if len(seed_rows) < 2:
+            continue
+        z_vals = []
+        for r in seed_rows:
+            p_s = float(r["perm_p_value"])
+            p_clip = min(max(p_s, eps), 1 - eps)
+            # The two arms are paired; the alternative is full < coarse, so
+            # we treat the two-sided perm p as a half-tail and convert
+            # accordingly when the observed delta is negative (which is
+            # always the case in this sweep). Equivalently, since we report
+            # two-sided p throughout the paper, we keep the Stouffer
+            # combination two-sided as well by reflecting through the
+            # observed-direction sign.
+            delta = float(r["delta_full_minus_coarse"])
+            tail_p = p_clip / 2.0
+            tail_p = min(max(tail_p, eps), 1 - eps)
+            z = _ppf_norm(1 - tail_p)
+            if delta > 0:
+                z = -z
+            z_vals.append(z)
+        n_s = len(z_vals)
+        z_combined = sum(z_vals) / (n_s ** 0.5)
+        # Convert back to a two-sided p: observed direction is full < coarse
+        # (z_combined large positive) so two-sided p = 2 * (1 - Phi(|z|))
+        p_two_sided = 2.0 * (1 - _norm_cdf(abs(z_combined)))
+        stouffer_table[frac] = {
+            "n_seeds": n_s,
+            "per_seed_p_values": [float(r["perm_p_value"]) for r in seed_rows],
+            "z_combined": float(z_combined),
+            "p_two_sided": float(p_two_sided),
+        }
+    summary_stouffer = {
+        "schema": "stouffer_per_fraction/v1",
+        "note": (
+            "Stouffer combination of per-seed permutation p-values within "
+            "each fraction; complement to pooled_by_fraction which pools "
+            "per-IC squared errors across seeds before testing."
+        ),
+        "table": stouffer_table,
+    }
+
     # ---- Holm-5 across pooled-by-fraction permutation p-values ------------ #
     # The original paper applies Holm step-down across seeds *within* a
     # fraction. Reviewers also want to see a family-wise correction across
@@ -149,7 +239,6 @@ def main() -> None:
     # Holm-10 across (5 fractions x 2 metrics) would require re-evaluating
     # tail squared-errors from prediction tensors, which is out of scope for
     # the CPU-only reproduce_audit.sh path.
-    fractions_sorted = sorted(pooled_by_fraction.keys(), key=int)
     pooled_p = [
         pooled_by_fraction[f]["perm_test"]["p_value"] for f in fractions_sorted
     ]
@@ -177,6 +266,7 @@ def main() -> None:
         "rng_seed": args.seed,
         "per_seed_rows": all_rows,
         "pooled_by_fraction": pooled_by_fraction,
+        "stouffer_per_fraction": summary_stouffer,
         "holm5_across_fractions": {
             "family_size": len(pooled_p),
             "family_metric": "aggregate_rmse_pooled_perm_p",

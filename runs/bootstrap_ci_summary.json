@@ -517,6 +517,62 @@
       }
     }
   },
+  "stouffer_per_fraction": {
+    "schema": "stouffer_per_fraction/v1",
+    "note": "Stouffer combination of per-seed permutation p-values within each fraction; complement to pooled_by_fraction which pools per-IC squared errors across seeds before testing.",
+    "table": {
+      "10": {
+        "n_seeds": 3,
+        "per_seed_p_values": [
+          0.2441,
+          0.2441,
+          1.0
+        ],
+        "z_combined": 1.3449588896615268,
+        "p_two_sided": 0.17863851090767158
+      },
+      "25": {
+        "n_seeds": 3,
+        "per_seed_p_values": [
+          0.0321,
+          0.0321,
+          0.1252
+        ],
+        "z_combined": 1.589455891670941,
+        "p_two_sided": 0.11195750469598353
+      },
+      "50": {
+        "n_seeds": 3,
+        "per_seed_p_values": [
+          0.0012,
+          0.0012,
+          0.004
+        ],
+        "z_combined": 2.078229157672503,
+        "p_two_sided": 0.03768825775754525
+      },
+      "75": {
+        "n_seeds": 3,
+        "per_seed_p_values": [
+          0.0171,
+          0.0317,
+          0.0
+        ],
+        "z_combined": 0.3707349785688621,
+        "p_two_sided": 0.7108349348421052
+      },
+      "100": {
+        "n_seeds": 3,
+        "per_seed_p_values": [
+          0.3041,
+          0.3537,
+          0.0188
+        ],
+        "z_combined": -0.22768151165020925,
+        "p_two_sided": 0.8198938465370775
+      }
+    }
+  },
   "holm5_across_fractions": {
     "family_size": 5,
     "family_metric": "aggregate_rmse_pooled_perm_p",

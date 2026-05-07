@@ -229,6 +229,30 @@ The audit driver is designed to fail loudly on adversarial or careless spec auth
 
 An eight-test suite released alongside the audit driver exercises all four rules and passes on the published evidence. The three released reference specs (OneForecast, WeatherBench~2, ChaosBench) continue to resolve every claim to ``supported'' under the stricter checks, confirming that the new failure modes do not introduce false negatives on the published evidence.
 
+\subsection{Per-seed Stouffer Combination vs.\ Pooled Permutation}
+\label{sec:stouffer-vs-pooled}
+The pooled-by-fraction permutation tests in Table~\ref{tab:bootstrap-ci-main} concatenate per-IC squared-error arrays across the three seeds before bootstrapping. This is the right test if the seeds are samples from a common population of initial conditions, but it can mask seed-level disagreement: a single seed with a small reversed-sign delta is dominated by the larger same-sign deltas of the other seeds in the pooled distribution. As a complementary analysis we combine the per-seed permutation $p$-values via Stouffer's $Z$-transform (with one-sided tails signed by the per-seed observed delta direction) and report the per-fraction combined two-sided $p$-value below.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Per-seed Stouffer combination of the controlled-sweep paired-permutation $p$-values, alongside the pooled-by-fraction permutation $p$ from Table~\ref{tab:bootstrap-ci-main}. The per-seed delta column shows the sign of the full-minus-coarse RMSE delta at each seed; seed 2 systematically reports a small positive delta (full slightly worse than coarse) at every fraction, which is averaged out by pooling but is reflected in the Stouffer combination.}
+\label{tab:stouffer-per-fraction}
+\begin{tabular}{lcccc}
+\toprule
+Fraction & Per-seed deltas (signs) & Per-seed perm.\ $p$ & Stouffer $Z$ & Stouffer two-sided $p$ \\
+\midrule
+$10$\%  & $-, -, +$ & $0.244, 0.244, 1.000$ & $+1.345$ & $0.179$ \\
+$25$\%  & $-, -, +$ & $0.032, 0.032, 0.125$ & $+1.589$ & $0.112$ \\
+$50$\%  & $-, -, +$ & $0.001, 0.001, 0.004$ & $+2.078$ & $0.038$ \\
+$75$\%  & $-, -, +$ & $0.017, 0.032, 0.000$ & $+0.371$ & $0.711$ \\
+$100$\% & $-, -, +$ & $0.304, 0.354, 0.019$ & $-0.228$ & $0.820$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two analyses answer slightly different questions and we report both rather than choosing one. The pooled analysis is more powerful when the seeds genuinely share a population (the controlled subset is the same across seeds, only the model-side stochasticity differs); the Stouffer analysis is more conservative when the seeds disagree on the sign of the effect, which is what we observe here. Under the Stouffer combination only the $50$\% fraction reaches $\alpha=0.05$ significance; the body's claim that $10$\%--$75$\% all survive at $\alpha=0.05$ holds under the pooled analysis (and Holm-5 across the five pooled tests) but does not hold under the seed-level Stouffer combination. We treat this as the kind of conditional reading the audit protocol is designed to make explicit: \emph{which seed-evidence assumption the reader prefers determines which verdict applies}, and the released JSON (\texttt{stouffer\_per\_fraction} block in \texttt{runs/bootstrap\_ci\_summary.json}) lets a reader recompute either.
+
 \subsection{BCa vs.\ Percentile Bootstrap on the Controlled Subset}
 \label{sec:bca-vs-percentile}
 The controlled-sweep CIs in Table~\ref{tab:bootstrap-ci-main} are percentile-bootstrap intervals. Percentile bootstrap is exact at infinite $n$ but is known to under-cover and to handle skewed sampling distributions poorly at small $n$ (here $n=72$ pooled per fraction across three seeds; per-seed $n=24$). As an additional defence we recompute the same paired RMSE deltas with the bias-corrected and accelerated (BCa) bootstrap of \citet{efron1987bca}, which adjusts the percentile slice by an empirical bias-correction term $z_0$ (the inverse-normal of $\Pr(\hat{\delta}^* < \hat{\delta})$) and an acceleration term $\hat{a}$ estimated by jackknife on the per-IC delta. Table~\ref{tab:bootstrap-ci-bca} reports both intervals side by side.
