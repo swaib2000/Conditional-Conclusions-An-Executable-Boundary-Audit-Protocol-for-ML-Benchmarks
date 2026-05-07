@@ -112,6 +112,9 @@ Table~\ref{tab:lead-sweep} reports the lead-time sweep on the \texttt{2020-07-01
 \resizebox{\linewidth}{!}{\input{runs/audits/tex/lead_sweep}}
 \end{table}
 
+\paragraph{Cross-window replication on 2020-01.}\label{sec:lead-sweep-jan}
+To check whether the $5$--$10$\,d metric-flip onset is a property of the July window or of the lead-time regime more broadly, we re-ran the same sweep on the \texttt{2020-01-01..2020-01-31} window (released as \texttt{runs/lead\_time\_sweep/lead\_time\_sweep\_2020\_01.json}). At every lead $\{6\text{h}, 1\text{d}, 3\text{d}, 5\text{d}, 10\text{d}\}$, \textsc{GraphCast} wins both aggregate-RMSE and tail-RMSE on the January window: the top-1 metric flip we observed at $10$\,d on the 2020-07 window does \emph{not} replicate in winter. Per-lead Spearman $(\rho)$ between the aggregate and tail rankings is $1.0$ at every lead except $3$\,d, where a single ranking inversion among the runner-up models (climatology vs.\ persistence) drops $\rho$ to $0.5$. The honest cross-window reading is therefore that the $5$--$10$\,d top-1 flip onset is window-conditional, not a universal lead-time threshold; we narrow the body's claim accordingly.
+
 \subsection{Expanded-Panel Bootstrap CIs}
 
 Table~\ref{tab:expanded-panel-bootstrap} reports paired bootstrap 95\% CIs on the (best $-$ runner-up) RMSE delta for every per-window and per-slice ranking on the expanded panel (Section~\ref{sec:expanded-panel-ci}). The CIs are computed from per-IC squared-error arrays saved alongside the panel runs and are produced by \texttt{scripts/bootstrap\_expanded\_panel.py}. \textbf{Best model is \texttt{graphcast} and runner-up is \texttt{pangu} on every (window/slice, metric) pair, and all 18 of the 95\% CIs exclude zero}---i.e. every comparison is a clean win for \textsc{GraphCast}. Only the per-comparison CI bounds vary, so the table is collapsed to a single row per window/slice with the aggregate-RMSE and tail-RMSE delta CIs side by side.
