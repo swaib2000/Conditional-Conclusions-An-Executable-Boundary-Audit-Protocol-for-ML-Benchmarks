@@ -1,7 +1,7 @@
 \section{Results}
 
 \subsection{Controlled OneForecast Sweep}
-On the primary local slice, the full regional path beats coarse upsampling at every data fraction from 10\% to 100\% on both aggregate RMSE and extreme-event RMSE (Table~\ref{tab:main-results}). The advantage is largest on the hardest settings---extreme-event RMSE benefits most from regional refinement---and shrinks as data grows: relative aggregate-RMSE gains drop from $18.6$\% at $10$\% data to $3.4$\% at $100$\% data, with smaller seed variance for the full path at every fraction. Constructed-shift cross-slice deltas (Appendix Table~\ref{tab:cross-slice-bootstrap}) preserve the tail advantage on same-location seasonal slices but flip on out-of-location proxy slices; the bootstrap CIs do not survive Holm correction, so we treat the constructed-shift result as exploratory and rely on the real-ERA5 evidence below for the cross-slice claim.
+We frame OneForecast as the asset-boundary worked example rather than as a controlled-superiority finding. On the primary local slice, when per-IC squared errors are pooled across seeds before testing, the full regional path beats coarse upsampling at every data fraction from 10\% to 100\% on both aggregate RMSE and extreme-event RMSE (Table~\ref{tab:main-results}); the advantage is largest on the hardest settings (extreme-event RMSE benefits most from regional refinement) and shrinks as data grows, with relative aggregate-RMSE gains dropping from $18.6$\% at $10$\% data to $3.4$\% at $100$\% data and smaller seed variance for the full path at every fraction. The pooled-bootstrap claim is therefore robust under the assumption that the three seeds share a common population of initial conditions; under a per-seed Stouffer combination of permutation $p$-values it is not (Section~\ref{sec:stouffer-vs-pooled}), because seed 2 systematically reports the opposite-sign delta at every fraction. Constructed-shift cross-slice deltas (Appendix Table~\ref{tab:cross-slice-bootstrap}) preserve the tail advantage on same-location seasonal slices but flip on out-of-location proxy slices; the bootstrap CIs do not survive Holm correction, so we treat the constructed-shift result as exploratory and rely on the real-ERA5 evidence below for the cross-slice claim.
 
 \begin{table}[!t]
 \centering
@@ -37,7 +37,7 @@ The protocol described in Section~\ref{sec:protocol-evidence} is released as a s
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.92\linewidth]{figs/claim_ladder_status.pdf}
-\caption{Boundary-audit claim-ladder status across the three reference benchmarks. The OneForecast panel surfaces the asset-boundary callout (red, bordered): the official regional test split is documented but not publicly reachable, so the audit reports \texttt{asset-incomplete} even though every declared claim resolves to ``supported.'' WB2 and ChaosBench are clean on both axes.}
+\caption{Boundary-audit claim-ladder status across the five reference benchmarks (three forecasting plus two non-forecasting cross-domain demonstrations). The OneForecast panel surfaces the asset-boundary callout (red, bordered): the official regional test split is documented but not publicly reachable, so the audit reports \texttt{asset-incomplete} even though every declared claim resolves to ``supported.'' WeatherBench~2, ChaosBench, HELM-Lite, and Robustbench ImageNet-C are clean on both axes.}
 \label{fig:claim-ladder-status}
 \end{figure}
 

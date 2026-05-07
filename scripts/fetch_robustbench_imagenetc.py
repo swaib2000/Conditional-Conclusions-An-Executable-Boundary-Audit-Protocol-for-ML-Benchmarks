@@ -230,6 +230,27 @@ def _spearman(a: list[float], b: list[float]) -> float:
     return float("nan") if da == 0 or db == 0 else num / (da * db)
 
 
+def _fisher_z_ci(rho: float, n: int, alpha: float = 0.05) -> tuple[float, float]:
+    """Approximate two-sided CI for a Spearman/Pearson rho via Fisher's z.
+
+    The Fisher z-transform z = atanh(rho) is approximately normal with
+    variance 1/(n-3); the inverse-tanh of the z-CI gives a CI on rho. Returns
+    NaN bounds when n <= 3 or when rho is +-1 (z saturates).
+    """
+    import math
+    if n <= 3 or rho >= 1.0 or rho <= -1.0 or rho != rho:
+        return (float("nan"), float("nan"))
+    z = 0.5 * math.log((1 + rho) / (1 - rho))
+    se = 1.0 / math.sqrt(n - 3)
+    # Two-sided 1-alpha CI: z +/- z_{1-alpha/2} * se. For alpha=0.05, z_{0.975}=1.96.
+    z_half = 1.959963984540054
+    z_lo = z - z_half * se
+    z_hi = z + z_half * se
+    rho_lo = math.tanh(z_lo)
+    rho_hi = math.tanh(z_hi)
+    return (rho_lo, rho_hi)
+
+
 def metric_family_disagreement(per_model: dict) -> dict:
     """Compute pairwise Spearman + top-1 winner per metric family."""
     rows = per_model["rows"]
@@ -261,10 +282,13 @@ def metric_family_disagreement(per_model: dict) -> dict:
             n_pairs += 1
             if disagree:
                 n_disagreements += 1
+            rho_lo, rho_hi = _fisher_z_ci(rho, n=len(models))
             pairwise.append({
                 "metric_a": f1,
                 "metric_b": f2,
                 "spearman": rho,
+                "spearman_fisher_lo": rho_lo,
+                "spearman_fisher_hi": rho_hi,
                 "winner_a": winners[f1],
                 "winner_b": winners[f2],
                 "top1_disagreement": disagree,

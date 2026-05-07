@@ -26,6 +26,8 @@
       "metric_a": "clean_acc",
       "metric_b": "all_corruption_mean_acc",
       "spearman": 0.7902097902097902,
+      "spearman_fisher_lo": 0.39580829374516124,
+      "spearman_fisher_hi": 0.938499412067728,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -34,6 +36,8 @@
       "metric_a": "clean_acc",
       "metric_b": "noise_mean_acc",
       "spearman": 0.7342657342657343,
+      "spearman_fisher_lo": 0.2771570854035325,
+      "spearman_fisher_hi": 0.9203396395821956,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -42,6 +46,8 @@
       "metric_a": "clean_acc",
       "metric_b": "blur_mean_acc",
       "spearman": 0.8601398601398601,
+      "spearman_fisher_lo": 0.5652811989111244,
+      "spearman_fisher_hi": 0.960101260855655,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -50,6 +56,8 @@
       "metric_a": "clean_acc",
       "metric_b": "weather_mean_acc",
       "spearman": 0.8251748251748252,
+      "spearman_fisher_lo": 0.47731476229403963,
+      "spearman_fisher_hi": 0.9494474192369076,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -58,6 +66,8 @@
       "metric_a": "clean_acc",
       "metric_b": "digital_mean_acc",
       "spearman": 0.7832167832167832,
+      "spearman_fisher_lo": 0.3802200320520001,
+      "spearman_fisher_hi": 0.9362734356597839,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -66,6 +76,8 @@
       "metric_a": "all_corruption_mean_acc",
       "metric_b": "noise_mean_acc",
       "spearman": 0.972027972027972,
+      "spearman_fisher_lo": 0.9004295754255861,
+      "spearman_fisher_hi": 0.9923491684447063,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -74,6 +86,8 @@
       "metric_a": "all_corruption_mean_acc",
       "metric_b": "blur_mean_acc",
       "spearman": 0.951048951048951,
+      "spearman_fisher_lo": 0.8303708010082342,
+      "spearman_fisher_hi": 0.9865067617449444,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -82,6 +96,8 @@
       "metric_a": "all_corruption_mean_acc",
       "metric_b": "weather_mean_acc",
       "spearman": 0.986013986013986,
+      "spearman_fisher_lo": 0.9492943021217718,
+      "spearman_fisher_hi": 0.9961941931098628,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -90,6 +106,8 @@
       "metric_a": "all_corruption_mean_acc",
       "metric_b": "digital_mean_acc",
       "spearman": 0.9790209790209791,
+      "spearman_fisher_lo": 0.9246381410353613,
+      "spearman_fisher_hi": 0.9942766207888275,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -98,6 +116,8 @@
       "metric_a": "noise_mean_acc",
       "metric_b": "blur_mean_acc",
       "spearman": 0.8951048951048951,
+      "spearman_fisher_lo": 0.660507291798453,
+      "spearman_fisher_hi": 0.970472635797728,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -106,6 +126,8 @@
       "metric_a": "noise_mean_acc",
       "metric_b": "weather_mean_acc",
       "spearman": 0.951048951048951,
+      "spearman_fisher_lo": 0.8303708010082342,
+      "spearman_fisher_hi": 0.9865067617449444,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -114,6 +136,8 @@
       "metric_a": "noise_mean_acc",
       "metric_b": "digital_mean_acc",
       "spearman": 0.9440559440559441,
+      "spearman_fisher_lo": 0.8078360453148359,
+      "spearman_fisher_hi": 0.9845390157734241,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -122,6 +146,8 @@
       "metric_a": "blur_mean_acc",
       "metric_b": "weather_mean_acc",
       "spearman": 0.972027972027972,
+      "spearman_fisher_lo": 0.9004295754255861,
+      "spearman_fisher_hi": 0.9923491684447063,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -130,6 +156,8 @@
       "metric_a": "blur_mean_acc",
       "metric_b": "digital_mean_acc",
       "spearman": 0.951048951048951,
+      "spearman_fisher_lo": 0.8303708010082342,
+      "spearman_fisher_hi": 0.9865067617449444,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false
@@ -138,6 +166,8 @@
       "metric_a": "weather_mean_acc",
       "metric_b": "digital_mean_acc",
       "spearman": 0.965034965034965,
+      "spearman_fisher_lo": 0.8766565267931143,
+      "spearman_fisher_hi": 0.9904117595221241,
       "winner_a": "Tian2022Deeper_DeiT-B",
       "winner_b": "Tian2022Deeper_DeiT-B",
       "top1_disagreement": false

@@ -1,0 +1,179 @@
+\documentclass{article}
+
+% ----------------------------------------------------------------------------
+% NeurIPS 2026 anonymous double-blind submission.
+% The [final] option would reveal author identities; omit it for the review
+% version and add it back at camera-ready time.
+% ----------------------------------------------------------------------------
+
+\PassOptionsToPackage{numbers,compress,sort&compress}{natbib}
+\usepackage{neurips_2026}
+
+% ---- Encoding and fonts ----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{lmodern}
+
+% ---- Math ------------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{nicefrac}
+
+% ---- Tables and floats -----------------------------------------------------
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\graphicspath{{figs/}{img/}}
+
+% ---- Code, lists, color ----------------------------------------------------
+\usepackage{xcolor}
+\definecolor{neuripsblue}{RGB}{30,75,160}
+\usepackage{enumitem}
+\setlist{leftmargin=*,topsep=2pt,itemsep=1pt,parsep=0pt}
+% ---- Hyperlinks (load near the end) ----------------------------------------
+\usepackage{url}
+\usepackage[hidelinks,colorlinks=true,linkcolor=neuripsblue,citecolor=neuripsblue,urlcolor=neuripsblue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% ---- Lightweight semantic macros ------------------------------------------
+\newcommand{\fullmode}{\textsc{Full}}
+\newcommand{\coarsemode}{\textsc{Coarse}}
+\newcommand{\rmseagg}{$\mathrm{RMSE}_{\mathrm{agg}}$}
+\newcommand{\rmsetail}{$\mathrm{RMSE}_{\mathrm{tail}}$}
+
+% ---- Title and authors -----------------------------------------------------
+\title{Conditional Conclusions:\\A Boundary-Audit Protocol for ML Benchmarks,\\with a Forecasting Case Study}
+
+\author{%
+  Anonymous Author(s) \\
+  Affiliation \\
+  Address \\
+  \texttt{email}
+}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/setup}
+\input{sections/protocol}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+% Acknowledgements are removed for anonymous double-blind review and will be
+% restored at camera-ready time.
+%
+% \begin{ack}
+% We thank the maintainers of the public OneForecast, WeatherBench~2, and ChaosBench releases for making their code, checkpoints, and evaluation logs available; this work would not have been possible otherwise. We also thank anonymous reviewers for feedback that sharpened the claim ladder and the boundary between scientific and infrastructure evidence. The authors received no external funding for this work.
+% \end{ack}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+% ----------------------------------------------------------------------------
+% NeurIPS 2026 Paper Checklist
+% ----------------------------------------------------------------------------
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+\item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+\item[] Answer: \answerYes{}
+\item[] Justification: The abstract and introduction are explicit that the paper contributes a benchmark boundary audit \emph{protocol} together with a worked OneForecast case study, and that the empirical claims are deliberately conditional on metric, slice, asset boundary, and execution path. The claim ladder in \cref{fig:claim-ladder-status} and Section~\ref{sec:claim-ladder-anchor} mirrors the contributions list.
+
+\item {\bf Limitations}
+\item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+\item[] Answer: \answerYes{}
+\item[] Justification: A dedicated \emph{Limitations} section enumerates five constraints (limited cross-domain validation, controlled-subset scope, constructed shift evidence, missing official regional assets, and runtime/proxy limits), and the same limits are restated in the Discussion and Conclusion to avoid drift.
+
+\item {\bf Theory assumptions and proofs}
+\item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+\item[] Answer: \answerNA{}
+\item[] Justification: The paper is empirical and methodological; it does not introduce new theorems.
+
+\item {\bf Experimental result reproducibility}
+\item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results?
+\item[] Answer: \answerYes{}
+\item[] Justification: The Methodology section enumerates the exact public assets, derived proxies, execution paths, data fractions, seeds, metrics, and numerical run logs from which every reported number is computed. The full per-table evidence map is in Appendix~\ref{sec:reproducibility-scorecard} and \texttt{REPRODUCIBILITY.md}; the audit driver \texttt{./reproduce\_audit.sh} regenerates every numerical claim from the released JSONs in $<$30 minutes on CPU.
+
+\item {\bf Open access to data and code}
+\item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results?
+\item[] Answer: \answerYes{}
+\item[] Justification: The paper builds on the public OneForecast release and uses public WeatherBench~2 and ChaosBench assets. The released code includes (i) the \texttt{boundary\_audit/} Python package, (ii) data-pull scripts (\texttt{scripts/fetch\_era5\_real\_slices.py}, \texttt{scripts/fetch\_wb2\_forecasts.py}, \texttt{scripts/fetch\_panel\_on\_real\_slices.py}), (iii) evaluation and bootstrap drivers (\texttt{scripts/compute\_bootstrap\_cis.py}, \texttt{scripts/bootstrap\_expanded\_panel.py}), (iv) plotting scripts for every figure, and (v) a one-command reproduction shell script (\texttt{./reproduce\_audit.sh}). The unreleasable component is the upstream regional HDF5 assets, which is itself the audit object.
+
+\item {\bf Experimental setting/details}
+\item[] Question: Does the paper specify all the training and test details necessary to understand the results?
+\item[] Answer: \answerYes{}
+\item[] Justification: Setup, Protocol, and Results report data fractions, seed sets, regional/global tensor shapes, metric definitions, GPU hardware (RTX~A6000), DGL version (\texttt{2.2.0+cu121}), and per-run wall-clock and peak memory.
+
+\item {\bf Experiment statistical significance}
+\item[] Question: Does the paper report error bars or other appropriate information about the statistical significance of the experiments?
+\item[] Answer: \answerYes{}
+\item[] Justification: Controlled-subset results are reported as mean $\pm$ standard deviation across three seeds, and additionally as paired-bootstrap 95\% CIs and paired-permutation $p$-values pooled over per-IC squared errors (Table~\ref{tab:bootstrap-ci-main}, Figure~\ref{fig:scaling-with-ci}). The 100\% data fraction is explicitly downgraded to ``directionally consistent but not statistically distinguishable'' (perm $p = 0.20$). For the expanded model panel, paired-bootstrap CIs and Holm-corrected permutation tests are reported for every (window/slice)$\times$(metric) comparison (Figure~\ref{fig:expanded-panel-forest}, Appendix Table~\ref{tab:expanded-panel-bootstrap}).
+
+\item {\bf Experiments compute resources}
+\item[] Question: For each experiment, does the paper provide sufficient information on the computer resources needed to reproduce the experiments?
+\item[] Answer: \answerYes{}
+\item[] Justification: Per-experiment wall-clock and peak GPU memory are reported in Appendix Tables~\ref{tab:official-global-gpu} and \ref{tab:runtime-cost}; the regional proxy long-run cost ($12.2$\,h / $10.4$\,h on RTX A6000, with $2654$\,MB / $2637$\,MB peak GPU memory) is reported in Section~\ref{sec:methodology} and Appendix Table~\ref{tab:runtime-cost}. CPU reproduction of every paper claim is bounded at $<$30 minutes by \texttt{./reproduce\_audit.sh}.
+
+\item {\bf Code of ethics}
+\item[] Question: Does the research conducted in the paper conform with the NeurIPS Code of Ethics?
+\item[] Answer: \answerYes{}
+\item[] Justification: The work is an evaluation study of public benchmark releases. It does not collect human-subjects data, does not deploy a forecasting system, and the released artifacts (audit protocol, scripts, scope statements) are intended to support more accurate community claims rather than to enable misuse.
+
+\item {\bf Broader impacts}
+\item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+\item[] Answer: \answerYes{}
+\item[] Justification: The Discussion explicitly notes that benchmark conclusions for risk-sensitive forecasting tasks (extreme weather, public-safety prediction) should be reported with their asset and metric boundaries; the audit protocol is designed to reduce overclaim in deployment-adjacent settings.
+
+\item {\bf Safeguards}
+\item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models with a high risk for misuse?
+\item[] Answer: \answerNA{}
+\item[] Justification: The paper releases an evaluation protocol, scripts, and scope statements; no high-risk pretrained models, scraped data, or generative artifacts are released.
+
+\item {\bf Licenses for existing assets}
+\item[] Question: Are the creators or original owners of assets used in the paper properly credited and the license and terms of use explicitly mentioned and respected?
+\item[] Answer: \answerYes{}
+\item[] Justification: OneForecast is cited and used under the upstream release terms; WeatherBench~2 ARCO ERA5, the WB2 GraphCast / Pangu / HRES forecast zarrs, and ChaosBench evaluation logs are used in their published public forms. Local copies in this repository are restricted to the public assets referenced by the upstream documentation, plus deterministic local proxies clearly labelled as derived artifacts. Per-benchmark license and homepage are recorded in each \texttt{boundary\_audit/specs/*.yaml}; per-asset source URL/path, role, availability class, SHA-256, and byte size are surfaced in the corresponding \texttt{runs/audits/*\_audit.json}. Distribution and licensing terms for released artifacts (audit code under the repository \texttt{LICENSE}, upstream assets under their original licenses) are documented in the ``Distribution and licensing'' paragraph of Appendix~\ref{sec:datasheet} and in \texttt{DATASHEET.md}.
+
+\item {\bf New assets}
+\item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+\item[] Answer: \answerYes{}
+\item[] Justification: A full datasheet (Gebru et al.\ format) for every released artifact is included as Appendix~\ref{sec:datasheet} and as \texttt{DATASHEET.md}. A per-table reproducibility scorecard is included as Appendix~\ref{sec:reproducibility-scorecard} and as \texttt{REPRODUCIBILITY.md}. The audit protocol, data-pull scripts, regional proxy construction script, and evaluation scripts are documented inline and re-run end-to-end by \texttt{./reproduce\_audit.sh}. Limitations of the regional proxy (deterministic construction, not an official benchmark substitute) are stated explicitly in both the paper and the audit JSON.
+
+\item {\bf Crowdsourcing and research with human subjects}
+\item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation?
+\item[] Answer: \answerNA{}
+\item[] Justification: No crowdsourcing or human-subject experiments were conducted.
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+\item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether IRB approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+\item[] Answer: \answerNA{}
+\item[] Justification: No human-subject research was conducted.
+
+\item {\bf Declaration of LLM usage}
+\item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research?
+\item[] Answer: \answerNA{}
+\item[] Justification: LLMs were not used as a component of the methodology. Any incidental writing assistance does not constitute a core methodological contribution.
+
+\end{enumerate}
+
+\end{document}

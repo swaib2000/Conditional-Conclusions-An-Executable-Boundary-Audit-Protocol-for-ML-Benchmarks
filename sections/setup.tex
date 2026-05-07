@@ -8,7 +8,7 @@
 (4) \emph{slice-stability audit} (seeds, fractions, seasons, locations, leads);
 (5) \emph{cost and feasibility audit} (throughput, memory);
 (6) \emph{claim-status statement} (supported, infrastructure-only, unsupported).
-The protocol is released as a Python package (\texttt{boundary\_audit/}) that consumes a YAML spec and emits an audit JSON, and is exercised on three reference benchmarks below. The six-step decomposition is illustrative rather than canonical; the only methodological commitment is that asset, execution, metric, slice, and cost dimensions each receive an explicit, machine-checkable verdict, and that the claim-status object is recomputed from on-disk evidence at audit time rather than transcribed by the spec author.
+The protocol is released as a Python package (\texttt{boundary\_audit/}) that consumes a YAML spec and emits an audit JSON, and is exercised on five reference benchmarks below: three forecasting (OneForecast, WeatherBench~2, ChaosBench) and two non-forecasting (HELM-Lite v1.0.0 for LLM evaluation, Robustbench ImageNet-C for vision robustness). The six-step decomposition is illustrative rather than canonical; the only methodological commitment is that asset, execution, metric, slice, and cost dimensions each receive an explicit, machine-checkable verdict, and that the claim-status object is recomputed from on-disk evidence at audit time rather than transcribed by the spec author.
 
 \paragraph{Claim ladder.}\label{sec:claim-ladder-anchor}
 \textbf{L0: infrastructure} (the official path is executable here).
