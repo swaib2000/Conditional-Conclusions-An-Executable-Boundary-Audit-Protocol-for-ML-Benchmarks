@@ -112,6 +112,16 @@ Table~\ref{tab:lead-sweep} reports the lead-time sweep on the \texttt{2020-07-01
 \resizebox{\linewidth}{!}{\input{runs/audits/tex/lead_sweep}}
 \end{table}
 
+\paragraph{Qualitative four-panel comparison at the metric-flip lead.}\label{sec:qualitative-panels}
+Figure~\ref{fig:qualitative-panels} shows the actual u10 forecast fields at lead $=10$\,d (init $=$ 2020-07-05 00:00 UTC, target $=$ 2020-07-15 00:00 UTC) for ERA5 truth, persistence, climatology, and \textsc{GraphCast}, on the same WB2 $240\times121$ conservative grid the body experiments use. RMSE-vs-truth on this single target is $5.30$\,m/s for persistence, $4.43$\,m/s for climatology, and $4.20$\,m/s for \textsc{GraphCast}. The visual reading matches the lead-time sweep summary: persistence has saturated (it carries the $10$-day-old initial field forward and is no longer informative); climatology is smooth and biased toward the long-run mean; \textsc{GraphCast} preserves synoptic structure but smooths small-scale extremes---which is exactly why aggregate RMSE prefers it while tail-focused metrics begin to prefer climatology around this lead.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{figs/qualitative_panels.pdf}
+\caption{Qualitative four-panel comparison of $10$-day u10 forecasts (target 2020-07-15 00:00 UTC, init 2020-07-05 00:00 UTC). Shared diverging colour scale across panels. Per-panel RMSE-vs-truth is shown in the panel title.}
+\label{fig:qualitative-panels}
+\end{figure}
+
 \paragraph{Cross-window replication on 2020-01.}\label{sec:lead-sweep-jan}
 To check whether the $5$--$10$\,d metric-flip onset is a property of the July window or of the lead-time regime more broadly, we re-ran the same sweep on the \texttt{2020-01-01..2020-01-31} window (released as \texttt{runs/lead\_time\_sweep/lead\_time\_sweep\_2020\_01.json}). At every lead $\{6\text{h}, 1\text{d}, 3\text{d}, 5\text{d}, 10\text{d}\}$, \textsc{GraphCast} wins both aggregate-RMSE and tail-RMSE on the January window: the top-1 metric flip we observed at $10$\,d on the 2020-07 window does \emph{not} replicate in winter. Per-lead Spearman $(\rho)$ between the aggregate and tail rankings is $1.0$ at every lead except $3$\,d, where a single ranking inversion among the runner-up models (climatology vs.\ persistence) drops $\rho$ to $0.5$. The honest cross-window reading is therefore that the $5$--$10$\,d top-1 flip onset is window-conditional, not a universal lead-time threshold; we narrow the body's claim accordingly.
 
@@ -248,6 +258,17 @@ Window & Metric & Spearman$(\rho)$ & Surface winner & Pressure winner & Top-1 fl
 
 This is a \emph{neutralising} result, deliberately reported. It tightens the bound on where metric-sensitivity flips emerge: at synoptic 6-hour leads, on the WB2 panel, neither surface nor pressure-level variables produce a flip. The flips reported elsewhere in the paper (Miami / Seattle on the weak persistence-vs-blurred panel; ChaosBench at S2S leads; the WB2 lead-time sweep at $10$\,d) are therefore properties of the slice, the panel composition, or the lead time, not of the variable choice.
 
+\subsection{Audit Pipeline}
+\label{sec:audit-pipeline}
+Figure~\ref{fig:audit-pipeline} summarises the runtime contract of the audit driver: a YAML spec is consumed, the driver opens the on-disk evidence files at audit time, and a machine-readable claim-status JSON is emitted. Three downgrade triggers (missing required-evidence file, asset-integrity hash mismatch, unparseable JSON / empty file / header-only CSV) fire automatically and are reported in the \texttt{failure\_reason} field of the audit JSON. This is the property that distinguishes the released artifact from a static datasheet, model card, REFORMS report, or Croissant descriptor: the verdict is recomputed from on-disk evidence at audit time rather than transcribed by the spec author once.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{figs/audit_pipeline.pdf}
+\caption{Audit-pipeline flowchart. Top row: the runtime contract -- a benchmark spec (left) feeds the audit driver (centre) which emits a machine-readable claim-status JSON (right). Bottom row: the three downgrade triggers that the driver checks on every required-evidence path; each fires automatically and is recorded in the audit JSON with the corresponding \texttt{failure\_reason}.}
+\label{fig:audit-pipeline}
+\end{figure}
+
 \subsection{Failure Modes of the Audit Driver}
 \label{sec:failure-modes}
 The audit driver is designed to fail loudly on adversarial or careless spec authors rather than silently producing a stale ``supported'' verdict. Four classes of failure are caught at audit time and downgrade the affected claim or asset row:
@@ -284,6 +305,13 @@ $100$\% & $-, -, +$ & $0.304, 0.354, 0.019$ & $-0.228$ & $0.820$ \\
 \end{table}
 
 The two analyses answer slightly different questions and we report both rather than choosing one. The pooled analysis is more powerful when the seeds genuinely share a population (the controlled subset is the same across seeds, only the model-side stochasticity differs); the Stouffer analysis is more conservative when the seeds disagree on the sign of the effect, which is what we observe here. Under the Stouffer combination only the $50$\% fraction reaches $\alpha=0.05$ significance; the body's claim that $10$\%--$75$\% all survive at $\alpha=0.05$ holds under the pooled analysis (and Holm-5 across the five pooled tests) but does not hold under the seed-level Stouffer combination. We treat this as the kind of conditional reading the audit protocol is designed to make explicit: \emph{which seed-evidence assumption the reader prefers determines which verdict applies}, and the released JSON (\texttt{stouffer\_per\_fraction} block in \texttt{runs/bootstrap\_ci\_summary.json}) lets a reader recompute either.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\linewidth]{figs/per_ic_scatter.pdf}
+\caption{Per-IC squared-error scatter for the OneForecast controlled sweep ($n=171$ pairs across $5$ data fractions $\times 3$ seeds). Each point is one (initial condition, fraction, seed) triple. Above the $y=x$ diagonal: the full regional path is better on that IC. Below the diagonal: coarse upsampling is better. Seeds 0 and 1 cluster strictly above the diagonal; seed 2 sits on or below the diagonal at $43/57$ of its ICs, visualising the seed-level inversion that the Stouffer combination surfaces (Section~\ref{sec:stouffer-vs-pooled}).}
+\label{fig:per-ic-scatter}
+\end{figure}
 
 \subsection{BCa vs.\ Percentile Bootstrap on the Controlled Subset}
 \label{sec:bca-vs-percentile}

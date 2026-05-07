@@ -1,0 +1,31 @@
+{
+  "schema": "qualitative_fields/v1",
+  "variable": "10m_u_component_of_wind",
+  "grid": "WB2 240x121 equiangular conservative",
+  "target_time": "2020-07-15 00:00:00",
+  "init_time_for_forecast": "2020-07-05 00:00:00",
+  "lead_hours": 240,
+  "field_shapes": {
+    "truth": [
+      121,
+      240
+    ],
+    "persistence": [
+      121,
+      240
+    ],
+    "climatology": [
+      121,
+      240
+    ],
+    "graphcast": [
+      121,
+      240
+    ]
+  },
+  "rmse_vs_truth": {
+    "persistence": 5.2960734367370605,
+    "climatology": 4.4298224449157715,
+    "graphcast": 4.195881366729736
+  }
+}
