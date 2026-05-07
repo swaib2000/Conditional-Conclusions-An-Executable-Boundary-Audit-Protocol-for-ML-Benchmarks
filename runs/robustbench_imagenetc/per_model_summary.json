@@ -1,0 +1,149 @@
+{
+  "schema": "robustbench_imagenetc_per_model/v1",
+  "rows": [
+    {
+      "model": "AlexNet",
+      "clean_acc": 56.24,
+      "all_corruption_mean_acc": 0.21118133333333333,
+      "per_family_mean_acc": {
+        "noise": 0.10428,
+        "blur": 0.19105,
+        "weather": 0.22960000000000003,
+        "digital": 0.29307
+      },
+      "corruptions_mce": 100.0
+    },
+    {
+      "model": "Standard_R50",
+      "clean_acc": 76.72,
+      "all_corruption_mean_acc": 0.39482933333333337,
+      "per_family_mean_acc": {
+        "noise": 0.2884933333333333,
+        "blur": 0.3503,
+        "weather": 0.45702999999999994,
+        "digital": 0.45691
+      },
+      "corruptions_mce": 76.38
+    },
+    {
+      "model": "Salman2020Do_50_2_Linf",
+      "clean_acc": 68.64,
+      "all_corruption_mean_acc": 0.3609253333333333,
+      "per_family_mean_acc": {
+        "noise": 0.24866666666666667,
+        "blur": 0.34969,
+        "weather": 0.34398,
+        "digital": 0.47329999999999994
+      },
+      "corruptions_mce": 80.0
+    },
+    {
+      "model": "Hendrycks2020AugMix",
+      "clean_acc": 77.34,
+      "all_corruption_mean_acc": 0.49328533333333335,
+      "per_family_mean_acc": {
+        "noise": 0.44705333333333336,
+        "blur": 0.46591000000000005,
+        "weather": 0.4957,
+        "digital": 0.5529200000000001
+      },
+      "corruptions_mce": 64.17
+    },
+    {
+      "model": "Hendrycks2020Many",
+      "clean_acc": 76.86,
+      "all_corruption_mean_acc": 0.5290480000000001,
+      "per_family_mean_acc": {
+        "noise": 0.5825466666666668,
+        "blur": 0.44897,
+        "weather": 0.53797,
+        "digital": 0.5600799999999999
+      },
+      "corruptions_mce": 60.04
+    },
+    {
+      "model": "Geirhos2018_SIN",
+      "clean_acc": 60.08,
+      "all_corruption_mean_acc": 0.399248,
+      "per_family_mean_acc": {
+        "noise": 0.36808,
+        "blur": 0.30689,
+        "weather": 0.44658999999999993,
+        "digital": 0.46764
+      },
+      "corruptions_mce": 76.67
+    },
+    {
+      "model": "Geirhos2018_SIN_IN",
+      "clean_acc": 74.98,
+      "all_corruption_mean_acc": 0.45758400000000005,
+      "per_family_mean_acc": {
+        "noise": 0.41674666666666665,
+        "blur": 0.39554999999999996,
+        "weather": 0.48983,
+        "digital": 0.518
+      },
+      "corruptions_mce": 68.67
+    },
+    {
+      "model": "Geirhos2018_SIN_IN_IN",
+      "clean_acc": 77.56,
+      "all_corruption_mean_acc": 0.42003466666666667,
+      "per_family_mean_acc": {
+        "noise": 0.32764,
+        "blur": 0.37168,
+        "weather": 0.47273,
+        "digital": 0.48499
+      },
+      "corruptions_mce": 73.19
+    },
+    {
+      "model": "Erichson2022NoisyMix",
+      "clean_acc": 76.98,
+      "all_corruption_mean_acc": 0.524696,
+      "per_family_mean_acc": {
+        "noise": 0.5338933333333333,
+        "blur": 0.46085000000000004,
+        "weather": 0.55131,
+        "digital": 0.55503
+      },
+      "corruptions_mce": 60.46
+    },
+    {
+      "model": "Erichson2022NoisyMix_new",
+      "clean_acc": 76.9,
+      "all_corruption_mean_acc": 0.53284,
+      "per_family_mean_acc": {
+        "noise": 0.5310933333333333,
+        "blur": 0.47747,
+        "weather": 0.5563100000000001,
+        "digital": 0.5660499999999999
+      },
+      "corruptions_mce": 59.43
+    },
+    {
+      "model": "Tian2022Deeper_DeiT-S",
+      "clean_acc": 79.76,
+      "all_corruption_mean_acc": 0.6290506666666666,
+      "per_family_mean_acc": {
+        "noise": 0.70728,
+        "blur": 0.5254,
+        "weather": 0.6585300000000001,
+        "digital": 0.64455
+      },
+      "corruptions_mce": 47.61
+    },
+    {
+      "model": "Tian2022Deeper_DeiT-B",
+      "clean_acc": 81.38,
+      "all_corruption_mean_acc": 0.6755439999999999,
+      "per_family_mean_acc": {
+        "noise": 0.7405333333333334,
+        "blur": 0.57152,
+        "weather": 0.7106399999999999,
+        "digital": 0.69573
+      },
+      "corruptions_mce": 41.7
+    }
+  ]
+}

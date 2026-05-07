@@ -37,6 +37,7 @@ BENCHMARKS = [
     ("WeatherBench 2", "runs/audits/weatherbench2_audit.json"),
     ("ChaosBench", "runs/audits/chaosbench_audit.json"),
     ("HELM-Lite", "runs/audits/helm_lite_audit.json"),
+    ("RB ImageNet-C", "runs/audits/robustbench_imagenetc_audit.json"),
 ]
 
 # Okabe-Ito CVD-safe palette
@@ -313,7 +314,7 @@ def draw_panel(ax, name: str, payload: dict) -> None:
 def render() -> None:
     configure_style()
 
-    fig, axes = plt.subplots(1, 4, figsize=(15.0, 6.0))
+    fig, axes = plt.subplots(1, 5, figsize=(18.0, 6.0))
     for ax, (name, rel_path) in zip(axes, BENCHMARKS):
         payload = load_payload(ROOT / rel_path)
         draw_panel(ax, name, payload)

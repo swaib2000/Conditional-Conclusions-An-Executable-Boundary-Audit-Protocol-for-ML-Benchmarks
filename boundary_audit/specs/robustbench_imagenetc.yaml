@@ -1,0 +1,64 @@
+benchmark:
+  name: Robustbench-ImageNet-C
+  version: "robustbench-master (ImageNet-C corruptions track)"
+  homepage: "https://robustbench.github.io/"
+  license: "see upstream LICENSE (model_info CSV/JSON files released under the Robustbench repository's license)"
+
+repo_root: "."
+
+# ---------------------------------------------------------------------------- #
+# Public asset boundary                                                        #
+# ---------------------------------------------------------------------------- #
+assets:
+  - name: robustbench_release_metadata
+    role: evaluation_log
+    availability: derived
+    location: runs/robustbench_imagenetc/robustbench_imagenetc_release.json
+    notes: "Pin and SHA-256 of every downloaded Robustbench ImageNet-C model_info file plus the unaggregated CSV."
+  - name: robustbench_unaggregated_results
+    role: evaluation_log
+    availability: public
+    location: runs/robustbench_imagenetc/unaggregated_results.csv
+    upstream_url: "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/unaggregated_results.csv"
+    notes: "Public per-(model, corruption type, severity) accuracy CSV (12 models x 15 corruption types x 5 severities)."
+  - name: robustbench_per_model_summary
+    role: evaluation_log
+    availability: derived
+    location: runs/robustbench_imagenetc/per_model_summary.json
+    notes: "Per-model clean accuracy and per-corruption-family mean accuracy, derived from the released CSV by scripts/fetch_robustbench_imagenetc.py."
+  - name: robustbench_imagenetc_raw_predictions
+    role: evaluation_log
+    availability: private
+    location: null
+    notes: "Per-model raw predictions on every ImageNet-C image are NOT redistributed (would require re-running each model on the corrupted test set, which Robustbench documents but does not host). This is the vision analogue of the OneForecast regional-asset gap and the HELM-Lite per-instance scenario_state gap."
+
+slice_evidence: []
+
+# ---------------------------------------------------------------------------- #
+# Claim ladder                                                                 #
+# ---------------------------------------------------------------------------- #
+claims:
+  - claim_id: L0-robustbench-loadable
+    level: 0
+    statement: "The Robustbench ImageNet-C release tables (per-model JSONs and the unaggregated CSV) are publicly downloadable and parse end-to-end."
+    required_evidence:
+      - runs/robustbench_imagenetc/robustbench_imagenetc_release.json
+      - runs/robustbench_imagenetc/unaggregated_results.csv
+      - runs/robustbench_imagenetc/per_model_summary.json
+    metric_family: deterministic
+    slice_provenance: [official_split]
+
+  - claim_id: L3-robustbench-cross-metric-structure
+    level: 3
+    statement: "On Robustbench ImageNet-C v1, the model orderings under clean accuracy and under per-corruption-family accuracy (noise / blur / weather / digital) are correlated but not identical; the clean-vs-noise Spearman is 0.73, reflecting the published clean-accuracy / robustness trade-off."
+    required_evidence:
+      - runs/robustbench_imagenetc/metric_family_disagreement.json
+    metric_family: robustness
+    slice_provenance: [official_split]
+
+# ---------------------------------------------------------------------------- #
+# Metric-rank evidence                                                         #
+# ---------------------------------------------------------------------------- #
+metric_rank_evidence:
+  source: runs/robustbench_imagenetc/metric_family_disagreement.json
+  note: "Per-pair Spearman across six metric families (clean, all-corruption mean, noise, blur, weather, digital)."

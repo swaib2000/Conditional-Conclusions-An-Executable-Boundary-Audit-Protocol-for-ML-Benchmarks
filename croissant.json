@@ -220,6 +220,46 @@
     },
     {
       "@type": "cr:FileObject",
+      "@id": "audit-robustbench-imagenetc",
+      "name": "audits/robustbench_imagenetc_audit.json",
+      "description": "Cross-domain Robustbench ImageNet-C audit: both declared claims (L0 release tables loadable, L3 cross-metric structure) resolve to supported. Vision-robustness analogue of OneForecast/HELM-Lite asset gaps: per-image raw predictions are not redistributed.",
+      "contentUrl": "runs/audits/robustbench_imagenetc_audit.json",
+      "encodingFormat": "application/json",
+      "sha256": "0f545c33a460fe108d7d3823e227e7344fd28c573b73a1503a0774f58df08ebf",
+      "contentSize": "5876 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "robustbench-release-pin",
+      "name": "robustbench_imagenetc/robustbench_imagenetc_release.json",
+      "description": "Pin of the Robustbench master commit with per-source SHA-256 for the ImageNet-C model_info JSONs and unaggregated CSV.",
+      "contentUrl": "runs/robustbench_imagenetc/robustbench_imagenetc_release.json",
+      "encodingFormat": "application/json",
+      "sha256": "6a22cfe2f1a89efe7375acfd8f822aadcd7faacb262eb2b50acd862ea3b5d8d3",
+      "contentSize": "5566 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "robustbench-per-model-summary",
+      "name": "robustbench_imagenetc/per_model_summary.json",
+      "description": "Per-model clean accuracy and per-corruption-family mean accuracy on Robustbench ImageNet-C v1 (12 models x 4 corruption-category families).",
+      "contentUrl": "runs/robustbench_imagenetc/per_model_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "e95e94d75b4299d5961a81b3e86439f5860c15b7027b062f19809dc9b54bcd72",
+      "contentSize": "3948 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "robustbench-metric-family-disagreement",
+      "name": "robustbench_imagenetc/metric_family_disagreement.json",
+      "description": "Pairwise Spearman across six metric families on Robustbench ImageNet-C; range 0.73 to 0.99; 0/15 top-1 disagreements (single dominant model).",
+      "contentUrl": "runs/robustbench_imagenetc/metric_family_disagreement.json",
+      "encodingFormat": "application/json",
+      "sha256": "82473f746910f457425d76a3c5eab0e730aec9a1ed6d4f71fce8aea42dd0bc9e",
+      "contentSize": "4345 B"
+    },
+    {
+      "@type": "cr:FileObject",
       "@id": "wb2-pressure-panel",
       "name": "expanded_model_panel/expanded_model_panel_pressure_summary.json",
       "description": "Six-model panel results on z500 and t850 for both WB2 windows (2020-01 and 2020-07) at lead = 6 h. Companion to the surface-variable panel.",

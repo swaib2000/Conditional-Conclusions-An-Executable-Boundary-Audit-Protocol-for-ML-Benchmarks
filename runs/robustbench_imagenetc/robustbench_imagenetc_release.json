@@ -1,0 +1,112 @@
+{
+  "schema": "robustbench_imagenetc_release/v1",
+  "source": "Robustbench (https://robustbench.github.io/) ImageNet-C track",
+  "n_model_info_files": 12,
+  "model_names": [
+    "AlexNet",
+    "Erichson2022NoisyMix",
+    "Erichson2022NoisyMix_new",
+    "Geirhos2018_SIN",
+    "Geirhos2018_SIN_IN",
+    "Geirhos2018_SIN_IN_IN",
+    "Hendrycks2020AugMix",
+    "Hendrycks2020Many",
+    "Salman2020Do_50_2_Linf",
+    "Standard_R50",
+    "Tian2022Deeper_DeiT-B",
+    "Tian2022Deeper_DeiT-S"
+  ],
+  "sources": [
+    {
+      "name": "model_info/AlexNet",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/AlexNet.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/AlexNet.json",
+      "sha256": "46a216db4dd1839445b9efe5beb44d1efb5a563e96eb7a3745a7db802ac7ffd7",
+      "size_bytes": 590
+    },
+    {
+      "name": "model_info/Erichson2022NoisyMix",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Erichson2022NoisyMix.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Erichson2022NoisyMix.json",
+      "sha256": "259ffe1d93187203933cc8e0b978683208f0f0bc28aa175d61e3d6872d475137",
+      "size_bytes": 646
+    },
+    {
+      "name": "model_info/Erichson2022NoisyMix_new",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Erichson2022NoisyMix_new.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Erichson2022NoisyMix_new.json",
+      "sha256": "d052e6d20cf3443d058ff24958da2511d7c80ce7c9acc688aa5543f87bee73c4",
+      "size_bytes": 651
+    },
+    {
+      "name": "model_info/Geirhos2018_SIN",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Geirhos2018_SIN.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Geirhos2018_SIN.json",
+      "sha256": "f8b86787c84b55804b48598ec52e772a6ba6775ae376335f6f759fc4f6e27ca6",
+      "size_bytes": 663
+    },
+    {
+      "name": "model_info/Geirhos2018_SIN_IN",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Geirhos2018_SIN_IN.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Geirhos2018_SIN_IN.json",
+      "sha256": "a5f42288d6b84a21afc7c647950276510e81480e129175d3c267b2d82ec1ce9b",
+      "size_bytes": 686
+    },
+    {
+      "name": "model_info/Geirhos2018_SIN_IN_IN",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Geirhos2018_SIN_IN_IN.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Geirhos2018_SIN_IN_IN.json",
+      "sha256": "e71b9889c648b8210bccada3c456d844aa23bcd2dce4e62a2ef397b186052779",
+      "size_bytes": 723
+    },
+    {
+      "name": "model_info/Hendrycks2020AugMix",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Hendrycks2020AugMix.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Hendrycks2020AugMix.json",
+      "sha256": "147bbe0273f5af5416aec2316e09fbdba6921f1870b338878239fc63e0245c68",
+      "size_bytes": 569
+    },
+    {
+      "name": "model_info/Hendrycks2020Many",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Hendrycks2020Many.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Hendrycks2020Many.json",
+      "sha256": "93620b295149fe4d6830858837e104445b6911c77e3b2acc50aca63ff78649ae",
+      "size_bytes": 663
+    },
+    {
+      "name": "model_info/Salman2020Do_50_2_Linf",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Salman2020Do_50_2_Linf.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Salman2020Do_50_2_Linf.json",
+      "sha256": "21a952896131e09715c86b60b22b3d5ee7138db1d121422068dd1a96e0b8a9f3",
+      "size_bytes": 538
+    },
+    {
+      "name": "model_info/Standard_R50",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Standard_R50.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Standard_R50.json",
+      "sha256": "08cdbe45037fb1e2f27442b165e9a7c8c678d00994e606eda564534865d2a441",
+      "size_bytes": 440
+    },
+    {
+      "name": "model_info/Tian2022Deeper_DeiT-B",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Tian2022Deeper_DeiT-B.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Tian2022Deeper_DeiT-B.json",
+      "sha256": "fc8440986790cbc78b094e1017ee28e45fca2c047cf0ee7903c8be402be89b6b",
+      "size_bytes": 524
+    },
+    {
+      "name": "model_info/Tian2022Deeper_DeiT-S",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/Tian2022Deeper_DeiT-S.json",
+      "local_path": "runs/robustbench_imagenetc/model_info/Tian2022Deeper_DeiT-S.json",
+      "sha256": "c75b1531efe8b9820bb9c49d9456cbb005d47ac917916ad4da554058a216f80c",
+      "size_bytes": 526
+    },
+    {
+      "name": "unaggregated_results",
+      "url": "https://raw.githubusercontent.com/RobustBench/robustbench/master/model_info/imagenet/corruptions/unaggregated_results.csv",
+      "local_path": "runs/robustbench_imagenetc/unaggregated_results.csv",
+      "sha256": "834f99e3f82d608b4dcb8673c5304093125c7c136183fcd2b8a7a78ea42795ef",
+      "size_bytes": 7304
+    }
+  ]
+}

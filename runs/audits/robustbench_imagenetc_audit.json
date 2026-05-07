@@ -1,0 +1,160 @@
+{
+  "schema_version": "boundary_audit/v1",
+  "generated_at_utc": "2026-05-07T06:57:09.113861+00:00",
+  "spec_file": "/home2/neurips26/paper1_benchmark/boundary_audit/specs/robustbench_imagenetc.yaml",
+  "benchmark": {
+    "name": "Robustbench-ImageNet-C",
+    "version": "robustbench-master (ImageNet-C corruptions track)",
+    "license": "see upstream LICENSE (model_info CSV/JSON files released under the Robustbench repository's license)",
+    "homepage": "https://robustbench.github.io/"
+  },
+  "assets": {
+    "rows": [
+      {
+        "name": "robustbench_release_metadata",
+        "role": "evaluation_log",
+        "availability": "derived",
+        "location": "runs/robustbench_imagenetc/robustbench_imagenetc_release.json",
+        "sha256": "6a22cfe2f1a89efe7375acfd8f822aadcd7faacb262eb2b50acd862ea3b5d8d3",
+        "size_bytes": 5566,
+        "notes": "Pin and SHA-256 of every downloaded Robustbench ImageNet-C model_info file plus the unaggregated CSV."
+      },
+      {
+        "name": "robustbench_unaggregated_results",
+        "role": "evaluation_log",
+        "availability": "public",
+        "location": "runs/robustbench_imagenetc/unaggregated_results.csv",
+        "sha256": "834f99e3f82d608b4dcb8673c5304093125c7c136183fcd2b8a7a78ea42795ef",
+        "size_bytes": 7304,
+        "notes": "Public per-(model, corruption type, severity) accuracy CSV (12 models x 15 corruption types x 5 severities)."
+      },
+      {
+        "name": "robustbench_per_model_summary",
+        "role": "evaluation_log",
+        "availability": "derived",
+        "location": "runs/robustbench_imagenetc/per_model_summary.json",
+        "sha256": "e95e94d75b4299d5961a81b3e86439f5860c15b7027b062f19809dc9b54bcd72",
+        "size_bytes": 3948,
+        "notes": "Per-model clean accuracy and per-corruption-family mean accuracy, derived from the released CSV by scripts/fetch_robustbench_imagenetc.py."
+      },
+      {
+        "name": "robustbench_imagenetc_raw_predictions",
+        "role": "evaluation_log",
+        "availability": "private",
+        "location": null,
+        "sha256": null,
+        "size_bytes": null,
+        "notes": "Per-model raw predictions on every ImageNet-C image are NOT redistributed (would require re-running each model on the corrupted test set, which Robustbench documents but does not host). This is the vision analogue of the OneForecast regional-asset gap and the HELM-Lite per-instance scenario_state gap."
+      }
+    ],
+    "summary": {
+      "n_assets": 4,
+      "by_availability": {
+        "derived": 2,
+        "public": 1,
+        "private": 1
+      },
+      "by_role": {
+        "evaluation_log": 4
+      },
+      "is_asset_complete_for_official_path": true,
+      "missing_official_assets": []
+    }
+  },
+  "slice_evidence": {
+    "rows": [],
+    "summary": {
+      "n_slices": 0,
+      "full_wins_rmse": 0,
+      "full_wins_extreme": 0,
+      "metric_flips": 0,
+      "rmse_full_win_rate": NaN,
+      "extreme_full_win_rate": NaN
+    },
+    "by_provenance_counts": {}
+  },
+  "metric_rank": {
+    "source": "runs/robustbench_imagenetc/metric_family_disagreement.json",
+    "note": "Per-pair Spearman across six metric families (clean, all-corruption mean, noise, blur, weather, digital)."
+  },
+  "claims": {
+    "rows": [
+      {
+        "claim_id": "L0-robustbench-loadable",
+        "level": 0,
+        "statement": "The Robustbench ImageNet-C release tables (per-model JSONs and the unaggregated CSV) are publicly downloadable and parse end-to-end.",
+        "required_evidence": [
+          "runs/robustbench_imagenetc/robustbench_imagenetc_release.json",
+          "runs/robustbench_imagenetc/unaggregated_results.csv",
+          "runs/robustbench_imagenetc/per_model_summary.json"
+        ],
+        "metric_family": "deterministic",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/robustbench_imagenetc/robustbench_imagenetc_release.json",
+          "runs/robustbench_imagenetc/unaggregated_results.csv",
+          "runs/robustbench_imagenetc/per_model_summary.json"
+        ],
+        "missing_evidence": [],
+        "invalid_evidence": [],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "L3-robustbench-cross-metric-structure",
+        "level": 3,
+        "statement": "On Robustbench ImageNet-C v1, the model orderings under clean accuracy and under per-corruption-family accuracy (noise / blur / weather / digital) are correlated but not identical; the clean-vs-noise Spearman is 0.73, reflecting the published clean-accuracy / robustness trade-off.",
+        "required_evidence": [
+          "runs/robustbench_imagenetc/metric_family_disagreement.json"
+        ],
+        "metric_family": "robustness",
+        "slice_provenance": [
+          "official_split"
+        ],
+        "status": "supported",
+        "found_evidence": [
+          "runs/robustbench_imagenetc/metric_family_disagreement.json"
+        ],
+        "missing_evidence": [],
+        "invalid_evidence": [],
+        "failure_reason": null
+      }
+    ],
+    "summary": {
+      "n_claims": 2,
+      "by_level": {
+        "0": {
+          "supported": 1,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        },
+        "3": {
+          "supported": 1,
+          "partial": 0,
+          "unsupported": 0,
+          "unknown": 0
+        }
+      },
+      "supported_claim_ids": [
+        "L0-robustbench-loadable",
+        "L3-robustbench-cross-metric-structure"
+      ],
+      "partial_claim_ids": [],
+      "unsupported_claim_ids": []
+    }
+  },
+  "headline_findings": {
+    "asset_complete_for_official_path": true,
+    "missing_official_assets": [],
+    "n_slices": 0,
+    "metric_flip_count": 0,
+    "claim_status_counts": {
+      "supported": 2,
+      "partial": 0,
+      "unsupported": 0
+    }
+  }
+}

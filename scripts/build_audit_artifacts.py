@@ -44,6 +44,7 @@ def run_boundary_audits() -> None:
         "weatherbench2": ROOT / "boundary_audit" / "specs" / "weatherbench2.yaml",
         "chaosbench": ROOT / "boundary_audit" / "specs" / "chaosbench.yaml",
         "helm_lite": ROOT / "boundary_audit" / "specs" / "helm_lite.yaml",
+        "robustbench_imagenetc": ROOT / "boundary_audit" / "specs" / "robustbench_imagenetc.yaml",
     }
     for name, spec in specs.items():
         report = audit.run(spec, repo_root=ROOT)

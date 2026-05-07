@@ -1,0 +1,146 @@
+{
+  "schema": "robustbench_imagenetc_metric_family_disagreement/v1",
+  "n_models": 12,
+  "n_families": 6,
+  "families": [
+    "clean_acc",
+    "all_corruption_mean_acc",
+    "noise_mean_acc",
+    "blur_mean_acc",
+    "weather_mean_acc",
+    "digital_mean_acc"
+  ],
+  "winners_per_family": {
+    "clean_acc": "Tian2022Deeper_DeiT-B",
+    "all_corruption_mean_acc": "Tian2022Deeper_DeiT-B",
+    "noise_mean_acc": "Tian2022Deeper_DeiT-B",
+    "blur_mean_acc": "Tian2022Deeper_DeiT-B",
+    "weather_mean_acc": "Tian2022Deeper_DeiT-B",
+    "digital_mean_acc": "Tian2022Deeper_DeiT-B"
+  },
+  "n_pairs_compared": 15,
+  "n_top1_disagreements": 0,
+  "disagreement_rate": 0.0,
+  "pairwise": [
+    {
+      "metric_a": "clean_acc",
+      "metric_b": "all_corruption_mean_acc",
+      "spearman": 0.7902097902097902,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "clean_acc",
+      "metric_b": "noise_mean_acc",
+      "spearman": 0.7342657342657343,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "clean_acc",
+      "metric_b": "blur_mean_acc",
+      "spearman": 0.8601398601398601,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "clean_acc",
+      "metric_b": "weather_mean_acc",
+      "spearman": 0.8251748251748252,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "clean_acc",
+      "metric_b": "digital_mean_acc",
+      "spearman": 0.7832167832167832,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "all_corruption_mean_acc",
+      "metric_b": "noise_mean_acc",
+      "spearman": 0.972027972027972,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "all_corruption_mean_acc",
+      "metric_b": "blur_mean_acc",
+      "spearman": 0.951048951048951,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "all_corruption_mean_acc",
+      "metric_b": "weather_mean_acc",
+      "spearman": 0.986013986013986,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "all_corruption_mean_acc",
+      "metric_b": "digital_mean_acc",
+      "spearman": 0.9790209790209791,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "noise_mean_acc",
+      "metric_b": "blur_mean_acc",
+      "spearman": 0.8951048951048951,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "noise_mean_acc",
+      "metric_b": "weather_mean_acc",
+      "spearman": 0.951048951048951,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "noise_mean_acc",
+      "metric_b": "digital_mean_acc",
+      "spearman": 0.9440559440559441,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "blur_mean_acc",
+      "metric_b": "weather_mean_acc",
+      "spearman": 0.972027972027972,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "blur_mean_acc",
+      "metric_b": "digital_mean_acc",
+      "spearman": 0.951048951048951,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    },
+    {
+      "metric_a": "weather_mean_acc",
+      "metric_b": "digital_mean_acc",
+      "spearman": 0.965034965034965,
+      "winner_a": "Tian2022Deeper_DeiT-B",
+      "winner_b": "Tian2022Deeper_DeiT-B",
+      "top1_disagreement": false
+    }
+  ]
+}
