@@ -169,10 +169,13 @@ def write_cross_slice_bootstrap() -> None:
     out.append("\\midrule")
     for r in d["rows"]:
         slice_id = pretty_slice_id(r["slice_id"])
+        # Absolute RMSEs are ~5e4 (deterministic-construction baseline);
+        # extra decimals are not informative, so we round to integers.
+        # The delta is the only value with sub-percent variation worth surfacing.
         out.append(
             f"\\texttt{{{slice_id}}} & "
-            f"{fmt(r['rmse_full'], 1)} [{fmt(r['rmse_full_lo'], 1)}, {fmt(r['rmse_full_hi'], 1)}] & "
-            f"{fmt(r['rmse_coarse'], 1)} [{fmt(r['rmse_coarse_lo'], 1)}, {fmt(r['rmse_coarse_hi'], 1)}] & "
+            f"{fmt(r['rmse_full'], 0)} [{fmt(r['rmse_full_lo'], 0)}, {fmt(r['rmse_full_hi'], 0)}] & "
+            f"{fmt(r['rmse_coarse'], 0)} [{fmt(r['rmse_coarse_lo'], 0)}, {fmt(r['rmse_coarse_hi'], 0)}] & "
             f"{fmt(r['delta'], 1)} [{fmt(r['delta_lo'], 1)}, {fmt(r['delta_hi'], 1)}] & "
             f"{fmt(r.get('perm_p_value_holm'), 3)} \\\\"
         )

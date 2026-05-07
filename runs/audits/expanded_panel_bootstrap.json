@@ -1,0 +1,906 @@
+{
+  "schema": "expanded_panel_bootstrap/v1",
+  "windows": [
+    {
+      "window_id": "wb2_2020_01",
+      "models": [
+        {
+          "model": "persistence",
+          "n_forecasts": 59,
+          "rmse": 185.61240424015367,
+          "rmse_lo": 182.88098024683504,
+          "rmse_hi": 188.2858713344582,
+          "tail_rmse": 298.96335828842746,
+          "tail_rmse_lo": 289.56501768564743,
+          "tail_rmse_hi": 308.83558511519595
+        },
+        {
+          "model": "blurred_persistence",
+          "n_forecasts": 59,
+          "rmse": 184.44005597925084,
+          "rmse_lo": 181.78925874538143,
+          "rmse_hi": 187.01337963965372,
+          "tail_rmse": 295.03929153450554,
+          "tail_rmse_lo": 286.12766671535826,
+          "tail_rmse_hi": 304.47411506263376
+        },
+        {
+          "model": "climatology",
+          "n_forecasts": 59,
+          "rmse": 660.6443696360259,
+          "rmse_lo": 651.284775811463,
+          "rmse_hi": 671.0973243709009,
+          "tail_rmse": 1313.9248848396041,
+          "tail_rmse_lo": 1276.9328870313238,
+          "tail_rmse_hi": 1355.1811189932062
+        },
+        {
+          "model": "graphcast",
+          "n_forecasts": 30,
+          "rmse": 14.24329911398147,
+          "rmse_lo": 14.020166072352815,
+          "rmse_hi": 14.49584410619443,
+          "tail_rmse": 15.991600002478624,
+          "tail_rmse_lo": 15.221517320047715,
+          "tail_rmse_hi": 16.78859363971956
+        },
+        {
+          "model": "pangu",
+          "n_forecasts": 30,
+          "rmse": 16.901105852966694,
+          "rmse_lo": 16.549958771423828,
+          "rmse_hi": 17.301421170665012,
+          "tail_rmse": 17.919041539286255,
+          "tail_rmse_lo": 16.517648574434077,
+          "tail_rmse_hi": 19.388295374475437
+        },
+        {
+          "model": "hres",
+          "n_forecasts": 30,
+          "rmse": 33.45276385420081,
+          "rmse_lo": 32.82788800899143,
+          "rmse_hi": 34.11145040023009,
+          "tail_rmse": 32.13674906258741,
+          "tail_rmse_lo": 30.514354127033737,
+          "tail_rmse_hi": 33.81372216739453
+        }
+      ],
+      "best_vs_runner_up_aggregate": {
+        "metric": "aggregate_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 14.243299113981468,
+        "runner_up_score": 16.90110585296669,
+        "delta": -2.657806738985224,
+        "delta_lo": -3.1079328818442464,
+        "delta_hi": -2.237422854186106,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      },
+      "best_vs_runner_up_tail": {
+        "metric": "tail_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 15.912322752499575,
+        "runner_up_score": 17.86874623480523,
+        "delta": -1.9274415368076312,
+        "delta_lo": -2.9104224472050313,
+        "delta_hi": -0.9788601406382563,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0004,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0024000000000000002,
+        "perm_p_value_bonferroni_family": 0.007200000000000001,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      }
+    },
+    {
+      "window_id": "wb2_2020_07",
+      "models": [
+        {
+          "model": "persistence",
+          "n_forecasts": 59,
+          "rmse": 178.75780096020688,
+          "rmse_lo": 175.66993226886885,
+          "rmse_hi": 181.9615940158535,
+          "tail_rmse": 323.4543090740875,
+          "tail_rmse_lo": 315.47087192813575,
+          "tail_rmse_hi": 331.3109750974154
+        },
+        {
+          "model": "blurred_persistence",
+          "n_forecasts": 59,
+          "rmse": 178.6915717510551,
+          "rmse_lo": 175.81250391818767,
+          "rmse_hi": 181.63251380529314,
+          "tail_rmse": 320.1140357317487,
+          "tail_rmse_lo": 312.37327794059553,
+          "tail_rmse_hi": 327.74976330914853
+        },
+        {
+          "model": "climatology",
+          "n_forecasts": 59,
+          "rmse": 647.0722798916833,
+          "rmse_lo": 633.4711439596265,
+          "rmse_hi": 661.4886390787927,
+          "tail_rmse": 970.2357818729853,
+          "tail_rmse_lo": 946.7140878061801,
+          "tail_rmse_hi": 993.9902804258621
+        },
+        {
+          "model": "graphcast",
+          "n_forecasts": 30,
+          "rmse": 16.92737684005523,
+          "rmse_lo": 16.314106831430053,
+          "rmse_hi": 17.56006083362893,
+          "tail_rmse": 20.59938213653789,
+          "tail_rmse_lo": 18.92337086682879,
+          "tail_rmse_hi": 22.488918967892396
+        },
+        {
+          "model": "pangu",
+          "n_forecasts": 30,
+          "rmse": 22.708818677899245,
+          "rmse_lo": 21.358851861620867,
+          "rmse_hi": 24.05604617851006,
+          "tail_rmse": 24.048962316821996,
+          "tail_rmse_lo": 21.19003742517744,
+          "tail_rmse_hi": 26.958652790163402
+        },
+        {
+          "model": "hres",
+          "n_forecasts": 30,
+          "rmse": 38.86113037286547,
+          "rmse_lo": 37.16747535909875,
+          "rmse_hi": 40.61848661258012,
+          "tail_rmse": 44.635862102582,
+          "tail_rmse_lo": 41.82948468954034,
+          "tail_rmse_hi": 47.612604623834784
+        }
+      ],
+      "best_vs_runner_up_aggregate": {
+        "metric": "aggregate_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 16.927376840055228,
+        "runner_up_score": 22.708818677899245,
+        "delta": -5.781441837844014,
+        "delta_lo": -6.73360722514444,
+        "delta_hi": -4.827261644978345,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      },
+      "best_vs_runner_up_tail": {
+        "metric": "tail_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 20.656012414761566,
+        "runner_up_score": 24.262834698307657,
+        "delta": -3.449580180284105,
+        "delta_lo": -5.5181717345518635,
+        "delta_hi": -1.6352634080157,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0008,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0029999999999999996,
+        "perm_p_value_bonferroni_family": 0.014400000000000001,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      }
+    }
+  ],
+  "slices": [
+    {
+      "slice_id": "nyc_winter_real",
+      "models": [
+        {
+          "model": "persistence",
+          "n_forecasts": 59,
+          "rmse": 222.25892894049235,
+          "rmse_lo": 207.90623325123985,
+          "rmse_hi": 237.18366391350526,
+          "tail_rmse": 343.7968742591545,
+          "tail_rmse_lo": 308.18421832460115,
+          "tail_rmse_hi": 378.1782354790266
+        },
+        {
+          "model": "blurred_persistence",
+          "n_forecasts": 59,
+          "rmse": 220.03724728012008,
+          "rmse_lo": 205.95488095472308,
+          "rmse_hi": 234.61499296149572,
+          "tail_rmse": 338.79507673898513,
+          "tail_rmse_lo": 303.8759574399424,
+          "tail_rmse_hi": 372.70568922020107
+        },
+        {
+          "model": "climatology",
+          "n_forecasts": 59,
+          "rmse": 692.5774085168661,
+          "rmse_lo": 667.3680789890243,
+          "rmse_hi": 717.3753545356635,
+          "tail_rmse": 1445.977233723976,
+          "tail_rmse_lo": 1393.0325014204022,
+          "tail_rmse_hi": 1494.5838836161881
+        },
+        {
+          "model": "graphcast",
+          "n_forecasts": 30,
+          "rmse": 14.275405981103317,
+          "rmse_lo": 13.71874074860681,
+          "rmse_hi": 14.831751331180223,
+          "tail_rmse": 18.02957041089817,
+          "tail_rmse_lo": 16.836038554061215,
+          "tail_rmse_hi": 19.209464541061767
+        },
+        {
+          "model": "pangu",
+          "n_forecasts": 30,
+          "rmse": 16.77389596530115,
+          "rmse_lo": 16.109340546891055,
+          "rmse_hi": 17.452606946907654,
+          "tail_rmse": 20.596682843737927,
+          "tail_rmse_lo": 19.079826364448667,
+          "tail_rmse_hi": 22.182945809757975
+        },
+        {
+          "model": "hres",
+          "n_forecasts": 30,
+          "rmse": 25.636780738509955,
+          "rmse_lo": 24.8695431697257,
+          "rmse_hi": 26.438986694174847,
+          "tail_rmse": 29.473277336706285,
+          "tail_rmse_lo": 27.5742810429002,
+          "tail_rmse_hi": 31.345220233810778
+        }
+      ],
+      "best_vs_runner_up_aggregate": {
+        "metric": "aggregate_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 14.275405981103317,
+        "runner_up_score": 16.773895965301154,
+        "delta": -2.4984899841978336,
+        "delta_lo": -2.930387409642134,
+        "delta_hi": -2.0574487654539095,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      },
+      "best_vs_runner_up_tail": {
+        "metric": "tail_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 18.287067928592535,
+        "runner_up_score": 20.953636369998158,
+        "delta": -2.5671124328397568,
+        "delta_lo": -3.903628592419915,
+        "delta_hi": -1.3310297736019039,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0002,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0014,
+        "perm_p_value_bonferroni_family": 0.0036000000000000003,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      }
+    },
+    {
+      "slice_id": "nyc_spring_real",
+      "models": [
+        {
+          "model": "persistence",
+          "n_forecasts": 59,
+          "rmse": 187.24074715311295,
+          "rmse_lo": 181.12619125601364,
+          "rmse_hi": 193.68106474306356,
+          "tail_rmse": 274.67463627365345,
+          "tail_rmse_lo": 255.63256568111032,
+          "tail_rmse_hi": 294.6052576723701
+        },
+        {
+          "model": "blurred_persistence",
+          "n_forecasts": 59,
+          "rmse": 184.39262658302238,
+          "rmse_lo": 178.50562088400542,
+          "rmse_hi": 190.56348194779983,
+          "tail_rmse": 269.15833278817064,
+          "tail_rmse_lo": 251.5930536813731,
+          "tail_rmse_hi": 287.94746018577644
+        },
+        {
+          "model": "climatology",
+          "n_forecasts": 59,
+          "rmse": 526.9931339542588,
+          "rmse_lo": 509.3183530657414,
+          "rmse_hi": 544.087182068332,
+          "tail_rmse": 1000.7526377718469,
+          "tail_rmse_lo": 944.9998367250573,
+          "tail_rmse_hi": 1055.544150461524
+        },
+        {
+          "model": "graphcast",
+          "n_forecasts": 30,
+          "rmse": 14.151660450353011,
+          "rmse_lo": 13.65312708340786,
+          "rmse_hi": 14.636997340876894,
+          "tail_rmse": 17.3388307623982,
+          "tail_rmse_lo": 15.914131780617069,
+          "tail_rmse_hi": 18.763539485644515
+        },
+        {
+          "model": "pangu",
+          "n_forecasts": 30,
+          "rmse": 16.217557434965045,
+          "rmse_lo": 15.742215517167828,
+          "rmse_hi": 16.66656403715425,
+          "tail_rmse": 20.849738996758198,
+          "tail_rmse_lo": 19.048370981850365,
+          "tail_rmse_hi": 22.509785038546653
+        },
+        {
+          "model": "hres",
+          "n_forecasts": 30,
+          "rmse": 23.656386384175573,
+          "rmse_lo": 22.81540915271018,
+          "rmse_hi": 24.58433459511566,
+          "tail_rmse": 28.626916678186888,
+          "tail_rmse_lo": 26.144059763824476,
+          "tail_rmse_hi": 31.206066611656855
+        }
+      ],
+      "best_vs_runner_up_aggregate": {
+        "metric": "aggregate_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 14.15166045035301,
+        "runner_up_score": 16.21755743496504,
+        "delta": -2.065896984612033,
+        "delta_lo": -2.5880984345058256,
+        "delta_hi": -1.542598134464263,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      },
+      "best_vs_runner_up_tail": {
+        "metric": "tail_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 17.781395712370163,
+        "runner_up_score": 21.136823992321776,
+        "delta": -3.5109082343599987,
+        "delta_lo": -5.110246276493668,
+        "delta_hi": -1.8707338234236175,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0006,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0029999999999999996,
+        "perm_p_value_bonferroni_family": 0.010799999999999999,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      }
+    },
+    {
+      "slice_id": "nyc_summer_real",
+      "models": [
+        {
+          "model": "persistence",
+          "n_forecasts": 59,
+          "rmse": 119.8020074542066,
+          "rmse_lo": 116.02153705360978,
+          "rmse_hi": 123.54677135666748,
+          "tail_rmse": 141.7698790705679,
+          "tail_rmse_lo": 131.67958755396114,
+          "tail_rmse_hi": 151.84661278054392
+        },
+        {
+          "model": "blurred_persistence",
+          "n_forecasts": 59,
+          "rmse": 120.0711570296959,
+          "rmse_lo": 116.2897217078133,
+          "rmse_hi": 123.80595666982487,
+          "tail_rmse": 144.3747600036342,
+          "tail_rmse_lo": 134.32449427506344,
+          "tail_rmse_hi": 154.5694021788544
+        },
+        {
+          "model": "climatology",
+          "n_forecasts": 59,
+          "rmse": 377.0853156090471,
+          "rmse_lo": 364.76282716142305,
+          "rmse_hi": 389.10245974205924,
+          "tail_rmse": 698.532771702106,
+          "tail_rmse_lo": 658.5682188681601,
+          "tail_rmse_hi": 739.3542564032198
+        },
+        {
+          "model": "graphcast",
+          "n_forecasts": 30,
+          "rmse": 12.560107520472288,
+          "rmse_lo": 12.190673290198449,
+          "rmse_hi": 12.921623351362001,
+          "tail_rmse": 12.4464201077531,
+          "tail_rmse_lo": 11.642785147522074,
+          "tail_rmse_hi": 13.270658242662432
+        },
+        {
+          "model": "pangu",
+          "n_forecasts": 30,
+          "rmse": 14.248366113365627,
+          "rmse_lo": 13.938376213212672,
+          "rmse_hi": 14.55688181412173,
+          "tail_rmse": 14.185017948607054,
+          "tail_rmse_lo": 13.438839524677807,
+          "tail_rmse_hi": 14.900173208270092
+        },
+        {
+          "model": "hres",
+          "n_forecasts": 30,
+          "rmse": 24.069191879139233,
+          "rmse_lo": 23.184779826107953,
+          "rmse_hi": 24.96979129010574,
+          "tail_rmse": 22.705767254618642,
+          "tail_rmse_lo": 20.718026984547553,
+          "tail_rmse_hi": 24.799019539377166
+        }
+      ],
+      "best_vs_runner_up_aggregate": {
+        "metric": "aggregate_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 12.560107520472286,
+        "runner_up_score": 14.248366113365625,
+        "delta": -1.6882585928933391,
+        "delta_lo": -2.0831095962540567,
+        "delta_hi": -1.2956749647649084,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      },
+      "best_vs_runner_up_tail": {
+        "metric": "tail_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 12.315249552803872,
+        "runner_up_score": 13.885180685935785,
+        "delta": -1.738597840853954,
+        "delta_lo": -2.7335449030369263,
+        "delta_hi": -0.7674632450482304,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0018,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0036,
+        "perm_p_value_bonferroni_family": 0.0324,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      }
+    },
+    {
+      "slice_id": "nyc_autumn_real",
+      "models": [
+        {
+          "model": "persistence",
+          "n_forecasts": 59,
+          "rmse": 201.03088036081883,
+          "rmse_lo": 190.70749525853174,
+          "rmse_hi": 211.0326082943773,
+          "tail_rmse": 310.8624720970582,
+          "tail_rmse_lo": 273.3307797279546,
+          "tail_rmse_hi": 346.8675789213001
+        },
+        {
+          "model": "blurred_persistence",
+          "n_forecasts": 59,
+          "rmse": 198.57121652646399,
+          "rmse_lo": 188.47604211148396,
+          "rmse_hi": 208.34068057804913,
+          "tail_rmse": 306.1526313610739,
+          "tail_rmse_lo": 269.711268495737,
+          "tail_rmse_hi": 341.58190373704883
+        },
+        {
+          "model": "climatology",
+          "n_forecasts": 59,
+          "rmse": 659.7327385582515,
+          "rmse_lo": 640.0350366693908,
+          "rmse_hi": 678.1073676777559,
+          "tail_rmse": 1396.0740903995188,
+          "tail_rmse_lo": 1319.6419542869978,
+          "tail_rmse_hi": 1470.751896411382
+        },
+        {
+          "model": "graphcast",
+          "n_forecasts": 30,
+          "rmse": 14.452183388036485,
+          "rmse_lo": 13.873303641536625,
+          "rmse_hi": 15.049719409542213,
+          "tail_rmse": 20.04887661775494,
+          "tail_rmse_lo": 17.55156910843035,
+          "tail_rmse_hi": 22.82349651089205
+        },
+        {
+          "model": "pangu",
+          "n_forecasts": 30,
+          "rmse": 16.713784838044305,
+          "rmse_lo": 15.972935235239493,
+          "rmse_hi": 17.514628023784812,
+          "tail_rmse": 21.951874095525234,
+          "tail_rmse_lo": 19.516687856931224,
+          "tail_rmse_hi": 24.590941338528967
+        },
+        {
+          "model": "hres",
+          "n_forecasts": 30,
+          "rmse": 23.14383277342351,
+          "rmse_lo": 22.578407919839705,
+          "rmse_hi": 23.707964466544546,
+          "tail_rmse": 28.906789196086404,
+          "tail_rmse_lo": 26.243224995065397,
+          "tail_rmse_hi": 31.723799890044347
+        }
+      ],
+      "best_vs_runner_up_aggregate": {
+        "metric": "aggregate_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 14.452183388036483,
+        "runner_up_score": 16.713784838044305,
+        "delta": -2.26160145000782,
+        "delta_lo": -2.7810575047406894,
+        "delta_hi": -1.7905860445880628,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      },
+      "best_vs_runner_up_tail": {
+        "metric": "tail_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 19.8256453319237,
+        "runner_up_score": 21.68532825155631,
+        "delta": -1.9029974777702954,
+        "delta_lo": -3.3975191514052714,
+        "delta_hi": -0.28052560561183776,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0266,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0266,
+        "perm_p_value_bonferroni_family": 0.4788,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": false
+      }
+    },
+    {
+      "slice_id": "miami_summer_real",
+      "models": [
+        {
+          "model": "persistence",
+          "n_forecasts": 59,
+          "rmse": 123.500586010799,
+          "rmse_lo": 119.67469882553581,
+          "rmse_hi": 127.25361860221791,
+          "tail_rmse": 129.19044936287705,
+          "tail_rmse_lo": 120.34789816142671,
+          "tail_rmse_hi": 138.0761179169011
+        },
+        {
+          "model": "blurred_persistence",
+          "n_forecasts": 59,
+          "rmse": 124.09180426394539,
+          "rmse_lo": 120.27353042322335,
+          "rmse_hi": 127.89239036442221,
+          "tail_rmse": 131.25953731933046,
+          "tail_rmse_lo": 122.19541819576979,
+          "tail_rmse_hi": 140.40937993500012
+        },
+        {
+          "model": "climatology",
+          "n_forecasts": 59,
+          "rmse": 288.1673304158487,
+          "rmse_lo": 278.6714315663099,
+          "rmse_hi": 297.16520214594334,
+          "tail_rmse": 600.4616419797525,
+          "tail_rmse_lo": 566.9695306251099,
+          "tail_rmse_hi": 632.5632025841985
+        },
+        {
+          "model": "graphcast",
+          "n_forecasts": 30,
+          "rmse": 11.780530047642138,
+          "rmse_lo": 11.382844496993648,
+          "rmse_hi": 12.210910477548223,
+          "tail_rmse": 11.586995586205592,
+          "tail_rmse_lo": 10.70413720112523,
+          "tail_rmse_hi": 12.455784468023833
+        },
+        {
+          "model": "pangu",
+          "n_forecasts": 30,
+          "rmse": 13.778843415447849,
+          "rmse_lo": 13.389905484688434,
+          "rmse_hi": 14.175102555586882,
+          "tail_rmse": 14.046647767998888,
+          "tail_rmse_lo": 13.135776649545155,
+          "tail_rmse_hi": 14.931044865128337
+        },
+        {
+          "model": "hres",
+          "n_forecasts": 30,
+          "rmse": 23.97619947428737,
+          "rmse_lo": 23.254222324562626,
+          "rmse_hi": 24.70247975062378,
+          "tail_rmse": 22.070449436167948,
+          "tail_rmse_lo": 19.996454254636394,
+          "tail_rmse_hi": 24.182044323785913
+        }
+      ],
+      "best_vs_runner_up_aggregate": {
+        "metric": "aggregate_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 11.780530047642138,
+        "runner_up_score": 13.778843415447852,
+        "delta": -1.9983133678057108,
+        "delta_lo": -2.4292882728034777,
+        "delta_hi": -1.5471591617142617,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      },
+      "best_vs_runner_up_tail": {
+        "metric": "tail_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 11.505333690227054,
+        "runner_up_score": 13.902218106221436,
+        "delta": -2.4596521817932953,
+        "delta_lo": -3.4744556068126036,
+        "delta_hi": -1.4243258667518557,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      }
+    },
+    {
+      "slice_id": "denver_winter_real",
+      "models": [
+        {
+          "model": "persistence",
+          "n_forecasts": 59,
+          "rmse": 211.5311501752686,
+          "rmse_lo": 200.75429850573306,
+          "rmse_hi": 221.712089254727,
+          "tail_rmse": 339.44593173855,
+          "tail_rmse_lo": 303.56394094487274,
+          "tail_rmse_hi": 376.04404807701917
+        },
+        {
+          "model": "blurred_persistence",
+          "n_forecasts": 59,
+          "rmse": 209.99408831220038,
+          "rmse_lo": 199.33897668007742,
+          "rmse_hi": 219.93368247729168,
+          "tail_rmse": 335.86487301343396,
+          "tail_rmse_lo": 300.7539557227305,
+          "tail_rmse_hi": 371.56251526637163
+        },
+        {
+          "model": "climatology",
+          "n_forecasts": 59,
+          "rmse": 684.097814482328,
+          "rmse_lo": 652.9768150684774,
+          "rmse_hi": 714.7379179876367,
+          "tail_rmse": 1447.147642513592,
+          "tail_rmse_lo": 1388.8121933860587,
+          "tail_rmse_hi": 1503.35583323538
+        },
+        {
+          "model": "graphcast",
+          "n_forecasts": 30,
+          "rmse": 14.132139410473659,
+          "rmse_lo": 13.605992421848493,
+          "rmse_hi": 14.671278064036434,
+          "tail_rmse": 16.800434464719487,
+          "tail_rmse_lo": 15.75699092010485,
+          "tail_rmse_hi": 17.80043844098915
+        },
+        {
+          "model": "pangu",
+          "n_forecasts": 30,
+          "rmse": 16.51533568557915,
+          "rmse_lo": 15.893683465432197,
+          "rmse_hi": 17.157497332356435,
+          "tail_rmse": 19.233110096401436,
+          "tail_rmse_lo": 18.086430174267637,
+          "tail_rmse_hi": 20.370471675585424
+        },
+        {
+          "model": "hres",
+          "n_forecasts": 30,
+          "rmse": 27.000672816223503,
+          "rmse_lo": 26.126625351716353,
+          "rmse_hi": 27.999790429265282,
+          "tail_rmse": 33.48902776835785,
+          "tail_rmse_lo": 31.42817727091797,
+          "tail_rmse_hi": 35.63274967300637
+        }
+      ],
+      "best_vs_runner_up_aggregate": {
+        "metric": "aggregate_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 14.13213941047366,
+        "runner_up_score": 16.51533568557915,
+        "delta": -2.3831962751054903,
+        "delta_lo": -2.9202629895987937,
+        "delta_hi": -1.8770535947457068,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      },
+      "best_vs_runner_up_tail": {
+        "metric": "tail_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 17.427143316949635,
+        "runner_up_score": 19.197336297248395,
+        "delta": -2.432675631681949,
+        "delta_lo": -3.6260145415858025,
+        "delta_hi": -1.2467058953605807,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0006,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0029999999999999996,
+        "perm_p_value_bonferroni_family": 0.010799999999999999,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      }
+    },
+    {
+      "slice_id": "seattle_autumn_real",
+      "models": [
+        {
+          "model": "persistence",
+          "n_forecasts": 59,
+          "rmse": 173.37160917994146,
+          "rmse_lo": 167.42766234552036,
+          "rmse_hi": 179.26109720484385,
+          "tail_rmse": 249.4792658828583,
+          "tail_rmse_lo": 224.5643648017043,
+          "tail_rmse_hi": 277.2194322801383
+        },
+        {
+          "model": "blurred_persistence",
+          "n_forecasts": 59,
+          "rmse": 172.01680267606997,
+          "rmse_lo": 166.1472674637347,
+          "rmse_hi": 177.8973375000018,
+          "tail_rmse": 249.61661618967187,
+          "tail_rmse_lo": 224.711889626763,
+          "tail_rmse_hi": 276.3843951031121
+        },
+        {
+          "model": "climatology",
+          "n_forecasts": 59,
+          "rmse": 630.4437872771213,
+          "rmse_lo": 606.5739669717397,
+          "rmse_hi": 655.0517505742712,
+          "tail_rmse": 1131.4528607794646,
+          "tail_rmse_lo": 1073.7675614338298,
+          "tail_rmse_hi": 1188.7595632241676
+        },
+        {
+          "model": "graphcast",
+          "n_forecasts": 30,
+          "rmse": 13.692106619597446,
+          "rmse_lo": 13.17595795640088,
+          "rmse_hi": 14.183843058147737,
+          "tail_rmse": 16.5514688308632,
+          "tail_rmse_lo": 15.031000574829777,
+          "tail_rmse_hi": 18.10161266925287
+        },
+        {
+          "model": "pangu",
+          "n_forecasts": 30,
+          "rmse": 16.04768689936947,
+          "rmse_lo": 15.338017756975933,
+          "rmse_hi": 16.782993086742405,
+          "tail_rmse": 19.71915245674344,
+          "tail_rmse_lo": 17.714396089383893,
+          "tail_rmse_hi": 21.701443151671103
+        },
+        {
+          "model": "hres",
+          "n_forecasts": 30,
+          "rmse": 23.07077742878267,
+          "rmse_lo": 22.501037359316893,
+          "rmse_hi": 23.677355444883133,
+          "tail_rmse": 27.62043209821006,
+          "tail_rmse_lo": 25.070801124941084,
+          "tail_rmse_hi": 30.450758214360995
+        }
+      ],
+      "best_vs_runner_up_aggregate": {
+        "metric": "aggregate_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 13.692106619597446,
+        "runner_up_score": 16.047686899369467,
+        "delta": -2.355580279772024,
+        "delta_lo": -2.824994985607542,
+        "delta_hi": -1.8836575007077734,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      },
+      "best_vs_runner_up_tail": {
+        "metric": "tail_rmse",
+        "best_model": "graphcast",
+        "runner_up": "pangu",
+        "best_score": 16.142981504028725,
+        "runner_up_score": 19.26616051030318,
+        "delta": -3.1676836258802403,
+        "delta_lo": -4.218797481309083,
+        "delta_hi": -2.0422915932267647,
+        "ci_excludes_zero": true,
+        "perm_p_value": 0.0,
+        "n_paired": 30,
+        "perm_p_value_holm_family": 0.0,
+        "perm_p_value_bonferroni_family": 0.0,
+        "survives_holm_family_at_005": true,
+        "survives_bonferroni_family_at_005": true
+      }
+    }
+  ],
+  "family_wise_correction": {
+    "family_size": 18,
+    "family_definition": "all (window x metric) and (slice x metric) comparisons",
+    "n_survive_holm_at_005": 18,
+    "n_survive_bonferroni_at_005": 17,
+    "max_holm_p": 0.0266,
+    "max_bonferroni_p": 0.4788
+  }
+}

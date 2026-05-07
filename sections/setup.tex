@@ -1,0 +1,24 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\paragraph{Boundary-audit protocol.} The methodological contribution is a six-step benchmark boundary audit:
+(1) \emph{asset-boundary audit} (catalogue public, derived, and missing assets);
+(2) \emph{execution-boundary audit} (separate official, fallback, and proxy paths);
+(3) \emph{metric-family audit} (aggregate, tail-focused, spectral / physics);
+(4) \emph{slice-stability audit} (seeds, fractions, seasons, locations, leads);
+(5) \emph{cost and feasibility audit} (throughput, memory);
+(6) \emph{claim-status statement} (supported, infrastructure-only, unsupported).
+The protocol is released as a Python package (\texttt{boundary\_audit/}) that consumes a YAML spec and emits an audit JSON, and is exercised on three reference benchmarks below. The six-step decomposition is illustrative rather than canonical; the only methodological commitment is that asset, execution, metric, slice, and cost dimensions each receive an explicit, machine-checkable verdict, and that the claim-status object is recomputed from on-disk evidence at audit time rather than transcribed by the spec author.
+
+\paragraph{Claim ladder.}\label{sec:claim-ladder-anchor}
+\textbf{L0: infrastructure} (the official path is executable here).
+\textbf{L1: local controlled} (on a controlled subset, modeling choice $X$ is preferred under metric $M$).
+\textbf{L2: within-benchmark portability} (same finding on additional slices of the same benchmark).
+\textbf{L3: cross-benchmark portability} (the metric- or slice-sensitivity finding is reproduced on at least one other public benchmark).
+The audit driver recomputes the status of each claim from the available evidence rather than asserting it in prose, so a missing artifact downgrades a claim automatically. When verdicts at different levels disagree---e.g.\ L1 supports a controlled-slice finding while L2 rejects it on a wider slice family, as happens within the OneForecast case study---the audit reports both rather than collapsing them, and the protocol takes no position on which level dominates: that judgment is left to the reader, who can read the conditional verdicts off the released audit JSON.
+
+\paragraph{Compared modes (OneForecast case study).} Full regional modeling (global prediction $+$ regional refinement) versus coarse upsampling (regional refinement replaced by a direct upsample). We report aggregate RMSE and extreme-event RMSE (top-$10\%$ severity mask). The primary controlled subset has global tensor shape $(24, 69, 121, 240)$ and regional tensor shape $(24, 69, 336, 1416)$; data fractions are defined over its 24 initial conditions.
+
+\paragraph{Audited benchmarks.} OneForecast is the asset-boundary worked example---a publicly partial release with a documented but unreleased regional split (Section~\ref{sec:audit-artifact}). WeatherBench~2 (WB2) and ChaosBench are asset-complete and serve as the cross-benchmark portability checks for the metric-sensitivity claim. Real ERA5 windows for the WB2 audit come from the public ARCO mirror at $240\!\times\!121$ on the conservative grid; foundation-model forecasts for the expanded panel come from the same WB2 GCS bucket; ChaosBench enters via its public per-lead evaluation logs.
+
+\paragraph{Bootstrap and permutation evidence.} Every reported delta is accompanied by a paired percentile-bootstrap 95\% confidence interval and a paired-permutation $p$-value over per-IC squared errors, with Holm step-down correction across families of seeds or slices. CIs and $p$-values are produced by \texttt{boundary\_audit.bootstrap} from the released JSON evidence; \texttt{./reproduce\_audit.sh} regenerates every numerical claim in the paper in under thirty minutes on CPU.
