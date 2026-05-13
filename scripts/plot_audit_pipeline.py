@@ -109,9 +109,9 @@ def render() -> None:
     # Layout
     # ------------------------------------------------------------------
     # Outer pipeline: Spec -- Driver (container) -- JSON
-    spec_x, spec_w, spec_y, spec_h = 0.020, 0.150, 0.36, 0.22
-    drv_x,  drv_w,  drv_y,  drv_h  = 0.215, 0.570, 0.10, 0.74
-    out_x,  out_w,  out_y,  out_h  = 0.820, 0.160, 0.36, 0.22
+    spec_x, spec_w, spec_y, spec_h = 0.015, 0.175, 0.31, 0.32
+    drv_x,  drv_w,  drv_y,  drv_h  = 0.215, 0.570, 0.08, 0.78
+    out_x,  out_w,  out_y,  out_h  = 0.810, 0.180, 0.31, 0.32
 
     # ------------------------------------------------------------------
     # Spec box (left)
@@ -123,15 +123,16 @@ def render() -> None:
         cx=spec_x + spec_w / 2, cy=spec_y + spec_h / 2,
         lines=[
             "Spec  (YAML)",
-            "declared assets,",
-            "claims, and",
-            "required-evidence paths",
+            "declared",
+            "assets, claims,",
+            "required-evidence",
+            "paths",
         ],
-        sizes=[13.0, 9.4, 9.4, 9.4],
-        weights=["bold", "normal", "normal", "normal"],
-        colors=[C_BLUE, C_INK, C_INK, C_INK],
-        styles=[None, "italic", "italic", "italic"],
-        line_gap=0.034,
+        sizes=[13.0, 9.2, 9.2, 9.2, 9.2],
+        weights=["bold", "normal", "normal", "normal", "normal"],
+        colors=[C_BLUE, C_INK, C_INK, C_INK, C_INK],
+        styles=[None, "italic", "italic", "italic", "italic"],
+        line_gap=0.032,
     )
 
     # ------------------------------------------------------------------
@@ -143,16 +144,18 @@ def render() -> None:
         ax,
         cx=out_x + out_w / 2, cy=out_y + out_h / 2,
         lines=[
-            "Claim-status  JSON",
+            "Claim-status",
+            "JSON",
             "per-claim:",
             "supported / partial /",
-            "unsupported  +  failure_reason",
+            "unsupported,",
+            "+ failure_reason",
         ],
-        sizes=[13.0, 9.4, 9.4, 9.4],
-        weights=["bold", "normal", "normal", "normal"],
-        colors=[C_GREEN, C_INK, C_INK, C_INK],
-        styles=[None, "italic", "italic", "italic"],
-        line_gap=0.034,
+        sizes=[13.0, 13.0, 9.2, 9.2, 9.2, 9.2],
+        weights=["bold", "bold", "normal", "normal", "normal", "normal"],
+        colors=[C_GREEN, C_GREEN, C_INK, C_INK, C_INK, C_INK],
+        styles=[None, None, "italic", "italic", "italic", "italic"],
+        line_gap=0.030,
     )
 
     # ------------------------------------------------------------------
@@ -185,13 +188,13 @@ def render() -> None:
     )
 
     # --- Three rule sub-boxes inside the driver, evenly spaced --------
-    rule_y = drv_y + 0.045
-    rule_h = 0.34
-    inner_pad = 0.018
+    rule_y = drv_y + 0.040
+    rule_h = 0.42
+    inner_pad = 0.014
     inner_w = drv_w - 2 * inner_pad
-    rule_w = (inner_w - 2 * 0.020) / 3   # 2 inter-rule gaps of 0.020
+    rule_w = (inner_w - 2 * 0.018) / 3   # 2 inter-rule gaps of 0.018
     rule_xs = [
-        drv_x + inner_pad + i * (rule_w + 0.020)
+        drv_x + inner_pad + i * (rule_w + 0.018)
         for i in range(3)
     ]
 
@@ -204,13 +207,13 @@ def render() -> None:
         },
         {
             "title":    "Hash mismatch",
-            "subtitle": "asset declared sha256\ndoes not match on-disk file",
+            "subtitle": "asset declared sha256\ndoes not match\non-disk file",
             "action":   "row note +=\nINTEGRITY MISMATCH",
             "edge": C_AMBER, "fill": C_AMBER_FILL,
         },
         {
             "title":    "Unparseable JSON",
-            "subtitle": "JSON fails to parse, or empty\nfile, or CSV with only header",
+            "subtitle": "JSON fails to parse,\nor empty file,\nor CSV with only header",
             "action":   "status = unsupported\n(evidence_invalid)",
             "edge": C_RED,   "fill": C_RED_FILL,
         },
